@@ -56,6 +56,6 @@ module.exports = defineConfig([
     },
   },
   {
-    ignores: ['dist/*', 'node_modules/*', '.expo/*', '**/*.js', '**/__generated__'],
+    ignores: ['dist/*', 'node_modules/*', '.expo/*', '**/__generated__'],
   },
 ]);

@@ -16,7 +16,7 @@ const themeConfig = {
     '--color-chart-5': '30 60 185', // oklch(0.424 0.199 265.638)
     '--color-error': '255 23 68', // oklch(0.704 0.191 22.216)
     '--color-error-foreground': '251 251 252', // oklch(0.987 0.002 197.1)
-    '--color-input': '255 255 255 0.15', // oklch(1 0 0 / 15%)
+    '--color-input': '255 255 255 / 0.15', // oklch(1 0 0 / 15%)
     '--color-muted': '70 71 75', // oklch(0.275 0.011 216.9)
     '--color-muted-foreground': '185 193 200', // oklch(0.723 0.014 214.4)
     '--color-popover': '55 56 58', // oklch(0.218 0.008 223.9)

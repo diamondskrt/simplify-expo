@@ -1,5 +1,5 @@
 import { SignUp } from '~/features/sign-up';
 
-export function SignUpPage() {
+export function AuthSignUpPage() {
   return <SignUp />;
 }

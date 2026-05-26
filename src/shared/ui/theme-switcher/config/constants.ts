@@ -1,9 +1,10 @@
 import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react-native';
 
-import type { ITheme } from '~/shared/lib';
+import type { IThemeItem } from '../model';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const themes: { icon: any; label: ITheme }[] = [
+const PREFERRED_THEME = 'light';
+
+const themeItems: IThemeItem[] = [
   {
     icon: SunIcon,
     label: 'light',
@@ -18,4 +19,4 @@ const themes: { icon: any; label: ITheme }[] = [
   },
 ];
 
-export { themes };
+export { PREFERRED_THEME, themeItems };

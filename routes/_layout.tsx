@@ -8,16 +8,18 @@ import { useEffect } from 'react';
 import { GluestackUIProvider } from '~/app/providers';
 import { apolloClient, queryClient, useAuthStore } from '~/shared/api';
 import { useHydration } from '~/shared/hooks';
+import { useTheme } from '~/shared/ui';
 
 import '../global.css';
 
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const isSignedIn = useAuthStore((state) => !!state.session);
+  const isSignedIn = useAuthStore((state) => Boolean(state.session));
+  const { backgroundColor } = useTheme();
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor } }}>
       <Stack.Protected guard={Boolean(isSignedIn)}>
         <Stack.Screen name="(tabs)" />
       </Stack.Protected>

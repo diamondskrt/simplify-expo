@@ -1,5 +1,4 @@
-import { storageApi } from '~/shared/api';
-import { supabaseClient } from '~/shared/lib';
+import { storageApi, supabaseClient } from '~/shared/api';
 
 const profileApi = {
   async deleteAvatar(userId: string): Promise<void> {

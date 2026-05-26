@@ -1,1 +1,1 @@
-export { GetUserByIdDocument, SearchUsersDocument } from './api';
+export { GetUserByIdDocument } from './api';

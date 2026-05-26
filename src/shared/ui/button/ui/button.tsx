@@ -1,4 +1,3 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { createButton } from '@gluestack-ui/core/button/creator';
 import { useStyleContext, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import React from 'react';
@@ -22,7 +21,7 @@ const UIButton = createButton({
 });
 
 const Button = React.forwardRef<React.ComponentRef<typeof UIButton>, IButtonProps>(
-  ({ action = 'primary', className, size = 'md', variant = 'solid', ...props }, ref) => {
+  ({ action = 'default', className, size = 'md', variant = 'solid', ...props }, ref) => {
     return (
       <UIButton
         ref={ref}
@@ -63,7 +62,7 @@ const ButtonText = React.forwardRef<React.ComponentRef<typeof UIButton.Text>, IB
 
 const ButtonSpinner = UIButton.Spinner;
 
-const ButtonIcon = React.forwardRef<React.ComponentRef<typeof Ionicons>, IButtonIconProps>(
+const ButtonIcon = React.forwardRef<React.ComponentRef<typeof Icon>, IButtonIconProps>(
   function ButtonIcon({ className, size, ...props }, ref) {
     const {
       action: parentAction,
@@ -72,7 +71,7 @@ const ButtonIcon = React.forwardRef<React.ComponentRef<typeof Ionicons>, IButton
     } = useStyleContext(SCOPE);
 
     return (
-      <Ionicons
+      <Icon
         className={buttonIconStyle({
           class: className,
           parentVariants: {

@@ -14,7 +14,7 @@ const ScrollView = React.forwardRef<React.ComponentRef<typeof RNScrollView>, ISc
           justifyContent: 'center',
           padding: 20,
         }}
-        className={cn('bg-background', className)}
+        className={cn('bg-transparent', className)}
         ref={ref}
       />
     );

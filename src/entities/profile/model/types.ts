@@ -1,8 +1,5 @@
-import type z from 'zod';
+import type { GetUserByIdQuery } from '../api';
 
-import type { profileSchema, profileUpdateSchema } from '../config';
+type Profile = GetUserByIdQuery['userById'];
 
-type ProfileSchema = z.infer<typeof profileSchema>;
-type ProfileUpdateSchema = z.infer<typeof profileUpdateSchema>;
-
-export type { ProfileSchema, ProfileUpdateSchema };
+export type { Profile };

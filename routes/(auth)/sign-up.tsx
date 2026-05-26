@@ -1,3 +1,3 @@
-import { SignUpPage } from '~/pages/auth';
+import { AuthSignUpPage } from '~/pages/auth';
 
-export default SignUpPage;
+export default AuthSignUpPage;

@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import type { FieldValues } from 'react-hook-form';
 import type { GestureResponderEvent } from 'react-native';
 
@@ -11,9 +11,14 @@ export function useCTextFieldPassword<T extends FieldValues>({
   inputFieldProps: ICTextFieldProps<T>['inputFieldProps'];
   inputSlotProps: ICTextFieldProps<T>['inputSlotProps'];
 }) {
-  const [isShowPassword, setIsShowPassword] = React.useState(false);
+  const [isShowPassword, setIsShowPassword] = useState(false);
+  const isInputFieldTypePassword = inputFieldProps?.type === 'password';
 
-  const passwordType: IPasswordType = isShowPassword ? 'text' : 'password';
+  const passwordType: IPasswordType = isInputFieldTypePassword
+    ? isShowPassword
+      ? 'text'
+      : 'password'
+    : inputFieldProps?.type;
 
   const handleSetIsShowPassword = () => {
     setIsShowPassword((showState) => !showState);
@@ -26,7 +31,7 @@ export function useCTextFieldPassword<T extends FieldValues>({
 
   const gInputFieldProps: ICTextFieldProps<T>['inputFieldProps'] = {
     ...inputFieldProps,
-    type: inputFieldProps?.type === 'password' ? passwordType : inputFieldProps?.type,
+    type: isInputFieldTypePassword ? passwordType : inputFieldProps?.type,
     secureTextEntry: passwordType === 'password',
   };
 

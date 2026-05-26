@@ -1,11 +1,10 @@
-import { Stack } from 'expo-router';
-
 import { DefaultLayout } from '~/widgets/layouts';
+import { Tabs } from '~/widgets/tabs';
 
-export default function TabsLayout() {
+export default function TabsRouteLayout() {
   return (
     <DefaultLayout>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Tabs />
     </DefaultLayout>
   );
 }

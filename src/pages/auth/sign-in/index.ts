@@ -1,1 +1,1 @@
-export { SignInPage } from './ui';
+export { AuthSignInPage } from './ui';

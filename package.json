@@ -2,13 +2,22 @@
   "name": "simplify",
   "version": "1.0.0",
   "scripts": {
-    "start": "cross-env DARK_MODE=media expo start --clear",
-    "start:web": "cross-env DARK_MODE=class expo start --clear",
+    "start": "cross-env DARK_MODE=media expo start",
+    "start:web": "cross-env DARK_MODE=class expo start --clear --web",
     "codegen": "graphql-codegen --config codegen.ts",
     "prebuild": "expo prebuild",
-    "lint": "eslint \"**/*.{js,jsx,ts,tsx}\" --max-warnings=0 && prettier -c \"**/*.{js,jsx,ts,tsx,json}\"",
-    "format": "eslint \"**/*.{js,jsx,ts,tsx}\" --max-warnings=0 --fix && prettier \"**/*.{js,jsx,ts,tsx,json}\" --write",
+    "lint": "eslint \"**/*.{ts,tsx}\" --max-warnings=0 && prettier -c \"**/*.{js,jsx,ts,tsx,json}\"",
+    "format": "eslint \"**/*.{ts,tsx}\" --max-warnings=0 --fix && prettier \"**/*.{js,jsx,ts,tsx,json}\" --write",
+    "tsc": "tsc",
     "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --max-warnings=0"
+    ],
+    "*.{js,jsx,ts,tsx,json}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
     "@apollo/client": "^4.1.9",
@@ -18,7 +27,7 @@
     "@gluestack-ui/utils": "^3.0.21",
     "@gluestack/ui-next-adapter": "^3.0.3",
     "@hookform/resolvers": "^5.2.2",
-    "@legendapp/motion": "^2.3.0",
+    "@legendapp/motion": "^2.4.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.105.4",
     "@tanstack/react-query": "^5.100.10",
@@ -70,6 +79,7 @@
     "eslint-plugin-perfectionist": "^5.9.0",
     "eslint-plugin-prettier": "^5.5.5",
     "husky": "^9.1.7",
+    "lint-staged": "^17.0.5",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "supabase": "^2.98.2",
