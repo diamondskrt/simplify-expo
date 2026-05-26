@@ -8,7 +8,7 @@ const SafeAreaView = React.forwardRef<
   React.ComponentRef<typeof RNSafeAreaView>,
   ISafeAreaViewProps
 >(function SafeAreaView({ className, ...props }, ref) {
-  return <RNSafeAreaView {...props} className={cn('bg-background', className)} ref={ref} />;
+  return <RNSafeAreaView {...props} className={cn('bg-transparent', className)} ref={ref} />;
 });
 
 SafeAreaView.displayName = 'SafeAreaView';

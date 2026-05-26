@@ -2,8 +2,8 @@ import { AlertCircleIcon } from 'lucide-react-native';
 import React from 'react';
 
 import { TextField } from '../../text-field';
-import type { UIFormControl } from '../config';
 import type { IFormControlTextFieldProps } from '../model';
+import type { UIFormControl } from '../ui';
 
 import {
   FormControl,
@@ -20,11 +20,11 @@ const FormControlTextField = React.forwardRef<
   React.ComponentRef<typeof UIFormControl>,
   IFormControlTextFieldProps
 >(function FormControlTextField(
-  { label, description, errorMessage, formControlProps, textFieldProps },
+  { label, description, errorMessage, textFieldProps, ...props },
   ref,
 ) {
   return (
-    <FormControl {...formControlProps} ref={ref}>
+    <FormControl {...props} ref={ref}>
       <FormControlLabel>
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>

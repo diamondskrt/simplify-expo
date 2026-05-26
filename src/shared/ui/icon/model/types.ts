@@ -17,7 +17,7 @@ type ICreateIcon = React.ForwardRefExoticComponent<
 
 type ParameterTypes = Omit<Parameters<typeof createIcon>[0], 'Root'>;
 
-type IIConProps = IPrimitiveIcon &
+type IIConProps = Omit<IPrimitiveIcon, 'size'> &
   VariantProps<typeof iconStyle> &
   React.ComponentPropsWithoutRef<typeof UIIcon>;
 

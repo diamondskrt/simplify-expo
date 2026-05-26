@@ -1,2 +1,2 @@
-export { SignInPage } from './sign-in';
-export { SignUpPage } from './sign-up';
+export { AuthSignInPage } from './sign-in';
+export { AuthSignUpPage } from './sign-up';

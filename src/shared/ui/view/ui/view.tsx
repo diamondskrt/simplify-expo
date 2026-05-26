@@ -8,7 +8,7 @@ const View = React.forwardRef<React.ComponentRef<typeof RNView>, IViewProps>(fun
   { className, ...props },
   ref,
 ) {
-  return <RNView {...props} className={cn('bg-background', className)} ref={ref} />;
+  return <RNView {...props} className={cn('bg-transparent', className)} ref={ref} />;
 });
 
 View.displayName = 'View';

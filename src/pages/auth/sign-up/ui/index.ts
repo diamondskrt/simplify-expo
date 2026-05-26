@@ -1,1 +1,1 @@
-export { SignUpPage } from './sign-up';
+export { AuthSignUpPage } from './sign-up';

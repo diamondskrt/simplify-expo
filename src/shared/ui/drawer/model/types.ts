@@ -1,0 +1,55 @@
+import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
+import type { MotionComponentProps } from '@legendapp/motion';
+import type { ViewStyle } from 'react-native';
+
+import type { Pressable } from '../../pressable';
+import type { View } from '../../view';
+import type {
+  drawerBackdropStyle,
+  drawerBodyStyle,
+  drawerCloseButtonStyle,
+  drawerContentStyle,
+  drawerFooterStyle,
+  drawerHeaderStyle,
+  drawerStyle,
+} from '../config';
+import type { UIDrawer } from '../ui';
+
+type IAnimatedPressableProps = React.ComponentProps<typeof Pressable> &
+  MotionComponentProps<typeof Pressable, ViewStyle, unknown, unknown, unknown>;
+
+type IMotionViewProps = React.ComponentProps<typeof View> &
+  MotionComponentProps<typeof View, ViewStyle, unknown, unknown, unknown>;
+
+type IDrawerProps = React.ComponentProps<typeof UIDrawer> &
+  VariantProps<typeof drawerStyle> & { className?: string };
+
+type IDrawerBackdropProps = React.ComponentProps<typeof UIDrawer.Backdrop> &
+  VariantProps<typeof drawerBackdropStyle> & { className?: string };
+
+type IDrawerContentProps = React.ComponentProps<typeof UIDrawer.Content> &
+  VariantProps<typeof drawerContentStyle> & { className?: string };
+
+type IDrawerHeaderProps = React.ComponentProps<typeof UIDrawer.Header> &
+  VariantProps<typeof drawerHeaderStyle> & { className?: string };
+
+type IDrawerBodyProps = React.ComponentProps<typeof UIDrawer.Body> &
+  VariantProps<typeof drawerBodyStyle> & { className?: string };
+
+type IDrawerFooterProps = React.ComponentProps<typeof UIDrawer.Footer> &
+  VariantProps<typeof drawerFooterStyle> & { className?: string };
+
+type IDrawerCloseButtonProps = React.ComponentProps<typeof UIDrawer.CloseButton> &
+  VariantProps<typeof drawerCloseButtonStyle> & { className?: string };
+
+export type {
+  IAnimatedPressableProps,
+  IMotionViewProps,
+  IDrawerProps,
+  IDrawerBackdropProps,
+  IDrawerContentProps,
+  IDrawerHeaderProps,
+  IDrawerBodyProps,
+  IDrawerFooterProps,
+  IDrawerCloseButtonProps,
+};

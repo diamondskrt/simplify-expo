@@ -1,10 +1,10 @@
 import { create } from 'zustand';
 
-import type { ProfileSchema } from './types';
+import type { Profile } from './types';
 
 interface ProfileStore {
-  profile: ProfileSchema | null;
-  setProfile: (profile: ProfileSchema | null) => void;
+  profile: Profile;
+  setProfile: (profile: Profile) => void;
   reset: () => void;
 }
 
