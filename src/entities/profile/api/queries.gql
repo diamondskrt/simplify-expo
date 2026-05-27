@@ -1,5 +1,5 @@
 query GetUserById($userId: UUID!) {
-  userById(userId: $userId) {
+  userById(pUserId: $userId) {
     id
     email
     firstName

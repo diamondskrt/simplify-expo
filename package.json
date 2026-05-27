@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "start": "cross-env DARK_MODE=media expo start",
-    "start:web": "cross-env DARK_MODE=class expo start --clear --web",
+    "start:web": "cross-env DARK_MODE=class expo start --web",
     "codegen": "graphql-codegen --config codegen.ts",
     "prebuild": "expo prebuild",
     "lint": "eslint \"**/*.{ts,tsx}\" --max-warnings=0 && prettier -c \"**/*.{js,jsx,ts,tsx,json}\"",

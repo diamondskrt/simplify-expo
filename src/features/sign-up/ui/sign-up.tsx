@@ -27,6 +27,7 @@ export function SignUp() {
     defaultValues: {
       email: '',
       password: '',
+      confirmPassword: '',
     },
     mode: 'onChange',
   });
@@ -37,9 +38,9 @@ export function SignUp() {
 
   const isSignUpPending = isSubmitting || isPending;
 
-  const onSubmit = async (data: SignUpFormData) => {
+  const onSubmit = async ({ email, password }: SignUpFormData) => {
     try {
-      await signUp(data);
+      await signUp({ email, password });
       reset();
       router.replace('/(tabs)/profile');
     } catch (error) {
@@ -76,6 +77,21 @@ export function SignUp() {
           isInvalid={Boolean(errors.password)}
           cTextFieldProps={{
             name: 'password',
+            control,
+            inputFieldProps: {
+              type: 'password',
+              placeholder: '••••••',
+              secureTextEntry: true,
+            },
+          }}
+        />
+
+        <FormControlCTextField
+          label="Confirm Password"
+          errorMessage={errors.confirmPassword?.message}
+          isInvalid={Boolean(errors.confirmPassword)}
+          cTextFieldProps={{
+            name: 'confirmPassword',
             control,
             inputFieldProps: {
               type: 'password',

@@ -19,10 +19,10 @@ const config: CodegenConfig = {
   },
   config: {
     scalars: {
-      Datetime: 'string',
-      Date: 'string',
+      Datetime: 'Date',
+      Date: 'Date',
       UUID: 'string',
-      JSON: 'unknown',
+      JSON: 'JSON',
     },
   },
 };

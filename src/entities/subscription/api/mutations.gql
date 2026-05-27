@@ -1,0 +1,29 @@
+mutation CreateSubscription(
+  $title: String!,
+  $description: String!,
+  $price: BigFloat!,
+  $paymentInterval: String!,
+  $paymentDate: Date!,
+  $status: String!
+) {
+  createSubscription(
+    pTitle: $title
+    pDescription: $description
+    pPrice: $price
+    pStatus: $status
+    pPaymentInterval: $paymentInterval
+    pPaymentDate: $paymentDate
+  ) {
+    id
+    userId
+    title
+    description
+    price
+    paymentInterval
+    paymentDate
+    nextBillingDate
+    status
+    createdAt
+    updatedAt
+  }
+}
