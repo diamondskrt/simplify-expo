@@ -10,9 +10,9 @@ export interface Scalars {
   BigFloat: { input: unknown; output: unknown };
   BigInt: { input: unknown; output: unknown };
   Cursor: { input: unknown; output: unknown };
-  Date: { input: string; output: string };
-  Datetime: { input: string; output: string };
-  JSON: { input: unknown; output: unknown };
+  Date: { input: Date; output: Date };
+  Datetime: { input: Date; output: Date };
+  JSON: { input: JSON; output: JSON };
   Opaque: { input: unknown; output: unknown };
   Time: { input: unknown; output: unknown };
   UUID: { input: string; output: string };
@@ -172,12 +172,55 @@ export interface IntListFilter {
 /** The root type for creating and mutating data */
 export interface Mutation {
   __typename?: 'Mutation';
+  calculateNextBillingDate?: Maybe<Scalars['Date']['output']>;
+  /** Adds Subscription record to the collection. Returns the newly created record. */
+  createSubscription?: Maybe<Subscriptions>;
+  /** Deletes zero or more records from the `Subscriptions` collection */
+  deleteFromSubscriptionsCollection: SubscriptionsDeleteResponse;
   /** Deletes zero or more records from the `Users` collection */
   deleteFromUsersCollection: UsersDeleteResponse;
+  /** Deletes Subscription record from the collection. */
+  deleteSubscription?: Maybe<Scalars['Boolean']['output']>;
+  /** Retrieves all Subscription records from the collection. */
+  getAllSubscriptions?: Maybe<SubscriptionsConnection>;
+  /** Adds one or more `Subscriptions` records to the collection */
+  insertIntoSubscriptionsCollection?: Maybe<SubscriptionsInsertResponse>;
   /** Adds one or more `Users` records to the collection */
   insertIntoUsersCollection?: Maybe<UsersInsertResponse>;
+  /** Updates Subscription record in the collection. Returns the updated record. */
+  updateSubscription?: Maybe<Subscriptions>;
+  /** Updates zero or more records in the `Subscriptions` collection */
+  updateSubscriptionsCollection: SubscriptionsUpdateResponse;
+  /** Updates User record in the collection. Returns the updated record. */
+  updateUser?: Maybe<Users>;
   /** Updates zero or more records in the `Users` collection */
   updateUsersCollection: UsersUpdateResponse;
+  validatePaymentDateParam?: Maybe<Scalars['Opaque']['output']>;
+  validateSubscriptionParams?: Maybe<Scalars['Opaque']['output']>;
+  validateUserParams?: Maybe<Scalars['Opaque']['output']>;
+}
+
+/** The root type for creating and mutating data */
+export interface MutationCalculateNextBillingDateArgs {
+  pPaymentDate: Scalars['Date']['input'];
+  pPaymentInterval: Scalars['String']['input'];
+  pStatus: Scalars['String']['input'];
+}
+
+/** The root type for creating and mutating data */
+export interface MutationCreateSubscriptionArgs {
+  pDescription: Scalars['String']['input'];
+  pPaymentDate: Scalars['Date']['input'];
+  pPaymentInterval: Scalars['String']['input'];
+  pPrice: Scalars['BigFloat']['input'];
+  pStatus: Scalars['String']['input'];
+  pTitle: Scalars['String']['input'];
+}
+
+/** The root type for creating and mutating data */
+export interface MutationDeleteFromSubscriptionsCollectionArgs {
+  atMost?: Scalars['Int']['input'];
+  filter?: InputMaybe<SubscriptionsFilter>;
 }
 
 /** The root type for creating and mutating data */
@@ -187,8 +230,56 @@ export interface MutationDeleteFromUsersCollectionArgs {
 }
 
 /** The root type for creating and mutating data */
+export interface MutationDeleteSubscriptionArgs {
+  pSubscriptionId: Scalars['UUID']['input'];
+}
+
+/** The root type for creating and mutating data */
+export interface MutationGetAllSubscriptionsArgs {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  filter?: InputMaybe<SubscriptionsFilter>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubscriptionsOrderBy[]>;
+  pCursor?: InputMaybe<Scalars['UUID']['input']>;
+  pLimit?: InputMaybe<Scalars['Int']['input']>;
+}
+
+/** The root type for creating and mutating data */
+export interface MutationInsertIntoSubscriptionsCollectionArgs {
+  objects: SubscriptionsInsertInput[];
+}
+
+/** The root type for creating and mutating data */
 export interface MutationInsertIntoUsersCollectionArgs {
   objects: UsersInsertInput[];
+}
+
+/** The root type for creating and mutating data */
+export interface MutationUpdateSubscriptionArgs {
+  pDescription?: InputMaybe<Scalars['String']['input']>;
+  pPaymentDate?: InputMaybe<Scalars['Date']['input']>;
+  pPaymentInterval?: InputMaybe<Scalars['String']['input']>;
+  pPrice?: InputMaybe<Scalars['BigFloat']['input']>;
+  pStatus?: InputMaybe<Scalars['String']['input']>;
+  pSubscriptionId: Scalars['UUID']['input'];
+  pTitle?: InputMaybe<Scalars['String']['input']>;
+}
+
+/** The root type for creating and mutating data */
+export interface MutationUpdateSubscriptionsCollectionArgs {
+  atMost?: Scalars['Int']['input'];
+  filter?: InputMaybe<SubscriptionsFilter>;
+  set: SubscriptionsUpdateInput;
+}
+
+/** The root type for creating and mutating data */
+export interface MutationUpdateUserArgs {
+  pAvatarUrl?: InputMaybe<Scalars['String']['input']>;
+  pFirstName?: InputMaybe<Scalars['String']['input']>;
+  pLastName?: InputMaybe<Scalars['String']['input']>;
 }
 
 /** The root type for creating and mutating data */
@@ -196,6 +287,27 @@ export interface MutationUpdateUsersCollectionArgs {
   atMost?: Scalars['Int']['input'];
   filter?: InputMaybe<UsersFilter>;
   set: UsersUpdateInput;
+}
+
+/** The root type for creating and mutating data */
+export interface MutationValidatePaymentDateParamArgs {
+  pPaymentDate: Scalars['Date']['input'];
+}
+
+/** The root type for creating and mutating data */
+export interface MutationValidateSubscriptionParamsArgs {
+  pDescription: Scalars['String']['input'];
+  pPaymentInterval: Scalars['String']['input'];
+  pPrice: Scalars['BigFloat']['input'];
+  pStatus: Scalars['String']['input'];
+  pTitle: Scalars['String']['input'];
+}
+
+/** The root type for creating and mutating data */
+export interface MutationValidateUserParamsArgs {
+  pAvatarUrl: Scalars['String']['input'];
+  pFirstName: Scalars['String']['input'];
+  pLastName: Scalars['String']['input'];
 }
 
 export interface Node {
@@ -235,9 +347,15 @@ export interface Query {
   /** Retrieve a record by its `ID` */
   node?: Maybe<Node>;
   showLimit?: Maybe<Scalars['Float']['output']>;
+  /** Retrieves Subscription record by ID from the collection. */
+  subscriptionById?: Maybe<Subscriptions>;
+  /** A pagable collection of type `Subscriptions` */
+  subscriptionsCollection?: Maybe<SubscriptionsConnection>;
+  /** Retrieves User record by ID from the collection. */
   userById?: Maybe<Users>;
   /** A pagable collection of type `Users` */
   usersCollection?: Maybe<UsersConnection>;
+  /** Searches for User records in the collection. */
   usersSearch?: Maybe<UsersConnection>;
 }
 
@@ -247,8 +365,24 @@ export interface QueryNodeArgs {
 }
 
 /** The root type for querying data */
+export interface QuerySubscriptionByIdArgs {
+  pSubscriptionId: Scalars['UUID']['input'];
+}
+
+/** The root type for querying data */
+export interface QuerySubscriptionsCollectionArgs {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  filter?: InputMaybe<SubscriptionsFilter>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<SubscriptionsOrderBy[]>;
+}
+
+/** The root type for querying data */
 export interface QueryUserByIdArgs {
-  userId: Scalars['UUID']['input'];
+  pUserId: Scalars['UUID']['input'];
 }
 
 /** The root type for querying data */
@@ -271,7 +405,7 @@ export interface QueryUsersSearchArgs {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<UsersOrderBy[]>;
-  searchTerm: Scalars['String']['input'];
+  pSearchTerm: Scalars['String']['input'];
 }
 
 /** Boolean expression comparing fields on type "String" */
@@ -298,6 +432,122 @@ export interface StringListFilter {
   eq?: InputMaybe<Scalars['String']['input'][]>;
   is?: InputMaybe<FilterIs>;
   overlaps?: InputMaybe<Scalars['String']['input'][]>;
+}
+
+export type Subscriptions = Node & {
+  __typename?: 'Subscriptions';
+  createdAt: Scalars['Datetime']['output'];
+  description: Scalars['String']['output'];
+  id: Scalars['UUID']['output'];
+  nextBillingDate?: Maybe<Scalars['Date']['output']>;
+  /** Globally Unique Record Identifier */
+  nodeId: Scalars['ID']['output'];
+  paymentDate: Scalars['Date']['output'];
+  paymentInterval: Scalars['String']['output'];
+  price: Scalars['BigFloat']['output'];
+  status: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updatedAt: Scalars['Datetime']['output'];
+  userId: Scalars['UUID']['output'];
+};
+
+export interface SubscriptionsConnection {
+  __typename?: 'SubscriptionsConnection';
+  edges: SubscriptionsEdge[];
+  pageInfo: PageInfo;
+}
+
+export interface SubscriptionsDeleteResponse {
+  __typename?: 'SubscriptionsDeleteResponse';
+  /** Count of the records impacted by the mutation */
+  affectedCount: Scalars['Int']['output'];
+  /** Array of records impacted by the mutation */
+  records: Subscriptions[];
+}
+
+export interface SubscriptionsEdge {
+  __typename?: 'SubscriptionsEdge';
+  cursor: Scalars['String']['output'];
+  node: Subscriptions;
+}
+
+export interface SubscriptionsFilter {
+  /** Returns true only if all its inner filters are true, otherwise returns false */
+  and?: InputMaybe<SubscriptionsFilter[]>;
+  createdAt?: InputMaybe<DatetimeFilter>;
+  description?: InputMaybe<StringFilter>;
+  id?: InputMaybe<UuidFilter>;
+  nextBillingDate?: InputMaybe<DateFilter>;
+  nodeId?: InputMaybe<IdFilter>;
+  /** Negates a filter */
+  not?: InputMaybe<SubscriptionsFilter>;
+  /** Returns true if at least one of its inner filters is true, otherwise returns false */
+  or?: InputMaybe<SubscriptionsFilter[]>;
+  paymentDate?: InputMaybe<DateFilter>;
+  paymentInterval?: InputMaybe<StringFilter>;
+  price?: InputMaybe<BigFloatFilter>;
+  status?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  updatedAt?: InputMaybe<DatetimeFilter>;
+  userId?: InputMaybe<UuidFilter>;
+}
+
+export interface SubscriptionsInsertInput {
+  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+  nextBillingDate?: InputMaybe<Scalars['Date']['input']>;
+  paymentDate?: InputMaybe<Scalars['Date']['input']>;
+  paymentInterval?: InputMaybe<Scalars['String']['input']>;
+  price?: InputMaybe<Scalars['BigFloat']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
+  userId?: InputMaybe<Scalars['UUID']['input']>;
+}
+
+export interface SubscriptionsInsertResponse {
+  __typename?: 'SubscriptionsInsertResponse';
+  /** Count of the records impacted by the mutation */
+  affectedCount: Scalars['Int']['output'];
+  /** Array of records impacted by the mutation */
+  records: Subscriptions[];
+}
+
+export interface SubscriptionsOrderBy {
+  createdAt?: InputMaybe<OrderByDirection>;
+  description?: InputMaybe<OrderByDirection>;
+  id?: InputMaybe<OrderByDirection>;
+  nextBillingDate?: InputMaybe<OrderByDirection>;
+  paymentDate?: InputMaybe<OrderByDirection>;
+  paymentInterval?: InputMaybe<OrderByDirection>;
+  price?: InputMaybe<OrderByDirection>;
+  status?: InputMaybe<OrderByDirection>;
+  title?: InputMaybe<OrderByDirection>;
+  updatedAt?: InputMaybe<OrderByDirection>;
+  userId?: InputMaybe<OrderByDirection>;
+}
+
+export interface SubscriptionsUpdateInput {
+  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+  nextBillingDate?: InputMaybe<Scalars['Date']['input']>;
+  paymentDate?: InputMaybe<Scalars['Date']['input']>;
+  paymentInterval?: InputMaybe<Scalars['String']['input']>;
+  price?: InputMaybe<Scalars['BigFloat']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
+  userId?: InputMaybe<Scalars['UUID']['input']>;
+}
+
+export interface SubscriptionsUpdateResponse {
+  __typename?: 'SubscriptionsUpdateResponse';
+  /** Count of the records impacted by the mutation */
+  affectedCount: Scalars['Int']['output'];
+  /** Array of records impacted by the mutation */
+  records: Subscriptions[];
 }
 
 /** Boolean expression comparing fields on type "Time" */
@@ -342,13 +592,13 @@ export type Users = Node & {
   __typename?: 'Users';
   avatarUrl?: Maybe<Scalars['String']['output']>;
   createdAt: Scalars['Datetime']['output'];
-  email?: Maybe<Scalars['String']['output']>;
+  email: Scalars['String']['output'];
   firstName?: Maybe<Scalars['String']['output']>;
   id: Scalars['UUID']['output'];
   lastName?: Maybe<Scalars['String']['output']>;
   /** Globally Unique Record Identifier */
   nodeId: Scalars['ID']['output'];
-  roles?: Maybe<Maybe<Scalars['String']['output']>[]>;
+  roles: Maybe<Scalars['String']['output']>[];
   updatedAt: Scalars['Datetime']['output'];
 };
 
