@@ -1,17 +1,38 @@
 import { PrimitiveIcon } from '@gluestack-ui/core/icon/creator';
-import { useStyleContext } from '@gluestack-ui/utils/nativewind-utils';
+import { createInput } from '@gluestack-ui/core/input/creator';
+import {
+  useStyleContext,
+  withStyleContext,
+} from '@gluestack-ui/utils/nativewind-utils';
 import { cssInterop } from 'nativewind';
 import React from 'react';
+import { TextInput } from 'react-native';
+import { MaskedTextInput } from 'react-native-advanced-input-mask';
 
+import { Icon } from '../../icon';
+import { Pressable } from '../../pressable';
+import { View } from '../../view';
 import {
   inputFieldStyle,
   inputIconStyle,
   inputSlotStyle,
   inputStyle,
   SCOPE,
-  UIInput,
 } from '../config';
-import type { IInputFieldProps, IInputIconProps, IInputProps, IInputSlotProps } from '../model';
+import type {
+  IInputFieldProps,
+  IInputIconProps,
+  IInputProps,
+  IInputSlotProps,
+  IMaskedInputFieldProps,
+} from '../model';
+
+const UIInput = createInput({
+  Root: withStyleContext(View, SCOPE),
+  Icon: Icon,
+  Slot: Pressable,
+  Input: TextInput,
+});
 
 cssInterop(PrimitiveIcon, {
   className: {
@@ -26,76 +47,103 @@ cssInterop(PrimitiveIcon, {
   },
 });
 
-const Input = React.forwardRef<React.ComponentRef<typeof UIInput>, IInputProps>(function Input(
-  { className, variant = 'rounded', size = 'md', ...props },
-  ref,
-) {
+const Input = React.forwardRef<React.ComponentRef<typeof UIInput>, IInputProps>(
+  function Input(
+    { className, variant = 'rounded', size = 'md', ...props },
+    ref
+  ) {
+    return (
+      <UIInput
+        ref={ref}
+        {...props}
+        className={inputStyle({ variant, size, class: className })}
+        context={{ variant, size }}
+      />
+    );
+  }
+);
+
+const InputIcon = React.forwardRef<
+  React.ComponentRef<typeof UIInput.Icon>,
+  IInputIconProps
+>(function InputIcon({ className, size, ...props }, ref) {
+  const { size: parentSize } = useStyleContext(SCOPE);
+
   return (
-    <UIInput
+    <UIInput.Icon
       ref={ref}
       {...props}
-      className={inputStyle({ variant, size, class: className })}
-      context={{ variant, size }}
+      className={inputIconStyle({
+        parentVariants: {
+          size: parentSize,
+        },
+        class: className,
+      })}
     />
   );
 });
 
-const InputIcon = React.forwardRef<React.ComponentRef<typeof UIInput.Icon>, IInputIconProps>(
-  function InputIcon({ className, size, ...props }, ref) {
-    const { size: parentSize } = useStyleContext(SCOPE);
+const InputSlot = React.forwardRef<
+  React.ComponentRef<typeof UIInput.Slot>,
+  IInputSlotProps
+>(function InputSlot({ className, ...props }, ref) {
+  return (
+    <UIInput.Slot
+      ref={ref}
+      {...props}
+      className={inputSlotStyle({
+        class: className,
+      })}
+    />
+  );
+});
 
-    return (
-      <UIInput.Icon
-        ref={ref}
-        {...props}
-        className={inputIconStyle({
-          parentVariants: {
-            size: parentSize,
-          },
-          class: className,
-        })}
-      />
-    );
-  },
-);
+const InputField = React.forwardRef<
+  React.ComponentRef<typeof UIInput.Input>,
+  IInputFieldProps
+>(function InputField({ className, ...props }, ref) {
+  const { variant: parentVariant, size: parentSize } = useStyleContext(SCOPE);
 
-const InputSlot = React.forwardRef<React.ComponentRef<typeof UIInput.Slot>, IInputSlotProps>(
-  function InputSlot({ className, ...props }, ref) {
-    return (
-      <UIInput.Slot
-        ref={ref}
-        {...props}
-        className={inputSlotStyle({
-          class: className,
-        })}
-      />
-    );
-  },
-);
+  return (
+    <UIInput.Input
+      ref={ref}
+      {...props}
+      className={inputFieldStyle({
+        parentVariants: {
+          variant: parentVariant,
+          size: parentSize,
+        },
+        class: className,
+      })}
+    />
+  );
+});
 
-const InputField = React.forwardRef<React.ComponentRef<typeof UIInput.Input>, IInputFieldProps>(
-  function InputField({ className, ...props }, ref) {
-    const { variant: parentVariant, size: parentSize } = useStyleContext(SCOPE);
+const MaskedInputField = React.forwardRef<
+  React.ComponentRef<typeof MaskedTextInput>,
+  IMaskedInputFieldProps
+>(function MaskedInput({ className, ...props }, ref) {
+  const { variant: parentVariant, size: parentSize } = useStyleContext(SCOPE);
 
-    return (
-      <UIInput.Input
-        ref={ref}
-        {...props}
-        className={inputFieldStyle({
-          parentVariants: {
-            variant: parentVariant,
-            size: parentSize,
-          },
-          class: className,
-        })}
-      />
-    );
-  },
-);
+  return (
+    <MaskedTextInput
+      ref={ref}
+      {...props}
+      className={inputFieldStyle({
+        parentVariants: {
+          variant: parentVariant,
+          size: parentSize,
+        },
+        class: className,
+      })}
+    />
+  );
+});
 
 Input.displayName = 'Input';
 InputIcon.displayName = 'InputIcon';
 InputSlot.displayName = 'InputSlot';
 InputField.displayName = 'InputField';
+MaskedInputField.displayName = 'MaskedInput';
 
-export { Input, InputField, InputIcon, InputSlot };
+export { UIInput, Input, InputField, InputIcon, InputSlot, MaskedInputField };

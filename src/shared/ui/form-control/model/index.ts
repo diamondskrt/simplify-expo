@@ -8,6 +8,9 @@ export type {
   IFormControlLabelTextProps,
   IFormControlHelperProps,
   IFormControlHelperTextProps,
-  IFormControlTextFieldProps,
   IFormControlCTextFieldProps,
+  IFormControlCMaskedTextFieldProps,
+  IFormControlCSelectProps,
+  IFormControlCustomCompProps,
+  IFormControlTextFieldProps,
 } from './types';

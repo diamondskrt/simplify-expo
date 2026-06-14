@@ -2,21 +2,27 @@ import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react-native';
 
 import type { IThemeItem } from '../model';
 
-const PREFERRED_THEME = 'light';
+enum EThemes {
+  LIGHT = 'light',
+  DARK = 'dark',
+  SYSTEM = 'system',
+}
+
+const PREFERRED_THEME = EThemes.DARK;
 
 const themeItems: IThemeItem[] = [
   {
     icon: SunIcon,
-    label: 'light',
+    label: EThemes.LIGHT,
   },
   {
     icon: MonitorIcon,
-    label: 'system',
+    label: EThemes.SYSTEM,
   },
   {
     icon: MoonIcon,
-    label: 'dark',
+    label: EThemes.DARK,
   },
 ];
 
-export { PREFERRED_THEME, themeItems };
+export { PREFERRED_THEME, themeItems, EThemes };

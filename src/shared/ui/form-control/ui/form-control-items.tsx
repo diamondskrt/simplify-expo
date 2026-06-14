@@ -1,6 +1,9 @@
 import { createFormControl } from '@gluestack-ui/core/form-control/creator';
 import { PrimitiveIcon } from '@gluestack-ui/core/icon/creator';
-import { useStyleContext, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
+import {
+  useStyleContext,
+  withStyleContext,
+} from '@gluestack-ui/utils/nativewind-utils';
 import { cssInterop } from 'nativewind';
 import React from 'react';
 
@@ -44,18 +47,19 @@ cssInterop(PrimitiveIcon, {
   },
 });
 
-const FormControl = React.forwardRef<React.ComponentRef<typeof UIFormControl>, IFormControlProps>(
-  function FormControl({ className, size = 'md', ...props }, ref) {
-    return (
-      <UIFormControl
-        ref={ref}
-        className={formControlStyle({ size, class: className })}
-        {...props}
-        context={{ size }}
-      />
-    );
-  },
-);
+const FormControl = React.forwardRef<
+  React.ComponentRef<typeof UIFormControl>,
+  IFormControlProps
+>(function FormControl({ className, size = 'md', ...props }, ref) {
+  return (
+    <UIFormControl
+      ref={ref}
+      className={formControlStyle({ size, class: className })}
+      {...props}
+      context={{ size }}
+    />
+  );
+});
 
 const FormControlLabelAstrick = React.forwardRef<
   React.ComponentRef<typeof Text>,
@@ -121,7 +125,10 @@ const FormControlErrorIcon = React.forwardRef<
         size={size}
       />
     );
-  } else if ((props.height !== undefined || props.width !== undefined) && size === undefined) {
+  } else if (
+    (props.height !== undefined || props.width !== undefined) &&
+    size === undefined
+  ) {
     return (
       <UIFormControl.Error.Icon
         ref={ref}

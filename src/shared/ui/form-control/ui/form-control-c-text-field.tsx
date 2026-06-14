@@ -25,9 +25,11 @@ export function FormControlCTextField<T extends FieldValues>({
 }: IFormControlCTextFieldProps<T>) {
   return (
     <FormControl {...formControlProps}>
-      <FormControlLabel>
-        <FormControlLabelText>{label}</FormControlLabelText>
-      </FormControlLabel>
+      {label && (
+        <FormControlLabel>
+          <FormControlLabelText>{label}</FormControlLabelText>
+        </FormControlLabel>
+      )}
       <CTextField {...cTextFieldProps} />
       {description && (
         <FormControlHelper>
@@ -37,7 +39,9 @@ export function FormControlCTextField<T extends FieldValues>({
       {errorMessage && (
         <FormControlError>
           <FormControlErrorIcon as={AlertCircleIcon} className="text-error" />
-          <FormControlErrorText className="text-error">{errorMessage}</FormControlErrorText>
+          <FormControlErrorText className="text-error">
+            {errorMessage}
+          </FormControlErrorText>
         </FormControlError>
       )}
     </FormControl>

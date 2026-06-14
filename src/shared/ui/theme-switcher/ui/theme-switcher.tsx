@@ -9,7 +9,7 @@ import { useThemeStore } from '../lib';
 import type { IThemeItem } from '../model';
 
 export function ThemeSwitcher() {
-  const { setTheme, theme } = useThemeStore();
+  const themeStore = useThemeStore();
 
   return (
     <>
@@ -20,17 +20,20 @@ export function ThemeSwitcher() {
             <View
               className={cn(
                 'flex h-10 w-10 items-center justify-center rounded-full',
-                theme === themeItem.label && 'bg-muted',
-              )}>
+                themeStore.theme === themeItem.label && 'bg-muted'
+              )}
+            >
               <PressableIcon
                 iconProps={{
                   as: themeItem.icon,
                   className:
-                    theme === themeItem.label
+                    themeStore.theme === themeItem.label
                       ? 'text-muted-foreground'
                       : 'text-background-foreground',
                 }}
-                pressableProps={{ onPress: () => setTheme(themeItem.label) }}
+                pressableProps={{
+                  onPress: () => themeStore.setTheme(themeItem.label),
+                }}
               />
             </View>
           )}

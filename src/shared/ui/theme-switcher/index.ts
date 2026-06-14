@@ -1,4 +1,3 @@
-export { PREFERRED_THEME } from './config';
+export { PREFERRED_THEME, EThemes } from './config';
 export { useTheme } from './hooks';
-export type { ITheme } from './model';
 export { ThemeSwitcher } from './ui';

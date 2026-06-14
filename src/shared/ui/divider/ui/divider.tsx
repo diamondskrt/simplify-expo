@@ -5,10 +5,10 @@ import { View } from '../../view';
 import { dividerStyle } from '../config';
 import type { IUIDividerProps } from '../model';
 
-const Divider = React.forwardRef<React.ComponentRef<typeof View>, IUIDividerProps>(function Divider(
-  { className, orientation = 'horizontal', ...props },
-  ref,
-) {
+const Divider = React.forwardRef<
+  React.ComponentRef<typeof View>,
+  IUIDividerProps
+>(function Divider({ className, orientation = 'horizontal', ...props }, ref) {
   return (
     <View
       ref={ref}

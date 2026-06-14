@@ -16,8 +16,9 @@ const createIconUI = ({ ...props }: ParameterTypes) => {
       className,
       size,
       ...inComingProps
-    }: VariantProps<typeof iconStyle> & React.ComponentPropsWithoutRef<typeof UIIconCreateIcon>,
-    ref,
+    }: VariantProps<typeof iconStyle> &
+      React.ComponentPropsWithoutRef<typeof UIIconCreateIcon>,
+    ref
   ) {
     return (
       <UIIconCreateIcon

@@ -38,12 +38,14 @@ module.exports = {
     {
       // Для цветов, которые могут иметь -foreground
       pattern: new RegExp(
-        `^(bg|border|text|stroke|fill)-(${colorsWithPossibleForeground.join('|')})(-foreground)?$`,
+        `^(bg|border|text|stroke|fill)-(${colorsWithPossibleForeground.join('|')})(-foreground)?$`
       ),
     },
     {
       // Для цветов без -foreground
-      pattern: new RegExp(`^(bg|border|text|stroke|fill)-(${colorsWithoutForeground.join('|')})$`),
+      pattern: new RegExp(
+        `^(bg|border|text|stroke|fill)-(${colorsWithoutForeground.join('|')})$`
+      ),
     },
   ],
   theme: {
@@ -51,7 +53,8 @@ module.exports = {
       accent: 'rgb(var(--color-accent)/<alpha-value>)',
       'accent-foreground': 'rgb(var(--color-accent-foreground)/<alpha-value>)',
       background: 'rgb(var(--color-background)/<alpha-value>)',
-      'background-foreground': 'rgb(var(--color-background-foreground)/<alpha-value>)',
+      'background-foreground':
+        'rgb(var(--color-background-foreground)/<alpha-value>)',
       border: 'rgb(var(--color-border))',
       card: 'rgb(var(--color-card)/<alpha-value>)',
       'card-foreground': 'rgb(var(--color-card-foreground)/<alpha-value>)',
@@ -66,24 +69,32 @@ module.exports = {
       muted: 'rgb(var(--color-muted)/<alpha-value>)',
       'muted-foreground': 'rgb(var(--color-muted-foreground)/<alpha-value>)',
       popover: 'rgb(var(--color-popover)/<alpha-value>)',
-      'popover-foreground': 'rgb(var(--color-popover-foreground)/<alpha-value>)',
+      'popover-foreground':
+        'rgb(var(--color-popover-foreground)/<alpha-value>)',
       primary: 'rgb(var(--color-primary)/<alpha-value>)',
-      'primary-foreground': 'rgb(var(--color-primary-foreground)/<alpha-value>)',
+      'primary-foreground':
+        'rgb(var(--color-primary-foreground)/<alpha-value>)',
       ring: 'rgb(var(--color-ring)/<alpha-value>)',
       secondary: 'rgb(var(--color-secondary)/<alpha-value>)',
-      'secondary-foreground': 'rgb(var(--color-secondary-foreground)/<alpha-value>)',
+      'secondary-foreground':
+        'rgb(var(--color-secondary-foreground)/<alpha-value>)',
       sidebar: 'rgb(var(--color-sidebar)/<alpha-value>)',
       'sidebar-accent': 'rgb(var(--color-sidebar-accent)/<alpha-value>)',
-      'sidebar-accent-foreground': 'rgb(var(--color-sidebar-accent-foreground)/<alpha-value>)',
+      'sidebar-accent-foreground':
+        'rgb(var(--color-sidebar-accent-foreground)/<alpha-value>)',
       'sidebar-border': 'rgb(var(--color-sidebar-border))',
-      'sidebar-foreground': 'rgb(var(--color-sidebar-foreground)/<alpha-value>)',
+      'sidebar-foreground':
+        'rgb(var(--color-sidebar-foreground)/<alpha-value>)',
       'sidebar-primary': 'rgb(var(--color-sidebar-primary)/<alpha-value>)',
-      'sidebar-primary-foreground': 'rgb(var(--color-sidebar-primary-foreground)/<alpha-value>)',
+      'sidebar-primary-foreground':
+        'rgb(var(--color-sidebar-primary-foreground)/<alpha-value>)',
       'sidebar-ring': 'rgb(var(--color-sidebar-ring)/<alpha-value>)',
       success: 'rgb(var(--color-success)/<alpha-value>)',
-      'success-foreground': 'rgb(var(--color-success-foreground)/<alpha-value>)',
+      'success-foreground':
+        'rgb(var(--color-success-foreground)/<alpha-value>)',
       warning: 'rgb(var(--color-warning)/<alpha-value>)',
-      'warning-foreground': 'rgb(var(--color-warning-foreground)/<alpha-value>)',
+      'warning-foreground':
+        'rgb(var(--color-warning-foreground)/<alpha-value>)',
       transparent: 'transparent',
       white: 'white',
       black: 'black',

@@ -1,0 +1,1 @@
+export { imageStyle } from './styles';

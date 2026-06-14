@@ -1,19 +1,25 @@
-import { HomeIcon, SearchIcon } from 'lucide-react-native';
+import { HomeIcon, SearchIcon, UserIcon } from 'lucide-react-native';
 
 import type { ITab } from '../model';
 
 const tabs: ITab[] = [
   {
-    name: 'home',
-    href: '/',
+    name: 'tabs-home',
+    href: '/(tabs)',
     label: 'Home',
     icon: HomeIcon,
   },
   {
-    name: 'subscription-list',
-    href: '/subscription/list',
+    name: 'tabs-subscription-list',
+    href: '/(tabs)/subscription/list',
     label: 'Subscription List',
     icon: SearchIcon,
+  },
+  {
+    name: 'tabs-profile',
+    href: '/(tabs)/profile',
+    label: 'Profile',
+    icon: UserIcon,
   },
 ];
 

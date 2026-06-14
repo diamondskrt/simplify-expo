@@ -1,12 +1,19 @@
-import { ApolloClient, ApolloLink, HttpLink, InMemoryCache } from '@apollo/client';
+import {
+  ApolloClient,
+  ApolloLink,
+  HttpLink,
+  InMemoryCache,
+} from '@apollo/client';
 
 import { useAuthStore } from './auth';
 
-const supabaseGrapqlUrl = process.env.EXPO_PUBLIC_SUPABASE_GRAPHQL_URL ?? '';
-const supabasePublishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
+const graphqlUrl = process.env.EXPO_PUBLIC_GRAPHQL_URL ?? '';
+const supabasePublishableKey =
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
 const httpLink = new HttpLink({
-  uri: supabaseGrapqlUrl,
+  uri: graphqlUrl,
+  credentials: 'include',
 });
 
 const authLink = new ApolloLink((operation, forward) => {
@@ -15,7 +22,9 @@ const authLink = new ApolloLink((operation, forward) => {
   operation.setContext({
     headers: {
       apikey: supabasePublishableKey,
-      Authorization: session?.access_token ? `Bearer ${session.access_token}` : '',
+      Authorization: session?.access_token
+        ? `Bearer ${session.access_token}`
+        : '',
     },
   });
 

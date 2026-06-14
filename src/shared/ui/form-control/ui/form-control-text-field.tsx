@@ -3,7 +3,6 @@ import React from 'react';
 
 import { TextField } from '../../text-field';
 import type { IFormControlTextFieldProps } from '../model';
-import type { UIFormControl } from '../ui';
 
 import {
   FormControl,
@@ -16,15 +15,15 @@ import {
   FormControlLabelText,
 } from './form-control-items';
 
-const FormControlTextField = React.forwardRef<
-  React.ComponentRef<typeof UIFormControl>,
-  IFormControlTextFieldProps
->(function FormControlTextField(
-  { label, description, errorMessage, textFieldProps, ...props },
-  ref,
-) {
+export function FormControlTextField({
+  label,
+  description,
+  errorMessage,
+  textFieldProps,
+  ...formControlProps
+}: IFormControlTextFieldProps) {
   return (
-    <FormControl {...props} ref={ref}>
+    <FormControl {...formControlProps}>
       <FormControlLabel>
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>
@@ -37,13 +36,11 @@ const FormControlTextField = React.forwardRef<
       {errorMessage && (
         <FormControlError>
           <FormControlErrorIcon as={AlertCircleIcon} className="text-error" />
-          <FormControlErrorText className="text-error">{errorMessage}</FormControlErrorText>
+          <FormControlErrorText className="text-error">
+            {errorMessage}
+          </FormControlErrorText>
         </FormControlError>
       )}
     </FormControl>
   );
-});
-
-FormControlTextField.displayName = 'FormControlTextField';
-
-export { FormControlTextField };
+}

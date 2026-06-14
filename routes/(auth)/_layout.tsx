@@ -4,13 +4,16 @@ import { useTheme } from '~/shared/ui';
 import { AuthLayout } from '~/widgets/layouts';
 
 export default function AuthRouteLayout() {
-  const { backgroundColor } = useTheme();
+  const { stackBackgroundColor } = useTheme();
 
   return (
     <AuthLayout>
       <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor } }}
         initialRouteName="sign-in"
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: stackBackgroundColor },
+        }}
       />
     </AuthLayout>
   );

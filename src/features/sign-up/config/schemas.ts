@@ -15,7 +15,9 @@ const signUpSchema = z
       .regex(/^(?=.*[A-Za-z])(?=.*\d)/, {
         message: 'Password must contain at least 1 letter and 1 number',
       }),
-    confirmPassword: z.string().min(1, { message: 'Please confirm your password' }),
+    confirmPassword: z
+      .string()
+      .min(1, { message: 'Please confirm your password' }),
   })
   .refine(({ password, confirmPassword }) => password === confirmPassword, {
     message: "Passwords don't match",

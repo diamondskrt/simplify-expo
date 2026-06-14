@@ -1,11 +1,8 @@
-query GetUserById($userId: UUID!) {
-  userById(pUserId: $userId) {
+query GetUserById {
+  currentUser:me {
     id
-    email
     firstName
     lastName
     avatarUrl
-    createdAt
-    updatedAt
   }
 }

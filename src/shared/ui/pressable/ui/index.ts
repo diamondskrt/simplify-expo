@@ -1,1 +1,1 @@
-export { Pressable } from './pressable';
+export { UIPressable, Pressable } from './pressable';

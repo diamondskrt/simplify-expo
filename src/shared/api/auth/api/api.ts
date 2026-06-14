@@ -22,16 +22,19 @@ const authApi = {
     return data.session;
   },
 
-  async signUp(credentials: SignUpWithPasswordCredentials): Promise<AuthResponse['data']> {
+  async signUp(
+    credentials: SignUpWithPasswordCredentials
+  ): Promise<AuthResponse['data']> {
     const { data, error } = await supabaseClient.auth.signUp(credentials);
     if (error) throw error;
     return data;
   },
 
   async signIn(
-    credentials: SignInWithPasswordCredentials,
+    credentials: SignInWithPasswordCredentials
   ): Promise<AuthTokenResponsePassword['data']> {
-    const { data, error } = await supabaseClient.auth.signInWithPassword(credentials);
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword(credentials);
     if (error) throw error;
     return data;
   },

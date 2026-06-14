@@ -1,2 +1,2 @@
-export { themeItems, PREFERRED_THEME } from './constants';
+export { themeItems, PREFERRED_THEME, EThemes } from './constants';
 export { themeConfig } from './theme';

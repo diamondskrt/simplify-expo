@@ -1,10 +1,9 @@
 import type { IIConProps } from '../../icon';
-
-type ITheme = 'light' | 'dark' | 'system';
+import type { EThemes } from '../config';
 
 interface IThemeItem {
   icon: IIConProps['as'];
-  label: ITheme;
+  label: EThemes;
 }
 
-export type { ITheme, IThemeItem };
+export type { IThemeItem };

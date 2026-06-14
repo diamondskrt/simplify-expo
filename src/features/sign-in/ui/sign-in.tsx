@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, useRouter } from 'expo-router';
+import { Link } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
 import { PASSWORD_MAX_CHARACTERS_COUNT, useSignIn } from '~/shared/api';
@@ -13,7 +13,7 @@ import {
   VStack,
 } from '~/shared/ui';
 
-import { signInSchema } from '../config';
+import { defaultValues, signInSchema } from '../config';
 import type { SignInFormData } from '../model';
 
 export function SignIn() {
@@ -24,14 +24,9 @@ export function SignIn() {
     reset,
   } = useForm<SignInFormData>({
     resolver: zodResolver(signInSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-    },
+    defaultValues,
     mode: 'onChange',
   });
-
-  const router = useRouter();
 
   const { mutateAsync: signIn, isPending } = useSignIn();
 
@@ -40,16 +35,18 @@ export function SignIn() {
   const onSubmit = async (data: SignInFormData) => {
     try {
       await signIn(data);
-      reset();
-      router.replace('/(tabs)/profile');
+      reset(defaultValues);
     } catch (error) {
       console.error(error);
     }
   };
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled">
-      <VStack space="md" className="px-4">
+    <ScrollView
+      contentContainerStyle={{ flex: 1, justifyContent: 'center' }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <VStack space="md" className="p-4">
         <Heading className="text-center" size="xl">
           Sign In
         </Heading>
@@ -64,7 +61,6 @@ export function SignIn() {
             inputFieldProps: {
               placeholder: 'user@example.com',
               keyboardType: 'email-address',
-              autoCapitalize: 'none',
             },
           }}
         />
@@ -85,7 +81,10 @@ export function SignIn() {
           }}
         />
 
-        <Button onPress={handleSubmit(onSubmit)} isDisabled={!isValid || isSignInPending}>
+        <Button
+          onPress={handleSubmit(onSubmit)}
+          isDisabled={!isValid || isSignInPending}
+        >
           <ButtonText>Sign In</ButtonText>
         </Button>
 

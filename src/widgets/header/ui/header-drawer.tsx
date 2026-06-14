@@ -39,7 +39,8 @@ export function HeaderDrawer({
       anchor="right"
       onClose={() => {
         setShowDrawer(false);
-      }}>
+      }}
+    >
       <DrawerBackdrop />
       <DrawerContent>
         <DrawerHeader>

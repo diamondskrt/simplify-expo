@@ -1,8 +1,14 @@
 import { createAvatar } from '@gluestack-ui/core/avatar/creator';
-import { useStyleContext, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
+import {
+  useStyleContext,
+  withStyleContext,
+} from '@gluestack-ui/utils/nativewind-utils';
 import React from 'react';
-import { Image, Platform, Text, View } from 'react-native';
+import { Platform } from 'react-native';
 
+import { Image } from '../../image';
+import { Text } from '../../text';
+import { View } from '../../view';
 import {
   avatarBadgeStyle,
   avatarFallbackTextStyle,
@@ -27,10 +33,10 @@ const UIAvatar = createAvatar({
   FallbackText: Text,
 });
 
-const Avatar = React.forwardRef<React.ComponentRef<typeof UIAvatar>, IAvatarProps>(function Avatar(
-  { className, size = 'md', ...props },
-  ref,
-) {
+const Avatar = React.forwardRef<
+  React.ComponentRef<typeof UIAvatar>,
+  IAvatarProps
+>(function Avatar({ className, size = 'md', ...props }, ref) {
   return (
     <UIAvatar
       ref={ref}
@@ -41,25 +47,26 @@ const Avatar = React.forwardRef<React.ComponentRef<typeof UIAvatar>, IAvatarProp
   );
 });
 
-const AvatarBadge = React.forwardRef<React.ComponentRef<typeof UIAvatar.Badge>, IAvatarBadgeProps>(
-  function AvatarBadge({ className, size, ...props }, ref) {
-    const { size: parentSize } = useStyleContext(SCOPE);
+const AvatarBadge = React.forwardRef<
+  React.ComponentRef<typeof UIAvatar.Badge>,
+  IAvatarBadgeProps
+>(function AvatarBadge({ className, size, ...props }, ref) {
+  const { size: parentSize } = useStyleContext(SCOPE);
 
-    return (
-      <UIAvatar.Badge
-        ref={ref}
-        {...props}
-        className={avatarBadgeStyle({
-          parentVariants: {
-            size: parentSize,
-          },
-          size,
-          class: className,
-        })}
-      />
-    );
-  },
-);
+  return (
+    <UIAvatar.Badge
+      ref={ref}
+      {...props}
+      className={avatarBadgeStyle({
+        parentVariants: {
+          size: parentSize,
+        },
+        size,
+        class: className,
+      })}
+    />
+  );
+});
 
 const AvatarFallbackText = React.forwardRef<
   React.ComponentRef<typeof UIAvatar.FallbackText>,
@@ -82,36 +89,47 @@ const AvatarFallbackText = React.forwardRef<
   );
 });
 
-const AvatarImage = React.forwardRef<React.ComponentRef<typeof UIAvatar.Image>, IAvatarImageProps>(
-  function AvatarImage({ className, ...props }, ref) {
-    return (
-      <UIAvatar.Image
-        ref={ref}
-        {...props}
-        className={avatarImageStyle({
-          class: className,
-        })}
-        // @ts-expect-error : This is a workaround to fix the issue with the image style on web.
-        style={
-          Platform.OS === 'web' ? { height: 'revert-layer', width: 'revert-layer' } : undefined
-        }
-      />
-    );
-  },
-);
+const AvatarImage = React.forwardRef<
+  React.ComponentRef<typeof UIAvatar.Image>,
+  IAvatarImageProps
+>(function AvatarImage({ className, ...props }, ref) {
+  return (
+    <UIAvatar.Image
+      ref={ref}
+      {...props}
+      className={avatarImageStyle({
+        class: className,
+      })}
+      // @ts-expect-error : This is a workaround to fix the issue with the image style on web.
+      style={
+        Platform.OS === 'web'
+          ? { height: 'revert-layer', width: 'revert-layer' }
+          : undefined
+      }
+    />
+  );
+});
 
-const AvatarGroup = React.forwardRef<React.ComponentRef<typeof UIAvatar.Group>, IAvatarGroupProps>(
-  function AvatarGroup({ className, ...props }, ref) {
-    return (
-      <UIAvatar.Group
-        ref={ref}
-        {...props}
-        className={avatarGroupStyle({
-          class: className,
-        })}
-      />
-    );
-  },
-);
+const AvatarGroup = React.forwardRef<
+  React.ComponentRef<typeof UIAvatar.Group>,
+  IAvatarGroupProps
+>(function AvatarGroup({ className, ...props }, ref) {
+  return (
+    <UIAvatar.Group
+      ref={ref}
+      {...props}
+      className={avatarGroupStyle({
+        class: className,
+      })}
+    />
+  );
+});
 
-export { UIAvatar, Avatar, AvatarBadge, AvatarFallbackText, AvatarImage, AvatarGroup };
+export {
+  UIAvatar,
+  Avatar,
+  AvatarBadge,
+  AvatarFallbackText,
+  AvatarImage,
+  AvatarGroup,
+};

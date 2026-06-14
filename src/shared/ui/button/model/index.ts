@@ -1,1 +1,6 @@
-export type { IButtonProps, IButtonTextProps, IButtonGroupProps, IButtonIconProps } from './types';
+export type {
+  IButtonProps,
+  IButtonTextProps,
+  IButtonGroupProps,
+  IButtonIconProps,
+} from './types';

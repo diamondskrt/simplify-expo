@@ -1,10 +1,18 @@
 import { createModal as createDrawer } from '@gluestack-ui/core/modal/creator';
-import { useStyleContext, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
-import { AnimatePresence, createMotionAnimatedComponent, Motion } from '@legendapp/motion';
+import {
+  useStyleContext,
+  withStyleContext,
+} from '@gluestack-ui/utils/nativewind-utils';
+import {
+  AnimatePresence,
+  createMotionAnimatedComponent,
+  Motion,
+} from '@legendapp/motion';
 import { cssInterop } from 'nativewind';
 import React from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
 
+import { Pressable } from '../../pressable';
+import { ScrollView, View } from '../../view';
 import {
   drawerBackdropStyle,
   drawerBodyStyle,
@@ -31,7 +39,7 @@ import type {
 } from '../model';
 
 const AnimatedPressable = createMotionAnimatedComponent(
-  Pressable,
+  Pressable
 ) as React.ComponentType<IAnimatedPressableProps>;
 
 const MotionView = Motion.View as React.ComponentType<IMotionViewProps>;
@@ -50,10 +58,10 @@ const UIDrawer = createDrawer({
 cssInterop(AnimatedPressable, { className: 'style' });
 cssInterop(MotionView, { className: 'style' });
 
-const Drawer = React.forwardRef<React.ComponentRef<typeof UIDrawer>, IDrawerProps>(function Drawer(
-  { className, size = 'sm', anchor = 'left', ...props },
-  ref,
-) {
+const Drawer = React.forwardRef<
+  React.ComponentRef<typeof UIDrawer>,
+  IDrawerProps
+>(function Drawer({ className, size = 'sm', anchor = 'left', ...props }, ref) {
   return (
     <UIDrawer
       ref={ref}
@@ -161,19 +169,20 @@ const DrawerHeader = React.forwardRef<
   );
 });
 
-const DrawerBody = React.forwardRef<React.ComponentRef<typeof UIDrawer.Body>, IDrawerBodyProps>(
-  function DrawerBody({ className, ...props }, ref) {
-    return (
-      <UIDrawer.Body
-        ref={ref}
-        {...props}
-        className={drawerBodyStyle({
-          class: className,
-        })}
-      />
-    );
-  },
-);
+const DrawerBody = React.forwardRef<
+  React.ComponentRef<typeof UIDrawer.Body>,
+  IDrawerBodyProps
+>(function DrawerBody({ className, ...props }, ref) {
+  return (
+    <UIDrawer.Body
+      ref={ref}
+      {...props}
+      className={drawerBodyStyle({
+        class: className,
+      })}
+    />
+  );
+});
 
 const DrawerFooter = React.forwardRef<
   React.ComponentRef<typeof UIDrawer.Footer>,

@@ -1,0 +1,95 @@
+import { tva } from '@gluestack-ui/utils/nativewind-utils';
+
+const alertStyle = tva({
+  base: 'flex-row items-center gap-2 rounded-md border-border px-4 py-3',
+
+  variants: {
+    action: {
+      error: 'bg-error',
+      warning: 'bg-warning',
+      success: 'bg-success',
+      info: 'bg-primary',
+      muted: 'bg-muted',
+    },
+
+    variant: {
+      solid: '',
+      outline: 'border bg-background',
+    },
+  },
+});
+
+const alertTextStyle = tva({
+  base: 'font-body font-normal',
+
+  variants: {
+    isTruncated: {
+      true: 'web:truncate',
+    },
+    bold: {
+      true: 'font-bold',
+    },
+    underline: {
+      true: 'underline',
+    },
+    strikeThrough: {
+      true: 'line-through',
+    },
+    size: {
+      '2xs': 'text-2xs',
+      xs: 'text-xs',
+      sm: 'text-sm',
+      md: 'text-base',
+      lg: 'text-lg',
+      xl: 'text-xl',
+      '2xl': 'text-2xl',
+      '3xl': 'text-3xl',
+      '4xl': 'text-4xl',
+      '5xl': 'text-5xl',
+      '6xl': 'text-6xl',
+    },
+    sub: {
+      true: 'text-xs',
+    },
+    italic: {
+      true: 'italic',
+    },
+    highlight: {
+      true: 'bg-yellow-500',
+    },
+  },
+  parentVariants: {
+    action: {
+      error: 'text-error',
+      warning: 'text-warning',
+      success: 'text-success',
+      info: 'text-primary',
+      muted: 'text-muted',
+    },
+  },
+});
+
+const alertIconStyle = tva({
+  base: 'fill-none',
+  variants: {
+    size: {
+      '2xs': 'h-3 w-3',
+      xs: 'h-3.5 w-3.5',
+      sm: 'h-4 w-4',
+      md: 'h-[18px] w-[18px]',
+      lg: 'h-5 w-5',
+      xl: 'h-6 w-6',
+    },
+  },
+  parentVariants: {
+    action: {
+      error: 'text-error-800',
+      warning: 'text-warning-800',
+      success: 'text-success-800',
+      info: 'text-info-800',
+      muted: 'text-background-800',
+    },
+  },
+});
+
+export { alertStyle, alertTextStyle, alertIconStyle };

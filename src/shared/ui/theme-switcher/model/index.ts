@@ -1,1 +1,1 @@
-export type { ITheme, IThemeItem } from './types';
+export type { IThemeItem } from './types';
