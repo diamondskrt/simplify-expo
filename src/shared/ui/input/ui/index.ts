@@ -1,1 +1,8 @@
-export { Input, InputField, InputIcon, InputSlot } from './input';
+export {
+  UIInput,
+  Input,
+  InputField,
+  InputIcon,
+  InputSlot,
+  MaskedInputField,
+} from './input';

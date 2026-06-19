@@ -1,1 +1,1 @@
-export type { IViewProps, ISafeAreaViewProps, IScrollViewProps } from './types';
+export type { ViewProps, SafeAreaViewProps, ScrollViewProps } from './types';

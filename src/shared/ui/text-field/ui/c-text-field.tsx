@@ -16,10 +16,11 @@ export function CTextField<T extends FieldValues>({
   inputFieldProps,
   inputSlotProps,
 }: ICTextFieldProps<T>) {
-  const { gInputFieldProps, handleInputSlotPress, isShowPassword } = useCTextFieldPassword<T>({
-    inputFieldProps,
-    inputSlotProps,
-  });
+  const { gInputFieldProps, handleInputSlotPress, isShowPassword } =
+    useCTextFieldPassword<T>({
+      inputFieldProps,
+      inputSlotProps,
+    });
 
   return (
     <Controller
@@ -34,9 +35,9 @@ export function CTextField<T extends FieldValues>({
               </InputSlot>
             )}
             <InputField
-              value={value}
-              onBlur={onBlur}
+              value={value ?? ''}
               onChangeText={onChange}
+              onBlur={onBlur}
               {...gInputFieldProps}
             />
             {prependIcon && (
@@ -44,8 +45,12 @@ export function CTextField<T extends FieldValues>({
                 <InputIcon as={prependIcon} />
               </InputSlot>
             )}
-            {inputFieldProps?.type === 'password' && (
-              <InputSlot className="pr-3" {...inputSlotProps} onPress={handleInputSlotPress}>
+            {(gInputFieldProps?.type === 'password' || isShowPassword) && (
+              <InputSlot
+                className="pr-3"
+                {...inputSlotProps}
+                onPress={handleInputSlotPress}
+              >
                 <InputIcon as={isShowPassword ? EyeIcon : EyeOffIcon} />
               </InputSlot>
             )}

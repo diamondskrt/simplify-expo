@@ -6,7 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
 import { GluestackUIProvider } from '~/app/providers';
-import { apolloClient, queryClient, useAuthStore } from '~/shared/api';
+import { apolloClient, queryClient, useAuth } from '~/shared/api';
 import { useHydration } from '~/shared/hooks';
 import { useTheme } from '~/shared/ui';
 
@@ -15,11 +15,16 @@ import '../global.css';
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const isSignedIn = useAuthStore((state) => Boolean(state.session));
-  const { backgroundColor } = useTheme();
+  const { isSignedIn } = useAuth();
+  const { stackBackgroundColor } = useTheme();
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor } }}>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: stackBackgroundColor },
+      }}
+    >
       <Stack.Protected guard={Boolean(isSignedIn)}>
         <Stack.Screen name="(tabs)" />
       </Stack.Protected>
@@ -59,7 +64,7 @@ export default function RootLayout() {
   return (
     <ApolloProvider client={apolloClient}>
       <QueryClientProvider client={queryClient}>
-        <GluestackUIProvider mode="dark">
+        <GluestackUIProvider>
           <RootNavigator />
         </GluestackUIProvider>
       </QueryClientProvider>

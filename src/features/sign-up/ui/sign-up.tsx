@@ -13,7 +13,7 @@ import {
   VStack,
 } from '~/shared/ui';
 
-import { signUpSchema } from '../config';
+import { defaultValues, signUpSchema } from '../config';
 import type { SignUpFormData } from '../model';
 
 export function SignUp() {
@@ -24,11 +24,7 @@ export function SignUp() {
     reset,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-      confirmPassword: '',
-    },
+    defaultValues,
     mode: 'onChange',
   });
 
@@ -41,16 +37,22 @@ export function SignUp() {
   const onSubmit = async ({ email, password }: SignUpFormData) => {
     try {
       await signUp({ email, password });
-      reset();
-      router.replace('/(tabs)/profile');
+      reset(defaultValues);
+      router.push({
+        pathname: '/(tabs)/profile',
+        params: { showOnboardingMessage: 'true' },
+      });
     } catch (error) {
       console.error(error);
     }
   };
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled">
-      <VStack space="md" className="px-4">
+    <ScrollView
+      contentContainerStyle={{ flex: 1, justifyContent: 'center' }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <VStack space="md" className="p-4">
         <Heading className="text-center" size="xl">
           Sign Up
         </Heading>
@@ -65,7 +67,6 @@ export function SignUp() {
             inputFieldProps: {
               placeholder: 'user@example.com',
               keyboardType: 'email-address',
-              autoCapitalize: 'none',
             },
           }}
         />
@@ -101,7 +102,10 @@ export function SignUp() {
           }}
         />
 
-        <Button onPress={handleSubmit(onSubmit)} isDisabled={!isValid || isSignUpPending}>
+        <Button
+          onPress={handleSubmit(onSubmit)}
+          isDisabled={!isValid || isSignUpPending}
+        >
           <ButtonText>Sign Up</ButtonText>
         </Button>
 

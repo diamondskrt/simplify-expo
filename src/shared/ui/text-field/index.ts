@@ -1,2 +1,6 @@
-export type { ITextFieldProps, ICTextFieldProps } from './model';
-export { TextField, CTextField } from './ui';
+export type {
+  ITextFieldProps,
+  ICTextFieldProps,
+  ICMaskedTextFieldProps,
+} from './model';
+export { TextField, CTextField, CMaskedTextField } from './ui';

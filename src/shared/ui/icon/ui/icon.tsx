@@ -27,24 +27,37 @@ cssInterop(UIIcon, {
   },
 });
 
-const Icon = React.forwardRef<React.ComponentRef<typeof UIIcon>, IIConProps>(function Icon(
-  { className, size = 'md', ...props },
-  ref,
-) {
-  return <UIIcon ref={ref} {...props} className={iconStyle({ class: className, size })} />;
-});
+const Icon = React.forwardRef<React.ComponentRef<typeof UIIcon>, IIConProps>(
+  function Icon({ className, size = 'md', ...props }, ref) {
+    return (
+      <UIIcon
+        ref={ref}
+        {...props}
+        className={iconStyle({ class: className, size })}
+      />
+    );
+  }
+);
 
 Icon.displayName = 'Icon';
 
-const PressableIcon = React.forwardRef<React.ComponentRef<typeof UIIcon>, IPressableIconProps>(
-  function Icon({ iconProps: { className, size = 'md', ...props }, pressableProps }, ref) {
-    return (
-      <Pressable {...pressableProps}>
-        <UIIcon ref={ref} {...props} className={iconStyle({ class: className, size })} />
-      </Pressable>
-    );
-  },
-);
+const PressableIcon = React.forwardRef<
+  React.ComponentRef<typeof UIIcon>,
+  IPressableIconProps
+>(function Icon(
+  { iconProps: { className, size = 'md', ...props }, pressableProps },
+  ref
+) {
+  return (
+    <Pressable {...pressableProps}>
+      <UIIcon
+        ref={ref}
+        {...props}
+        className={iconStyle({ class: className, size })}
+      />
+    </Pressable>
+  );
+});
 
 PressableIcon.displayName = 'PressableIcon';
 

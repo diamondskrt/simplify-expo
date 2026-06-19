@@ -12,10 +12,10 @@ export function Header() {
   return (
     <View className="flex h-16 justify-center px-4">
       <HStack space="md" className="items-center justify-between">
-        <Link href="/subscription/create">
+        <Link href="/(tabs)/subscription/create">
           <Icon as={PlusIcon} />
         </Link>
-        <Text size="2xl">Simplify</Text>
+        <Text size="xl">Simplify</Text>
         <PressableIcon
           iconProps={{ as: MenuIcon }}
           pressableProps={{ onPress: () => setShowDrawer(true) }}

@@ -1,5 +1,17 @@
+import type { ImageFile } from '~/shared/lib';
+import type { IAvatarProps } from '~/shared/ui';
+
 import type { GetUserByIdQuery } from '../api';
 
-type Profile = GetUserByIdQuery['userById'];
+type Profile = GetUserByIdQuery['currentUser'] | null;
 
-export type { Profile };
+interface UploadAvatarDto {
+  userId?: string;
+  asset: ImageFile;
+}
+
+interface ProfileAvatarProps extends IAvatarProps {
+  avatarUrl?: string | null;
+}
+
+export type { Profile, UploadAvatarDto, ProfileAvatarProps };

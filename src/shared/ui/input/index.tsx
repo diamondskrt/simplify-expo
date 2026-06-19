@@ -1,3 +1,14 @@
-export { UIInput } from './config';
-export type { IInputFieldProps, IInputProps, IInputSlotProps } from './model';
-export { Input, InputField, InputIcon, InputSlot } from './ui';
+export type {
+  IInputFieldProps,
+  IMaskedInputFieldProps,
+  IInputProps,
+  IInputSlotProps,
+} from './model';
+export {
+  UIInput,
+  Input,
+  InputField,
+  InputIcon,
+  InputSlot,
+  MaskedInputField,
+} from './ui';

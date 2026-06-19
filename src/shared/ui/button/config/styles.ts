@@ -4,14 +4,29 @@ const buttonStyle = tva({
   base: 'group/button flex-row items-center justify-center gap-2 rounded-full border data-[disabled=true]:opacity-40 data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[focus-visible=true]:web:ring-background-foreground',
   compoundVariants: [
     {
-      action: ['default', 'error', 'primary', 'secondary', 'success', 'warning'],
+      action: [
+        'default',
+        'error',
+        'primary',
+        'secondary',
+        'success',
+        'warning',
+      ],
       class:
         'border-transparent bg-transparent data-[active=true]:bg-transparent data-[hover=true]:bg-transparent',
       variant: 'ghost',
     },
     {
-      action: ['default', 'primary', 'secondary', 'success', 'warning', 'error'],
-      class: 'bg-transparent data-[active=true]:bg-transparent data-[hover=true]:bg-transparent',
+      action: [
+        'default',
+        'primary',
+        'secondary',
+        'success',
+        'warning',
+        'error',
+      ],
+      class:
+        'bg-transparent data-[active=true]:bg-transparent data-[hover=true]:bg-transparent',
       variant: 'outline',
     },
   ],
@@ -27,7 +42,8 @@ const buttonStyle = tva({
         'border-success bg-success data-[active=true]:bg-success/80 data-[hover=true]:bg-success/80',
       warning:
         'border-warning bg-warning data-[active=true]:bg-warning/80 data-[hover=true]:bg-warning/80',
-      error: 'border-error bg-error data-[active=true]:bg-error/80 data-[hover=true]:bg-error/80',
+      error:
+        'border-error bg-error data-[active=true]:bg-error/80 data-[hover=true]:bg-error/80',
     },
     size: {
       lg: 'h-11 px-6',
@@ -88,12 +104,16 @@ const buttonTextStyle = tva({
     action: {
       default:
         'text-background-foreground data-[active=true]:text-background-foreground/80 data-[hover=true]:text-background-foreground/80',
-      primary: 'text-primary data-[active=true]:text-primary/80 data-[hover=true]:text-primary/80',
+      primary:
+        'text-primary data-[active=true]:text-primary/80 data-[hover=true]:text-primary/80',
       secondary:
         'text-secondary data-[active=true]:text-secondary/80 data-[hover=true]:text-secondary/80',
-      success: 'text-success data-[active=true]:text-success/80 data-[hover=true]:text-success/80',
-      warning: 'text-warning data-[active=true]:text-warning/80 data-[hover=true]:text-warning/80',
-      error: 'text-error data-[active=true]:text-error/80 data-[hover=true]:text-error/80',
+      success:
+        'text-success data-[active=true]:text-success/80 data-[hover=true]:text-success/80',
+      warning:
+        'text-warning data-[active=true]:text-warning/80 data-[hover=true]:text-warning/80',
+      error:
+        'text-error data-[active=true]:text-error/80 data-[hover=true]:text-error/80',
     },
     size: {
       lg: 'text-lg',
@@ -154,12 +174,16 @@ const buttonIconStyle = tva({
     action: {
       default:
         'text-background-foreground data-[active=true]:text-background-foreground/80 data-[hover=true]:text-background-foreground/80',
-      primary: 'text-primary data-[active=true]:text-primary/80 data-[hover=true]:text-primary/80',
+      primary:
+        'text-primary data-[active=true]:text-primary/80 data-[hover=true]:text-primary/80',
       secondary:
         'text-secondary data-[active=true]:text-secondary/80 data-[hover=true]:text-secondary/80',
-      success: 'text-success data-[active=true]:text-success/80 data-[hover=true]:text-success/80',
-      warning: 'text-warning data-[active=true]:text-warning/80 data-[hover=true]:text-warning/80',
-      error: 'text-error data-[active=true]:text-error/80 data-[hover=true]:text-error/80',
+      success:
+        'text-success data-[active=true]:text-success/80 data-[hover=true]:text-success/80',
+      warning:
+        'text-warning data-[active=true]:text-warning/80 data-[hover=true]:text-warning/80',
+      error:
+        'text-error data-[active=true]:text-error/80 data-[hover=true]:text-error/80',
     },
     size: {
       lg: 'text-lg',

@@ -20,7 +20,8 @@ const useSignIn = () => {
   const setSession = useAuthStore((state) => state.setSession);
 
   return useMutation({
-    mutationFn: (credentials: SignUpWithPasswordCredentials) => authApi.signIn(credentials),
+    mutationFn: (credentials: SignUpWithPasswordCredentials) =>
+      authApi.signIn(credentials),
     onSuccess: (data) => {
       queryClient.setQueryData(queryKeys.session(), data.user);
       setSession(data.session);
@@ -42,7 +43,8 @@ const useSignUp = () => {
   const setSession = useAuthStore((state) => state.setSession);
 
   return useMutation({
-    mutationFn: (credentials: SignUpWithPasswordCredentials) => authApi.signUp(credentials),
+    mutationFn: (credentials: SignUpWithPasswordCredentials) =>
+      authApi.signUp(credentials),
     onSuccess: (data) => {
       queryClient.setQueryData(queryKeys.session(), data.user);
       setSession(data.session);

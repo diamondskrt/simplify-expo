@@ -1,0 +1,47 @@
+import { AlertCircleIcon } from 'lucide-react-native';
+import React from 'react';
+import type { FieldValues } from 'react-hook-form';
+
+import { CSelect } from '../../select';
+import type { IFormControlCSelectProps } from '../model';
+
+import {
+  FormControl,
+  FormControlError,
+  FormControlErrorIcon,
+  FormControlErrorText,
+  FormControlHelper,
+  FormControlHelperText,
+  FormControlLabel,
+  FormControlLabelText,
+} from './form-control-items';
+
+export function FormControlCSelect<T extends FieldValues>({
+  label,
+  description,
+  errorMessage,
+  cSelectProps,
+  ...formControlProps
+}: IFormControlCSelectProps<T>) {
+  return (
+    <FormControl {...formControlProps}>
+      <FormControlLabel>
+        <FormControlLabelText>{label}</FormControlLabelText>
+      </FormControlLabel>
+      <CSelect {...cSelectProps} />
+      {description && (
+        <FormControlHelper>
+          <FormControlHelperText>{description}</FormControlHelperText>
+        </FormControlHelper>
+      )}
+      {errorMessage && (
+        <FormControlError>
+          <FormControlErrorIcon as={AlertCircleIcon} className="text-error" />
+          <FormControlErrorText className="text-error">
+            {errorMessage}
+          </FormControlErrorText>
+        </FormControlError>
+      )}
+    </FormControl>
+  );
+}
