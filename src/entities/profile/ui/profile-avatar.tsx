@@ -1,17 +1,16 @@
 import { Avatar, AvatarFallbackText, AvatarImage } from '~/shared/ui';
 
-import { useProfile } from '../hooks';
 import type { ProfileAvatarProps } from '../model';
 
-export function ProfileAvatar({ size = 'xs', ...props }: ProfileAvatarProps) {
-  const { profile } = useProfile();
-
+export function ProfileAvatar({
+  avatarUrl,
+  size = 'xs',
+  ...props
+}: ProfileAvatarProps) {
   return (
     <Avatar size={size} {...props}>
       <AvatarFallbackText>SS</AvatarFallbackText>
-      {profile?.avatarUrl && (
-        <AvatarImage source={profile.avatarUrl} alt="Avatar" />
-      )}
+      {avatarUrl && <AvatarImage source={avatarUrl} alt="Avatar" />}
     </Avatar>
   );
 }

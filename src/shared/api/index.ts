@@ -11,4 +11,4 @@ export {
 } from './auth';
 export { queryClient } from './query-client';
 export { storageApi } from './storage';
-export { supabaseClient } from './supabase-client';
+export { BUCKET_ID, supabaseClient } from './supabase-client';

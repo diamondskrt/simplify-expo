@@ -8,7 +8,6 @@ import {
   ButtonText,
   FormControlCTextField,
   Heading,
-  ScrollView,
   Text,
   VStack,
 } from '~/shared/ui';
@@ -39,7 +38,7 @@ export function SignUp() {
       await signUp({ email, password });
       reset(defaultValues);
       router.push({
-        pathname: '/(tabs)/profile',
+        pathname: '/profile',
         params: { showOnboardingMessage: 'true' },
       });
     } catch (error) {
@@ -48,74 +47,69 @@ export function SignUp() {
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={{ flex: 1, justifyContent: 'center' }}
-      keyboardShouldPersistTaps="handled"
-    >
-      <VStack space="md" className="p-4">
-        <Heading className="text-center" size="xl">
-          Sign Up
-        </Heading>
+    <VStack space="md" className="p-4">
+      <Heading className="text-center" size="xl">
+        Sign Up
+      </Heading>
 
-        <FormControlCTextField
-          label="Email"
-          errorMessage={errors.email?.message}
-          isInvalid={Boolean(errors.email)}
-          cTextFieldProps={{
-            name: 'email',
-            control,
-            inputFieldProps: {
-              placeholder: 'user@example.com',
-              keyboardType: 'email-address',
-            },
-          }}
-        />
+      <FormControlCTextField
+        label="Email"
+        errorMessage={errors.email?.message}
+        isInvalid={Boolean(errors.email)}
+        cTextFieldProps={{
+          name: 'email',
+          control,
+          inputFieldProps: {
+            placeholder: 'user@example.com',
+            keyboardType: 'email-address',
+          },
+        }}
+      />
 
-        <FormControlCTextField
-          label="Password"
-          description={`Must be at least ${PASSWORD_MAX_CHARACTERS_COUNT} characters.`}
-          errorMessage={errors.password?.message}
-          isInvalid={Boolean(errors.password)}
-          cTextFieldProps={{
-            name: 'password',
-            control,
-            inputFieldProps: {
-              type: 'password',
-              placeholder: '••••••',
-              secureTextEntry: true,
-            },
-          }}
-        />
+      <FormControlCTextField
+        label="Password"
+        description={`Must be at least ${PASSWORD_MAX_CHARACTERS_COUNT} characters.`}
+        errorMessage={errors.password?.message}
+        isInvalid={Boolean(errors.password)}
+        cTextFieldProps={{
+          name: 'password',
+          control,
+          inputFieldProps: {
+            type: 'password',
+            placeholder: '••••••',
+            secureTextEntry: true,
+          },
+        }}
+      />
 
-        <FormControlCTextField
-          label="Confirm Password"
-          errorMessage={errors.confirmPassword?.message}
-          isInvalid={Boolean(errors.confirmPassword)}
-          cTextFieldProps={{
-            name: 'confirmPassword',
-            control,
-            inputFieldProps: {
-              type: 'password',
-              placeholder: '••••••',
-              secureTextEntry: true,
-            },
-          }}
-        />
+      <FormControlCTextField
+        label="Confirm Password"
+        errorMessage={errors.confirmPassword?.message}
+        isInvalid={Boolean(errors.confirmPassword)}
+        cTextFieldProps={{
+          name: 'confirmPassword',
+          control,
+          inputFieldProps: {
+            type: 'password',
+            placeholder: '••••••',
+            secureTextEntry: true,
+          },
+        }}
+      />
 
-        <Button
-          onPress={handleSubmit(onSubmit)}
-          isDisabled={!isValid || isSignUpPending}
-        >
-          <ButtonText>Sign Up</ButtonText>
-        </Button>
+      <Button
+        onPress={handleSubmit(onSubmit)}
+        isDisabled={!isValid || isSignUpPending}
+      >
+        <ButtonText>Sign Up</ButtonText>
+      </Button>
 
-        <Text>
-          Already have account?{' '}
-          <Link href="/(auth)/sign-in" className="text-primary">
-            Sign in
-          </Link>
-        </Text>
-      </VStack>
-    </ScrollView>
+      <Text>
+        Already have account?{' '}
+        <Link href="/sign-in" className="text-primary">
+          Sign in
+        </Link>
+      </Text>
+    </VStack>
   );
 }

@@ -7,6 +7,7 @@ interface ITab {
   label: string;
   href: TabTriggerProps['href'];
   icon: IIConProps['as'];
+  hide?: boolean;
 }
 
 export type { ITab };

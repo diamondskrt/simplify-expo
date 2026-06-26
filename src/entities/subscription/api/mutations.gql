@@ -1,0 +1,19 @@
+#import "./subscription-fields.gql"
+
+mutation CreateSubscription($input: CreateSubscriptionInput!) {
+  createSubscription(input: $input) {
+    ...SubscriptionFields
+  }
+}
+
+mutation UpdateSubscription($id: UUID!, $input: UpdateSubscriptionInput!) {
+  updateSubscription(id: $id, input: $input) {
+    ...SubscriptionFields
+  }
+}
+
+mutation DeleteSubscription($id: UUID!, $input: UpdateSubscriptionInput!) {
+  deleteSubscription(id: $id) {
+    id
+  }
+}

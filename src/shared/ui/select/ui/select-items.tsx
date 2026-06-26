@@ -6,10 +6,8 @@ import {
 } from '@gluestack-ui/utils/nativewind-utils';
 import { cssInterop } from 'nativewind';
 import React from 'react';
-import { TextInput } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
 
-import { Pressable } from '../../pressable';
-import { View } from '../../view';
 import {
   selectIconStyle,
   selectInputStyle,

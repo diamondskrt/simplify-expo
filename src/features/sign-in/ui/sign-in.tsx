@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
 import { PASSWORD_MAX_CHARACTERS_COUNT, useSignIn } from '~/shared/api';
@@ -8,7 +8,6 @@ import {
   ButtonText,
   FormControlCTextField,
   Heading,
-  ScrollView,
   Text,
   VStack,
 } from '~/shared/ui';
@@ -28,6 +27,8 @@ export function SignIn() {
     mode: 'onChange',
   });
 
+  const router = useRouter();
+
   const { mutateAsync: signIn, isPending } = useSignIn();
 
   const isSignInPending = isSubmitting || isPending;
@@ -36,65 +37,61 @@ export function SignIn() {
     try {
       await signIn(data);
       reset(defaultValues);
+      router.push('/profile');
     } catch (error) {
       console.error(error);
     }
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={{ flex: 1, justifyContent: 'center' }}
-      keyboardShouldPersistTaps="handled"
-    >
-      <VStack space="md" className="p-4">
-        <Heading className="text-center" size="xl">
-          Sign In
-        </Heading>
+    <VStack space="md" className="p-4">
+      <Heading className="text-center" size="xl">
+        Sign In
+      </Heading>
 
-        <FormControlCTextField
-          label="Email"
-          errorMessage={errors.email?.message}
-          isInvalid={Boolean(errors.email)}
-          cTextFieldProps={{
-            name: 'email',
-            control,
-            inputFieldProps: {
-              placeholder: 'user@example.com',
-              keyboardType: 'email-address',
-            },
-          }}
-        />
+      <FormControlCTextField
+        label="Email"
+        errorMessage={errors.email?.message}
+        isInvalid={Boolean(errors.email)}
+        cTextFieldProps={{
+          name: 'email',
+          control,
+          inputFieldProps: {
+            placeholder: 'user@example.com',
+            keyboardType: 'email-address',
+          },
+        }}
+      />
 
-        <FormControlCTextField
-          label="Password"
-          description={`Must be at least ${PASSWORD_MAX_CHARACTERS_COUNT} characters.`}
-          errorMessage={errors.password?.message}
-          isInvalid={Boolean(errors.password)}
-          cTextFieldProps={{
-            name: 'password',
-            control,
-            inputFieldProps: {
-              type: 'password',
-              placeholder: '••••••',
-              secureTextEntry: true,
-            },
-          }}
-        />
+      <FormControlCTextField
+        label="Password"
+        description={`Must be at least ${PASSWORD_MAX_CHARACTERS_COUNT} characters.`}
+        errorMessage={errors.password?.message}
+        isInvalid={Boolean(errors.password)}
+        cTextFieldProps={{
+          name: 'password',
+          control,
+          inputFieldProps: {
+            type: 'password',
+            placeholder: '••••••',
+            secureTextEntry: true,
+          },
+        }}
+      />
 
-        <Button
-          onPress={handleSubmit(onSubmit)}
-          isDisabled={!isValid || isSignInPending}
-        >
-          <ButtonText>Sign In</ButtonText>
-        </Button>
+      <Button
+        onPress={handleSubmit(onSubmit)}
+        isDisabled={!isValid || isSignInPending}
+      >
+        <ButtonText>Sign In</ButtonText>
+      </Button>
 
-        <Text>
-          Don&apos;t have an account?{' '}
-          <Link href="/(auth)/sign-up" className="text-primary">
-            Sign up
-          </Link>
-        </Text>
-      </VStack>
-    </ScrollView>
+      <Text>
+        Don&apos;t have an account?{' '}
+        <Link href="/sign-up" className="text-primary">
+          Sign up
+        </Link>
+      </Text>
+    </VStack>
   );
 }

@@ -27,6 +27,7 @@ export {
   DrawerBody,
   DrawerFooter,
 } from './drawer';
+export { FileUploader } from './file-uploader';
 export {
   FormControlCustomComponent,
   FormControlCTextField,

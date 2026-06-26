@@ -2,7 +2,6 @@ module.exports = function (api) {
   api.cache(true);
 
   return {
-    plugins: ['react-native-worklets/plugin'],
     presets: [
       [
         'babel-preset-expo',
@@ -13,5 +12,6 @@ module.exports = function (api) {
       ],
       'nativewind/babel',
     ],
+    plugins: ['react-native-worklets/plugin'],
   };
 };

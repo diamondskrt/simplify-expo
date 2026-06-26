@@ -5,6 +5,8 @@ const supabaseApiUrl = process.env.EXPO_PUBLIC_SUPABASE_API_URL ?? '';
 const supabasePublishableKey =
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
+const BUCKET_ID = process.env.EXPO_PUBLIC_SUPABASE_BUCKET_ID ?? '';
+
 const supabaseClient = createClient(supabaseApiUrl, supabasePublishableKey, {
   auth: {
     autoRefreshToken: true,
@@ -14,4 +16,4 @@ const supabaseClient = createClient(supabaseApiUrl, supabasePublishableKey, {
   },
 });
 
-export { supabaseClient };
+export { BUCKET_ID, supabaseClient };

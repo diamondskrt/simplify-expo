@@ -1,13 +1,22 @@
 import z from 'zod';
 
-const imageFileValidationSchema = z.object({
-  base64: z.string().min(1, 'File not selected or data missing'),
-  fileName: z.string().min(1, 'File name is required'),
-  mimeType: z.string().min(1, 'MIME type is required'),
-  fileSize: z
-    .number()
-    .max(5 * 1024 * 1024, 'File size must be less than 5MB')
-    .optional(),
+const URLSchema = z.url();
+
+const imagePickerAssetSchema = z.object({
+  assetId: z.string().nullable().optional(),
+  uri: z.string(),
+  width: z.number(),
+  height: z.number(),
+  fileName: z.string().nullable().optional(),
+  fileSize: z.number().nullable().optional(),
+  type: z.string().nullable().optional(),
+  mimeType: z.string().nullable().optional(),
+  base64: z.string().nullable().optional(),
 });
 
-export { imageFileValidationSchema };
+const fileUrlSchema = z
+  .xor([URLSchema, imagePickerAssetSchema])
+  .nullable()
+  .optional();
+
+export { URLSchema, fileUrlSchema, imagePickerAssetSchema };

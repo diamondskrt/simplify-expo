@@ -1,7 +1,6 @@
 import { ChevronDownIcon } from 'lucide-react-native';
 import React from 'react';
 
-import { selectStyle } from '../config';
 import type { ISelectProps } from '../model';
 
 import type { UISelect } from './select-items';
@@ -22,19 +21,14 @@ const Select = React.forwardRef<
   React.ComponentRef<typeof UISelect>,
   ISelectProps
 >(function Select(
-  { className, triggerProps, selectInputProps, items, ...props },
+  { className, triggerProps, selectInputProps, selectedLabel, items, ...props },
   ref
 ) {
   return (
-    <SelectComp
-      ref={ref}
-      className={selectStyle({
-        class: className,
-      })}
-      {...props}
-    >
+    <SelectComp ref={ref} {...props}>
       <SelectTrigger variant="outline" size="md" {...triggerProps}>
         <SelectInput
+          value={selectedLabel}
           placeholder={selectInputProps?.placeholder ?? 'Select option'}
           {...selectInputProps}
         />
