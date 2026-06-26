@@ -1,0 +1,7 @@
+#import "./subscription-fields.gql"
+
+query GetSubscriptionById($id: UUID!) {
+  subscription:getSubscriptionById(id: $id) {
+    ...SubscriptionFields
+  }
+}

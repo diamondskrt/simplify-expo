@@ -1,12 +1,7 @@
 import { useMutation } from '@apollo/client/react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  launchImageLibraryAsync,
-  requestMediaLibraryPermissionsAsync,
-} from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
-import { Alert } from 'react-native';
 
 import {
   GetUserByIdDocument,
@@ -16,7 +11,8 @@ import {
   useUploadAvatar,
 } from '~/entities/profile';
 import { useAuth } from '~/shared/api';
-import type { ImageFile } from '~/shared/lib';
+import { useImagePicker } from '~/shared/hooks';
+import { isUrl } from '~/shared/lib';
 
 import { PROFILE_AVATAR_URL_ACTION, profileUpdateSchema } from '../config';
 import type { ProfileUpdateFormData } from '../model';
@@ -54,6 +50,8 @@ export function useProfileUpdate() {
   const { mutateAsync: deleteAvatar, isPending: isDeleteAvatarPending } =
     useDeleteAvatar();
 
+  const { onProfileImageSelect, isImagePickerAsset } = useImagePicker();
+
   const {
     control,
     handleSubmit,
@@ -61,6 +59,7 @@ export function useProfileUpdate() {
   } = useForm<ProfileUpdateFormData>({
     resolver: zodResolver(profileUpdateSchema),
     values: {
+      avatarUrl: profile?.avatarUrl,
       firstName: profile?.firstName,
       lastName: profile?.lastName,
     },
@@ -72,11 +71,36 @@ export function useProfileUpdate() {
 
   const isBtnDisabled = !isDirty || !isValid || isPending;
 
+  const onAvatarUpdate = async (
+    avatarUrl: ProfileUpdateFormData['avatarUrl']
+  ) => {
+    if (!avatarUrl && profile?.avatarUrl) {
+      await deleteAvatar({ userId: profile?.id, path: profile.avatarUrl });
+      return null;
+    }
+
+    if (isImagePickerAsset(avatarUrl)) {
+      return await uploadAvatar({
+        userId: profile?.id,
+        asset: avatarUrl,
+      });
+    }
+
+    return avatarUrl;
+  };
+
   const onSubmit = async (data: ProfileUpdateFormData) => {
     try {
+      const url = await onAvatarUpdate(data.avatarUrl);
+
+      if (!isUrl(url)) throw new Error('Url not found');
+
       await updateUser({
         variables: {
-          input: data,
+          input: {
+            ...data,
+            avatarUrl: url,
+          },
         },
       });
     } catch (error) {
@@ -84,59 +108,19 @@ export function useProfileUpdate() {
     }
   };
 
-  const onProfileImageSelect = async () => {
-    const permissionResult = await requestMediaLibraryPermissionsAsync();
-
-    if (!permissionResult.granted) {
-      Alert.alert(
-        'Permission required',
-        'Permission to access the media library is required.'
-      );
-      return;
-    }
-
-    const result = await launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0,
-      base64: true,
-    });
-
-    if (!result.canceled && result.assets[0]) {
-      const url = await uploadAvatar({
-        userId: profile?.id,
-        asset: result.assets[0] as ImageFile,
-      });
-      return url;
-    }
-  };
-
-  const onProfileImageRemove = async () => {
-    await deleteAvatar(profile?.id);
-  };
-
-  const handleImageSelect = async (value: PROFILE_AVATAR_URL_ACTION) => {
+  const handleImageSelect = async (
+    value: PROFILE_AVATAR_URL_ACTION,
+    callback: (url: ProfileUpdateFormData['avatarUrl']) => void
+  ) => {
     try {
       if (value === PROFILE_AVATAR_URL_ACTION.UPLOAD) {
-        const url = await onProfileImageSelect();
-        await updateUser({
-          variables: {
-            input: {
-              avatarUrl: url,
-            },
-          },
-        });
+        const result = await onProfileImageSelect();
+        if (!result?.assets?.[0]) return;
+
+        callback(result?.assets?.[0]);
       }
       if (value === PROFILE_AVATAR_URL_ACTION.REMOVE) {
-        await onProfileImageRemove();
-        await updateUser({
-          variables: {
-            input: {
-              avatarUrl: null,
-            },
-          },
-        });
+        callback(null);
       }
     } catch (error) {
       console.error(error);

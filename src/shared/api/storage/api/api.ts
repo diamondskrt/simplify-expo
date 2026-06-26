@@ -1,19 +1,21 @@
-import { supabaseClient } from '../../supabase-client';
+import { BUCKET_ID, supabaseClient } from '../../supabase-client';
 
 const storageApi = {
-  async deleteFile({ bucket, paths }: { bucket: string; paths: string[] }) {
-    const { error } = await supabaseClient.storage.from(bucket).remove(paths);
+  async deleteFile(paths: string[]) {
+    const { error } = await supabaseClient.storage
+      .from(BUCKET_ID)
+      .remove(paths);
     if (error) throw error;
   },
 
-  getPublicUrl({ bucket, path }: { bucket: string; path: string }) {
-    const { data } = supabaseClient.storage.from(bucket).getPublicUrl(path);
+  getPublicUrl(path: string) {
+    const { data } = supabaseClient.storage.from(BUCKET_ID).getPublicUrl(path);
     return data.publicUrl;
   },
 
-  async getFileList({ bucket, path }: { bucket: string; path: string }) {
+  async getFileList(path: string) {
     const { data, error } = await supabaseClient.storage
-      .from(bucket)
+      .from(BUCKET_ID)
       .list(path);
 
     if (error) throw error;
@@ -21,20 +23,19 @@ const storageApi = {
   },
 
   async uploadFile({
-    bucket,
     path,
     file,
     contentType,
   }: {
-    bucket: string;
     path: string;
     file: ArrayBuffer;
     contentType?: string;
   }) {
-    const { error } = await supabaseClient.storage
-      .from(bucket)
+    const { data, error } = await supabaseClient.storage
+      .from(BUCKET_ID)
       .upload(path, file, { upsert: true, contentType });
     if (error) throw error;
+    return data;
   },
 };
 

@@ -12,7 +12,7 @@ export function Header() {
   return (
     <View className="flex h-16 justify-center px-4">
       <HStack space="md" className="items-center justify-between">
-        <Link href="/(tabs)/subscription/create">
+        <Link href="/subscription/create">
           <Icon as={PlusIcon} />
         </Link>
         <Text size="xl">Simplify</Text>

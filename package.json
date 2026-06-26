@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "start": "cross-env DARK_MODE=media expo start",
-    "start:web": "cross-env DARK_MODE=class expo start --web --port 3000",
+    "start:web": "cross-env DARK_MODE=class expo start --web --port 3000 --clear",
     "codegen": "graphql-codegen --config codegen.ts",
     "prebuild": "expo prebuild",
     "lint:fix": "eslint \"{src,routes}/**/*.{ts,tsx}\" --max-warnings=0 --fix && prettier \"{src,routes}/**/*.{ts,tsx,json}\" --write",
@@ -36,6 +36,7 @@
     "babel-preset-expo": "^55.0.21",
     "base64-arraybuffer": "^1.0.2",
     "date-fns": "^4.3.0",
+    "es-toolkit": "^1.49.0",
     "expo": "^54.0.34",
     "expo-constants": "~18.0.13",
     "expo-font": "~14.0.11",

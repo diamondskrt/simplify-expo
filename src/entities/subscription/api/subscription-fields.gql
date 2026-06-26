@@ -1,0 +1,14 @@
+fragment SubscriptionFields on SubscriptionModel {
+  id
+  userId
+  imgUrl
+  title
+  description
+  price
+  paymentInterval
+  paymentDate
+  nextBillingDate
+  status
+  createdAt
+  updatedAt
+}

@@ -1,3 +1,5 @@
+import { Controller } from 'react-hook-form';
+
 import { ProfileAvatar } from '~/entities/profile';
 import {
   Button,
@@ -30,38 +32,44 @@ export function ProfileUpdate() {
 
   return (
     <VStack space="md" className="px-4 py-10">
-      <VStack space="md" className="items-center">
-        <Popover
-          isOpen={Boolean(showOnboardingMessage)}
-          placement="top"
-          onClose={() => handleCloseOnboardingMessage()}
-          trigger={(triggerProps) => (
-            <ProfileAvatar size="xl" {...triggerProps} />
-          )}
-        >
-          <VStack>
-            <Text className="font-medium">Welcome on board!</Text>
-            <Text>You can update your profile here</Text>
-          </VStack>
-        </Popover>
+      <Controller
+        name="avatarUrl"
+        control={control}
+        render={({ field: { value, onChange } }) => (
+          <VStack space="md" className="items-center">
+            <Popover
+              isOpen={Boolean(showOnboardingMessage)}
+              placement="top"
+              onClose={() => handleCloseOnboardingMessage()}
+              trigger={(triggerProps) => (
+                <ProfileAvatar avatarUrl={value} size="xl" {...triggerProps} />
+              )}
+            >
+              <VStack>
+                <Text className="font-medium">Welcome on board!</Text>
+                <Text>You can update your profile here</Text>
+              </VStack>
+            </Popover>
 
-        <Menu
-          trigger={({ ...triggerProps }) => {
-            return (
-              <Button isDisabled={isPending} {...triggerProps} size="xs">
-                <ButtonText>Edit</ButtonText>
-              </Button>
-            );
-          }}
-          placement="bottom"
-          offset={5}
-          items={profileAvatarEditItems}
-          closeOnSelect
-          onSelect={(value) =>
-            handleImageSelect(value as PROFILE_AVATAR_URL_ACTION)
-          }
-        />
-      </VStack>
+            <Menu
+              trigger={({ ...triggerProps }) => {
+                return (
+                  <Button isDisabled={isPending} {...triggerProps} size="xs">
+                    <ButtonText>Edit</ButtonText>
+                  </Button>
+                );
+              }}
+              placement="bottom"
+              offset={5}
+              items={profileAvatarEditItems}
+              closeOnSelect
+              onSelect={(value) =>
+                handleImageSelect(value as PROFILE_AVATAR_URL_ACTION, onChange)
+              }
+            />
+          </VStack>
+        )}
+      />
 
       <FormControlCTextField
         label="First name"

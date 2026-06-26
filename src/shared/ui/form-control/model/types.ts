@@ -78,10 +78,6 @@ interface IFormControlCTextFieldProps<
   cTextFieldProps: ICTextFieldProps<T>;
 }
 
-interface IFormControlTextFieldProps extends IFormControlBaseProps {
-  textFieldProps: ITextFieldProps;
-}
-
 interface IFormControlCMaskedTextFieldProps<
   T extends FieldValues,
 > extends IFormControlBaseProps {
@@ -92,6 +88,10 @@ interface IFormControlCSelectProps<
   T extends FieldValues,
 > extends IFormControlBaseProps {
   cSelectProps: ICSelectProps<T>;
+}
+
+interface IFormControlTextFieldProps extends IFormControlBaseProps {
+  textFieldProps: ITextFieldProps;
 }
 
 interface IFormControlCustomCompProps extends IFormControlBaseProps {

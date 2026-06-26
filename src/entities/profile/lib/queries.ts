@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { profileApi } from '../api';
-import type { UploadAvatarDto } from '../model';
+import type { DeleteAvatarDto, UploadAvatarDto } from '../model';
 
 const useUploadAvatar = () => {
   return useMutation({
@@ -12,7 +12,8 @@ const useUploadAvatar = () => {
 
 const useDeleteAvatar = () => {
   return useMutation({
-    mutationFn: (userId?: string) => profileApi.deleteAvatar(userId),
+    mutationFn: (deleteAvatarDto: DeleteAvatarDto) =>
+      profileApi.deleteAvatar(deleteAvatarDto),
   });
 };
 

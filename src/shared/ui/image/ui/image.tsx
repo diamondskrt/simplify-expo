@@ -1,6 +1,6 @@
 import { createImage } from '@gluestack-ui/core/image/creator';
 import React from 'react';
-import { Image as RNImage } from 'react-native';
+import { Platform, Image as RNImage } from 'react-native';
 
 import { imageStyle } from '../config';
 import type { ImageProps } from '../model';
@@ -13,12 +13,19 @@ const Image = React.forwardRef<
 >(function Image({ size = 'md', className, ...props }, ref) {
   return (
     <UIImage
-      className={imageStyle({ size, class: className })}
-      {...props}
       ref={ref}
+      {...props}
+      className={imageStyle({ size, class: className })}
+      // @ts-expect-error : This is a workaround to fix the issue with the image style on web.
+      style={
+        Platform.OS === 'web'
+          ? { height: 'revert-layer', width: 'revert-layer' }
+          : undefined
+      }
     />
   );
 });
 
 Image.displayName = 'Image';
+
 export { UIImage, Image };

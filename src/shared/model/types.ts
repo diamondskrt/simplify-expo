@@ -13,19 +13,93 @@ export interface Scalars {
   UUID: { input: string; output: string };
 }
 
+export interface CreateSubscriptionInput {
+  description?: InputMaybe<Scalars['String']['input']>;
+  imgUrl?: InputMaybe<Scalars['String']['input']>;
+  paymentDate: Scalars['DateTime']['input'];
+  paymentInterval: PaymentInterval;
+  price: Scalars['Float']['input'];
+  status: SubscriptionStatus;
+  title: Scalars['String']['input'];
+  userId: Scalars['UUID']['input'];
+}
+
 export interface Mutation {
   __typename?: 'Mutation';
+  createSubscription: SubscriptionModel;
+  deleteSubscription: SubscriptionModel;
   deleteUser: UserModel;
+  updateSubscription: SubscriptionModel;
   updateUser: UserModel;
+}
+
+export interface MutationCreateSubscriptionArgs {
+  input: CreateSubscriptionInput;
+}
+
+export interface MutationDeleteSubscriptionArgs {
+  id: Scalars['UUID']['input'];
+}
+
+export interface MutationUpdateSubscriptionArgs {
+  id: Scalars['UUID']['input'];
+  input: UpdateSubscriptionInput;
 }
 
 export interface MutationUpdateUserArgs {
   input: UpdateUserInput;
 }
 
+/** The interval at which the subscription is billed */
+export enum PaymentInterval {
+  Daily = 'daily',
+  Monthly = 'monthly',
+  Weekly = 'weekly',
+  Yearly = 'yearly',
+}
+
 export interface Query {
   __typename?: 'Query';
+  getSubscriptionById: SubscriptionModel;
   me: UserModel;
+}
+
+export interface QueryGetSubscriptionByIdArgs {
+  id: Scalars['UUID']['input'];
+}
+
+export interface SubscriptionModel {
+  __typename?: 'SubscriptionModel';
+  createdAt: Scalars['DateTime']['output'];
+  description: Scalars['String']['output'];
+  id: Scalars['UUID']['output'];
+  imgUrl: Scalars['String']['output'];
+  nextBillingDate: Scalars['DateTime']['output'];
+  paymentDate: Scalars['DateTime']['output'];
+  paymentInterval: Scalars['String']['output'];
+  price: Scalars['Float']['output'];
+  status: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+  userId: Scalars['UUID']['output'];
+}
+
+/** The current status of the subscription */
+export enum SubscriptionStatus {
+  Active = 'active',
+  Canceled = 'canceled',
+  Expired = 'expired',
+  Paused = 'paused',
+}
+
+export interface UpdateSubscriptionInput {
+  description?: InputMaybe<Scalars['String']['input']>;
+  imgUrl?: InputMaybe<Scalars['String']['input']>;
+  paymentDate?: InputMaybe<Scalars['DateTime']['input']>;
+  paymentInterval?: InputMaybe<PaymentInterval>;
+  price?: InputMaybe<Scalars['Float']['input']>;
+  status?: InputMaybe<SubscriptionStatus>;
+  title?: InputMaybe<Scalars['String']['input']>;
 }
 
 export interface UpdateUserInput {
@@ -37,7 +111,6 @@ export interface UpdateUserInput {
 export interface UserModel {
   __typename?: 'UserModel';
   avatarUrl?: Maybe<Scalars['String']['output']>;
-  createdAt: Scalars['DateTime']['output'];
   firstName?: Maybe<Scalars['String']['output']>;
   id: Scalars['UUID']['output'];
   lastName?: Maybe<Scalars['String']['output']>;

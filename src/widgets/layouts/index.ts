@@ -1,1 +1,2 @@
-export { AuthLayout, DefaultLayout } from './ui';
+export { AuthLayout } from './auth';
+export { DefaultLayout } from './default';

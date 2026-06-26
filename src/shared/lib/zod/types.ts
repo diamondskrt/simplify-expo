@@ -1,7 +1,9 @@
 import type z from 'zod';
 
-import type { imageFileValidationSchema } from './validationSchemas';
+import type { fileUrlSchema, URLSchema } from './validationSchemas';
 
-type ImageFile = z.infer<typeof imageFileValidationSchema>;
+type IFileUrl = z.infer<typeof fileUrlSchema>;
 
-export type { ImageFile };
+type IURL = z.infer<typeof URLSchema>;
+
+export type { IFileUrl, IURL };
