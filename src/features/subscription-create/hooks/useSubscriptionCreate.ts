@@ -72,8 +72,6 @@ export function useSubscriptionCreate() {
   };
 
   const onSubmit = async (data: CreateSubscriptionFormData) => {
-    if (!authUser?.id) return;
-
     const url = await onSubscriptionImageCreate(data.imgUrl);
 
     try {
@@ -84,7 +82,6 @@ export function useSubscriptionCreate() {
             imgUrl: url,
             paymentDate: normalizeDate(data.paymentDate),
             price: normalizePrice(data.price),
-            userId: authUser.id,
           },
         },
       });

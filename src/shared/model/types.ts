@@ -21,7 +21,12 @@ export interface CreateSubscriptionInput {
   price: Scalars['Float']['input'];
   status: SubscriptionStatus;
   title: Scalars['String']['input'];
-  userId: Scalars['UUID']['input'];
+}
+
+export interface CursorPaginationOptionsInput {
+  after?: InputMaybe<Scalars['String']['input']>;
+  limit?: Scalars['Int']['input'];
+  sortOrder?: InputMaybe<Scalars['String']['input']>;
 }
 
 export interface Mutation {
@@ -50,6 +55,14 @@ export interface MutationUpdateUserArgs {
   input: UpdateUserInput;
 }
 
+export interface PaginatedSubscriptionModel {
+  __typename?: 'PaginatedSubscriptionModel';
+  data: SubscriptionModel[];
+  hasNextPage: Scalars['Boolean']['output'];
+  nextCursor?: Maybe<Scalars['String']['output']>;
+  totalCount: Scalars['Float']['output'];
+}
+
 /** The interval at which the subscription is billed */
 export enum PaymentInterval {
   Daily = 'daily',
@@ -60,8 +73,13 @@ export enum PaymentInterval {
 
 export interface Query {
   __typename?: 'Query';
+  getAllSubscriptions: PaginatedSubscriptionModel;
   getSubscriptionById: SubscriptionModel;
   me: UserModel;
+}
+
+export interface QueryGetAllSubscriptionsArgs {
+  options: CursorPaginationOptionsInput;
 }
 
 export interface QueryGetSubscriptionByIdArgs {
@@ -73,7 +91,7 @@ export interface SubscriptionModel {
   createdAt: Scalars['DateTime']['output'];
   description: Scalars['String']['output'];
   id: Scalars['UUID']['output'];
-  imgUrl: Scalars['String']['output'];
+  imgUrl?: Maybe<Scalars['String']['output']>;
   nextBillingDate: Scalars['DateTime']['output'];
   paymentDate: Scalars['DateTime']['output'];
   paymentInterval: Scalars['String']['output'];

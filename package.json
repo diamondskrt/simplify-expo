@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "start": "cross-env DARK_MODE=media expo start",
-    "start:web": "cross-env DARK_MODE=class expo start --web --port 3000 --clear",
+    "start:web": "cross-env DARK_MODE=class expo start --web --port 3000",
     "codegen": "graphql-codegen --config codegen.ts",
     "prebuild": "expo prebuild",
     "lint:fix": "eslint \"{src,routes}/**/*.{ts,tsx}\" --max-warnings=0 --fix && prettier \"{src,routes}/**/*.{ts,tsx,json}\" --write",

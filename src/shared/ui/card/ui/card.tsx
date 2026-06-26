@@ -5,10 +5,10 @@ import { cardStyle } from '../config';
 import type { ICardProps } from '../model';
 
 const Card = React.forwardRef<React.ComponentRef<typeof View>, ICardProps>(
-  function Card({ className, size = 'md', ...props }, ref) {
+  function Card({ className, rounded = 'lg', ...props }, ref) {
     return (
       <View
-        className={cardStyle({ size, class: className })}
+        className={cardStyle({ rounded, class: className })}
         {...props}
         ref={ref}
       />

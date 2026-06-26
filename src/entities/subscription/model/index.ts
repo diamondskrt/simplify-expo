@@ -1,5 +1,5 @@
 export type {
-  Subscription,
+  ISubscription,
   UploadSubscriptionImageDto,
   DeleteSubscriptionImageDto,
 } from './types';
