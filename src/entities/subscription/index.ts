@@ -3,6 +3,7 @@ export {
   CreateSubscriptionDocument,
   DeleteSubscriptionDocument,
   GetSubscriptionByIdDocument,
+  GetAllSubscriptionsDocument,
   type GetSubscriptionByIdQuery,
 } from './api';
 export {
@@ -12,3 +13,4 @@ export {
 } from './config';
 export { useSubscription } from './hooks';
 export { useUploadSubscriptionImage, useDeleteSubscriptionImage } from './lib';
+export type { ISubscription } from './model';

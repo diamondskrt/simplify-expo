@@ -1,9 +1,8 @@
 import type { ImagePickerAsset } from 'expo-image-picker';
-import type z from 'zod';
 
-import type { SubscriptionSchema } from '../config';
+import type { GetSubscriptionByIdQuery } from '../api';
 
-type Subscription = z.infer<typeof SubscriptionSchema>;
+type ISubscription = GetSubscriptionByIdQuery['subscription'];
 
 interface UploadSubscriptionImageDto {
   userId?: string;
@@ -16,7 +15,7 @@ interface DeleteSubscriptionImageDto {
 }
 
 export type {
-  Subscription,
+  ISubscription,
   UploadSubscriptionImageDto,
   DeleteSubscriptionImageDto,
 };

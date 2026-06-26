@@ -1,0 +1,1 @@
+export { flatListStyle } from './styles';

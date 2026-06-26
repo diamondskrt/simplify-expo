@@ -15,7 +15,7 @@ export {
   ButtonIcon,
   ButtonGroup,
 } from './button';
-export { Card } from './card';
+export { Card, type ICardProps } from './card';
 export { Divider } from './divider';
 export {
   UIDrawer,
@@ -28,6 +28,7 @@ export {
   DrawerFooter,
 } from './drawer';
 export { FileUploader } from './file-uploader';
+export { FlatList } from './flat-list';
 export {
   FormControlCustomComponent,
   FormControlCTextField,

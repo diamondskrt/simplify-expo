@@ -1,5 +1,16 @@
 #import "./subscription-fields.gql"
 
+query GetAllSubscriptions($options: CursorPaginationOptionsInput!) {
+  getAllSubscriptions(options: $options) {
+    data {
+      ...SubscriptionFields
+    }
+    totalCount
+    nextCursor
+    hasNextPage
+  }
+}
+
 query GetSubscriptionById($id: UUID!) {
   subscription:getSubscriptionById(id: $id) {
     ...SubscriptionFields
