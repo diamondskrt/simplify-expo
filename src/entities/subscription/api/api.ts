@@ -13,6 +13,7 @@ const subscriptionApi = {
   async uploadSubscriptionImage({
     userId,
     asset,
+    subscriptionId,
   }: UploadSubscriptionImageDto): Promise<string> {
     if (!userId) throw new Error('userId is not defined');
     if (!asset.base64) throw new Error('asset base64 is not defined');
@@ -20,8 +21,7 @@ const subscriptionApi = {
     const result = imagePickerAssetSchema.safeParse(asset);
     if (result.error) throw new Error(z.prettifyError(result.error));
 
-    const hash = crypto.randomUUID();
-    const path = `private/${userId}/subscriptions/${hash}`;
+    const path = `private/${userId}/subscriptions/${subscriptionId}`;
     const fullPath = `${path}/${asset.fileName}`;
 
     const fileList = await storageApi.getFileList(path);
@@ -44,7 +44,11 @@ const subscriptionApi = {
   async deleteSubscriptionImage({ userId, path }: DeleteSubscriptionImageDto) {
     if (!userId) throw new Error('userId is not defined');
 
-    await storageApi.deleteFile([path]);
+    if (!path) throw new Error('path is not defined');
+
+    const cleanPath = path.substring(path.indexOf('private/'));
+
+    await storageApi.deleteFile([cleanPath]);
   },
 };
 

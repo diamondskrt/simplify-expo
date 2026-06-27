@@ -1,5 +1,6 @@
 import { useMutation } from '@apollo/client/react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { isNull } from 'es-toolkit/compat';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
@@ -33,14 +34,14 @@ export function useProfileUpdate() {
 
   const [updateUser, { loading }] = useMutation(UpdateUserDocument, {
     update(cache, { data }) {
-      if (data?.updateUser) {
-        cache.writeQuery({
-          query: GetUserByIdDocument,
-          data: {
-            currentUser: data.updateUser,
-          },
-        });
-      }
+      if (!data?.updateUser) return;
+
+      cache.writeQuery({
+        query: GetUserByIdDocument,
+        data: {
+          currentUser: data.updateUser,
+        },
+      });
     },
   });
 
@@ -74,26 +75,28 @@ export function useProfileUpdate() {
   const onAvatarUpdate = async (
     avatarUrl: ProfileUpdateFormData['avatarUrl']
   ) => {
-    if (!avatarUrl && profile?.avatarUrl) {
-      await deleteAvatar({ userId: profile?.id, path: profile.avatarUrl });
-      return null;
-    }
+    if (!profile) return null;
+
+    if (isUrl(avatarUrl)) return avatarUrl;
 
     if (isImagePickerAsset(avatarUrl)) {
       return await uploadAvatar({
-        userId: profile?.id,
+        userId: profile.id,
         asset: avatarUrl,
       });
     }
 
-    return avatarUrl;
+    if (isNull(avatarUrl) && profile.avatarUrl) {
+      await deleteAvatar({ userId: profile.id, path: profile.avatarUrl });
+      return null;
+    }
+
+    return null;
   };
 
   const onSubmit = async (data: ProfileUpdateFormData) => {
     try {
       const url = await onAvatarUpdate(data.avatarUrl);
-
-      if (!isUrl(url)) throw new Error('Url not found');
 
       await updateUser({
         variables: {

@@ -60,7 +60,7 @@ export interface PaginatedSubscriptionModel {
   data: SubscriptionModel[];
   hasNextPage: Scalars['Boolean']['output'];
   nextCursor?: Maybe<Scalars['String']['output']>;
-  totalCount: Scalars['Float']['output'];
+  totalCount?: Maybe<Scalars['Float']['output']>;
 }
 
 /** The interval at which the subscription is billed */
@@ -92,11 +92,11 @@ export interface SubscriptionModel {
   description: Scalars['String']['output'];
   id: Scalars['UUID']['output'];
   imgUrl?: Maybe<Scalars['String']['output']>;
-  nextBillingDate: Scalars['DateTime']['output'];
-  paymentDate: Scalars['DateTime']['output'];
-  paymentInterval: Scalars['String']['output'];
+  nextBillingDate: Scalars['Date']['output'];
+  paymentDate: Scalars['Date']['output'];
+  paymentInterval: PaymentInterval;
   price: Scalars['Float']['output'];
-  status: Scalars['String']['output'];
+  status: SubscriptionStatus;
   title: Scalars['String']['output'];
   updatedAt: Scalars['DateTime']['output'];
   userId: Scalars['UUID']['output'];

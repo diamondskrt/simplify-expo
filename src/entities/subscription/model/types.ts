@@ -5,12 +5,13 @@ import type { GetSubscriptionByIdQuery } from '../api';
 type ISubscription = GetSubscriptionByIdQuery['subscription'];
 
 interface UploadSubscriptionImageDto {
-  userId?: string;
+  userId: string;
   asset: ImagePickerAsset;
+  subscriptionId: string;
 }
 
 interface DeleteSubscriptionImageDto {
-  userId?: string;
+  userId: string;
   path: string;
 }
 

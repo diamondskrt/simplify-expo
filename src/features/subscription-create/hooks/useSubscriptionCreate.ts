@@ -3,9 +3,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
+import type { GetAllSubscriptionsQuery } from '~/entities/subscription';
 import {
   CreateSubscriptionDocument,
+  GetAllSubscriptionsDocument,
   GetSubscriptionByIdDocument,
+  UpdateSubscriptionDocument,
   useUploadSubscriptionImage,
 } from '~/entities/subscription';
 import { useAuth } from '~/shared/api';
@@ -20,9 +23,8 @@ export function useSubscriptionCreate() {
 
   const router = useRouter();
 
-  const [createSubscription, { loading }] = useMutation(
-    CreateSubscriptionDocument,
-    {
+  const [createSubscription, { loading: isCreateSubscriptionLoading }] =
+    useMutation(CreateSubscriptionDocument, {
       update(cache, { data }) {
         if (data?.createSubscription) {
           cache.writeQuery({
@@ -33,8 +35,36 @@ export function useSubscriptionCreate() {
           });
         }
       },
-    }
-  );
+    });
+
+  const [updateSubscription, { loading: isUpdateSubscriptionLoading }] =
+    useMutation(UpdateSubscriptionDocument, {
+      update(cache, { data }) {
+        if (!data?.updateSubscription) return;
+
+        const existing = cache.readQuery<GetAllSubscriptionsQuery>({
+          query: GetAllSubscriptionsDocument,
+        });
+
+        if (!existing) return;
+
+        cache.writeQuery({
+          query: GetAllSubscriptionsDocument,
+          data: {
+            getAllSubscriptions: {
+              data: existing.getAllSubscriptions.data.map((sub) =>
+                sub.id === data.updateSubscription.id
+                  ? data.updateSubscription
+                  : sub
+              ),
+              nextCursor: existing.getAllSubscriptions.nextCursor,
+              hasNextPage: existing.getAllSubscriptions.hasNextPage,
+              totalCount: existing.getAllSubscriptions.totalCount,
+            },
+          },
+        });
+      },
+    });
 
   const {
     mutateAsync: uploadSubscriptionImage,
@@ -54,34 +84,59 @@ export function useSubscriptionCreate() {
     mode: 'onChange',
   });
 
-  const isPending = loading || isSubmitting || isUploadSubscriptionImagePending;
+  const isPending =
+    isCreateSubscriptionLoading ||
+    isUpdateSubscriptionLoading ||
+    isSubmitting ||
+    isUploadSubscriptionImagePending;
 
   const isBtnDisabled = !isDirty || !isValid || isPending;
 
-  const onSubscriptionImageCreate = async (
-    imgUrl: CreateSubscriptionFormData['imgUrl']
-  ) => {
-    if (!isImagePickerAsset(imgUrl)) {
+  const onSubscriptionImageCreate = async ({
+    imgUrl,
+    subscriptionId,
+  }: {
+    imgUrl: CreateSubscriptionFormData['imgUrl'];
+    subscriptionId: string;
+  }) => {
+    if (!isImagePickerAsset(imgUrl) || !authUser) {
       return null;
     }
 
     return await uploadSubscriptionImage({
-      userId: authUser?.id,
+      userId: authUser.id,
       asset: imgUrl,
+      subscriptionId,
     });
   };
 
   const onSubmit = async (data: CreateSubscriptionFormData) => {
-    const url = await onSubscriptionImageCreate(data.imgUrl);
-
     try {
-      await createSubscription({
+      const res = await createSubscription({
         variables: {
           input: {
             ...data,
-            imgUrl: url,
+            imgUrl: null,
             paymentDate: normalizeDate(data.paymentDate),
             price: normalizePrice(data.price),
+          },
+        },
+      });
+
+      const subscriptionId = res.data?.createSubscription.id;
+
+      if (!subscriptionId) throw new Error('Subscription is not found');
+
+      const url = await onSubscriptionImageCreate({
+        subscriptionId,
+        imgUrl: data.imgUrl,
+      });
+
+      await updateSubscription({
+        variables: {
+          id: subscriptionId,
+          input: {
+            imgUrl: url,
           },
         },
       });

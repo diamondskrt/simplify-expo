@@ -4,6 +4,7 @@ import {
   PAYMENT_INTERVALS,
   SUBSCRIPTION_STATUSES,
 } from '~/entities/subscription';
+import { formatDate } from '~/shared/lib';
 
 import type { CreateSubscriptionFormData } from '../model';
 
@@ -24,7 +25,7 @@ const defaultValues: CreateSubscriptionFormData = {
   price: '0.0',
   paymentInterval: 'monthly',
   status: 'active',
-  paymentDate: '2026/06/20',
+  paymentDate: formatDate(new Date()),
 };
 
 export { paymentIntervalItems, statusItems, defaultValues };

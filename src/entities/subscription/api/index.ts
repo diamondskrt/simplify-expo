@@ -7,5 +7,6 @@ export {
   GetSubscriptionByIdDocument,
   type GetSubscriptionByIdQuery,
   GetAllSubscriptionsDocument,
+  type GetAllSubscriptionsQuery,
 } from './__generated__/queries.generated';
 export { subscriptionApi } from './api';
