@@ -1,0 +1,157 @@
+import { useMutation } from '@apollo/client/react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { isNull } from 'es-toolkit/compat';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useForm } from 'react-hook-form';
+
+import type { GetAllSubscriptionsQuery } from '~/entities/subscription';
+import {
+  GetAllSubscriptionsDocument,
+  UpdateSubscriptionDocument,
+  useDeleteSubscriptionImage,
+  useSubscription,
+  useUploadSubscriptionImage,
+} from '~/entities/subscription';
+import { useImagePicker } from '~/shared/hooks';
+import { formatDate, isUrl, normalizeDate, normalizePrice } from '~/shared/lib';
+
+import { updateSubscriptionSchema } from '../config';
+import type { UpdateSubscriptionFormData } from '../model';
+
+export function useSubscriptionUpdate() {
+  const router = useRouter();
+
+  const params = useLocalSearchParams<{ id: string }>();
+  const { id: subscriptionId } = params;
+
+  const { subscription } = useSubscription(subscriptionId);
+
+  const [updateSubscription, { loading }] = useMutation(
+    UpdateSubscriptionDocument,
+    {
+      update(cache, { data }) {
+        if (!data?.updateSubscription) return;
+
+        const existing = cache.readQuery<GetAllSubscriptionsQuery>({
+          query: GetAllSubscriptionsDocument,
+        });
+
+        if (!existing) return;
+
+        cache.writeQuery({
+          query: GetAllSubscriptionsDocument,
+          data: {
+            getAllSubscriptions: {
+              data: existing.getAllSubscriptions.data.map((sub) =>
+                sub.id === data.updateSubscription.id
+                  ? data.updateSubscription
+                  : sub
+              ),
+              nextCursor: existing.getAllSubscriptions.nextCursor,
+              hasNextPage: existing.getAllSubscriptions.hasNextPage,
+              totalCount: existing.getAllSubscriptions.totalCount,
+            },
+          },
+        });
+      },
+    }
+  );
+
+  const {
+    mutateAsync: uploadSubscriptionImage,
+    isPending: isUploadSubscriptionImagePending,
+  } = useUploadSubscriptionImage();
+
+  const {
+    mutateAsync: deleteSubscriptionImage,
+    isPending: isDeleteSubscriptionImagePending,
+  } = useDeleteSubscriptionImage();
+
+  const { isImagePickerAsset } = useImagePicker();
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting, isValid, isDirty },
+  } = useForm<UpdateSubscriptionFormData>({
+    resolver: zodResolver(updateSubscriptionSchema),
+    values: {
+      imgUrl: subscription?.imgUrl,
+      title: subscription?.title ?? '',
+      description: subscription?.description ?? '',
+      price: String(subscription?.price ?? 0.0),
+      paymentInterval: subscription?.paymentInterval ?? 'monthly',
+      paymentDate: formatDate(subscription?.paymentDate ?? new Date()),
+      status: subscription?.status ?? 'active',
+    },
+    mode: 'onChange',
+  });
+
+  const isPending =
+    loading ||
+    isSubmitting ||
+    isUploadSubscriptionImagePending ||
+    isDeleteSubscriptionImagePending;
+
+  const isBtnDisabled = !isDirty || !isValid || isPending;
+
+  const onSubscriptionImageUpdate = async (
+    imgUrl: UpdateSubscriptionFormData['imgUrl']
+  ) => {
+    if (!subscription) return null;
+
+    if (isUrl(imgUrl)) return imgUrl;
+
+    if (isImagePickerAsset(imgUrl)) {
+      return await uploadSubscriptionImage({
+        userId: subscription.userId,
+        asset: imgUrl,
+        subscriptionId: subscription.id,
+      });
+    }
+
+    if (isNull(imgUrl) && subscription.imgUrl) {
+      deleteSubscriptionImage({
+        userId: subscription.userId,
+        path: subscription.imgUrl,
+      });
+
+      return null;
+    }
+
+    return null;
+  };
+
+  const onSubmit = async (data: UpdateSubscriptionFormData) => {
+    if (!subscription?.id) throw new Error('Subscription is not found');
+
+    const url = await onSubscriptionImageUpdate(data.imgUrl);
+
+    try {
+      await updateSubscription({
+        variables: {
+          id: subscription.id,
+          input: {
+            ...data,
+            imgUrl: url,
+            paymentDate: normalizeDate(data.paymentDate),
+            price: normalizePrice(data.price),
+          },
+        },
+      });
+
+      router.push('/(tabs)/subscription/list');
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  return {
+    control,
+    errors,
+    isPending,
+    isBtnDisabled,
+    handleSubmit,
+    onSubmit,
+  };
+}

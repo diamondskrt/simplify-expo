@@ -5,6 +5,7 @@ export {
   GetSubscriptionByIdDocument,
   GetAllSubscriptionsDocument,
   type GetSubscriptionByIdQuery,
+  type GetAllSubscriptionsQuery,
 } from './api';
 export {
   SubscriptionSchema,

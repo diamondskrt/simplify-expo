@@ -36,8 +36,11 @@ const profileApi = {
 
   async deleteAvatar({ userId, path }: DeleteAvatarDto) {
     if (!userId) throw new Error('userId is not defined');
+    if (!path) throw new Error('path is not defined');
 
-    await storageApi.deleteFile([path]);
+    const cleanPath = path.substring(path.indexOf('private/'));
+
+    await storageApi.deleteFile([cleanPath]);
   },
 };
 
