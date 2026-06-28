@@ -12,7 +12,11 @@ export default function AuthRouteLayout() {
         initialRouteName="sign-in"
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: stackBackgroundColor },
+          contentStyle: {
+            backgroundColor: stackBackgroundColor,
+            flex: 1,
+            justifyContent: 'center',
+          },
         }}
       />
     </AuthLayout>

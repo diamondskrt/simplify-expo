@@ -34,22 +34,30 @@ export function useSubscriptionUpdate() {
 
         const existing = cache.readQuery<GetAllSubscriptionsQuery>({
           query: GetAllSubscriptionsDocument,
+          variables: {
+            options: {
+              limit: 10,
+            },
+          },
         });
 
         if (!existing) return;
 
+        const newData = existing.getAllSubscriptions.data.map((sub) =>
+          sub.id === data.updateSubscription.id ? data.updateSubscription : sub
+        );
+
         cache.writeQuery({
           query: GetAllSubscriptionsDocument,
+          variables: {
+            options: {
+              limit: 10,
+            },
+          },
           data: {
             getAllSubscriptions: {
-              data: existing.getAllSubscriptions.data.map((sub) =>
-                sub.id === data.updateSubscription.id
-                  ? data.updateSubscription
-                  : sub
-              ),
-              nextCursor: existing.getAllSubscriptions.nextCursor,
-              hasNextPage: existing.getAllSubscriptions.hasNextPage,
-              totalCount: existing.getAllSubscriptions.totalCount,
+              ...existing.getAllSubscriptions,
+              data: newData,
             },
           },
         });
@@ -113,7 +121,7 @@ export function useSubscriptionUpdate() {
     if (isNull(imgUrl) && subscription.imgUrl) {
       deleteSubscriptionImage({
         userId: subscription.userId,
-        path: subscription.imgUrl,
+        imgUrl: subscription.imgUrl,
       });
 
       return null;

@@ -87,7 +87,7 @@ export function useProfileUpdate() {
     }
 
     if (isNull(avatarUrl) && profile.avatarUrl) {
-      await deleteAvatar({ userId: profile.id, path: profile.avatarUrl });
+      await deleteAvatar({ userId: profile.id, avatarUrl: profile.avatarUrl });
       return null;
     }
 

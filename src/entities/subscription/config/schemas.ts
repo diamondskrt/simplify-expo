@@ -4,9 +4,9 @@ import { z } from 'zod';
 import { fileUrlSchema, normalizePrice } from '~/shared/lib';
 
 const TITLE_MIN_LENGTH = 1;
-const TITLE_MAX_LENGTH = 15;
+const TITLE_MAX_LENGTH = 100;
 const DESCRIPTION_MIN_LENGTH = 1;
-const DESCRIPTION_MAX_LENGTH = 100;
+const DESCRIPTION_MAX_LENGTH = 500;
 const PRICE_MIN = 0.01;
 const PRICE_MAX = 9999.98;
 

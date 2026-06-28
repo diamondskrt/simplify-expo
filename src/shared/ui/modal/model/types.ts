@@ -43,12 +43,14 @@ type IModalCloseButtonProps = React.ComponentProps<typeof UIModal.CloseButton> &
   VariantProps<typeof modalCloseButtonStyle> & { className?: string };
 
 type IModalProps = IModalCompProps & {
-  showModal?: boolean;
-  setShowModal?: (value: boolean) => void;
+  isOpen?: boolean;
+  setIsOpen?: (value: boolean) => void;
+  showCloseBtn?: boolean;
   title?: string;
   description?: string;
   cancelText?: string;
   okText?: string;
+  onOk?: () => void;
 };
 
 export type {

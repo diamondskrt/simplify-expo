@@ -22,7 +22,7 @@ const defaultValues: CreateSubscriptionFormData = {
   imgUrl: null,
   title: '',
   description: '',
-  price: '0.0',
+  price: '0',
   paymentInterval: 'monthly',
   status: 'active',
   paymentDate: formatDate(new Date()),

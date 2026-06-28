@@ -1,5 +1,7 @@
 import type { ImagePickerAsset } from 'expo-image-picker';
 
+import type { IURL } from '~/shared/lib';
+
 import type { GetSubscriptionByIdQuery } from '../api';
 
 type ISubscription = GetSubscriptionByIdQuery['subscription'];
@@ -12,7 +14,7 @@ interface UploadSubscriptionImageDto {
 
 interface DeleteSubscriptionImageDto {
   userId: string;
-  path: string;
+  imgUrl: IURL;
 }
 
 export type {

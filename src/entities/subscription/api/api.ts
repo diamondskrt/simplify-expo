@@ -41,14 +41,17 @@ const subscriptionApi = {
     return storageApi.getPublicUrl(fullPath);
   },
 
-  async deleteSubscriptionImage({ userId, path }: DeleteSubscriptionImageDto) {
+  async deleteSubscriptionImage({
+    userId,
+    imgUrl,
+  }: DeleteSubscriptionImageDto) {
     if (!userId) throw new Error('userId is not defined');
 
-    if (!path) throw new Error('path is not defined');
+    if (!imgUrl) throw new Error('imgUrl is not defined');
 
-    const cleanPath = path.substring(path.indexOf('private/'));
+    const path = imgUrl.substring(imgUrl.indexOf('private/'));
 
-    await storageApi.deleteFile([cleanPath]);
+    await storageApi.deleteFile([path]);
   },
 };
 

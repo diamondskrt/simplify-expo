@@ -3,20 +3,21 @@ import { useQuery } from '@apollo/client/react';
 import { GetAllSubscriptionsDocument } from '~/entities/subscription';
 
 export function useSubscriptionList() {
-  const { data, loading, error, fetchMore } = useQuery(
-    GetAllSubscriptionsDocument,
-    {
-      variables: {
-        options: {
-          limit: 10,
-          sortOrder: 'desc',
-        },
+  const {
+    data,
+    loading: isGetAllSubscriptionLoading,
+    error,
+    fetchMore,
+  } = useQuery(GetAllSubscriptionsDocument, {
+    variables: {
+      options: {
+        limit: 10,
       },
-      notifyOnNetworkStatusChange: true,
-    }
-  );
+    },
+    notifyOnNetworkStatusChange: true,
+  });
 
-  const subscriptionList = data?.getAllSubscriptions.data;
+  const subscriptionList = data?.getAllSubscriptions.data ?? [];
   const hasNextPage = data?.getAllSubscriptions.hasNextPage;
   const nextCursor = data?.getAllSubscriptions.nextCursor;
 
@@ -46,9 +47,11 @@ export function useSubscriptionList() {
     }
   };
 
+  const isPending = isGetAllSubscriptionLoading;
+
   return {
     subscriptionList,
-    loading,
+    isPending,
     error,
     hasNextPage,
     loadMore,
