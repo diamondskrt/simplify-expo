@@ -18,7 +18,7 @@ const modalBackdropStyle = tva({
 });
 
 const modalContentStyle = tva({
-  base: 'bg-background-0 border-outline-100 overflow-hidden rounded-md border p-6 shadow-hard-2',
+  base: 'border-outline-100 overflow-hidden rounded-md bg-background p-6 shadow',
   parentVariants: {
     size: {
       xs: 'w-[60%] max-w-[360px]',

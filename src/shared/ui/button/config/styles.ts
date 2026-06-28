@@ -33,7 +33,7 @@ const buttonStyle = tva({
   variants: {
     action: {
       default:
-        'border-background-foreground bg-background-foreground data-[active=true]:bg-background-foreground data-[hover=true]:bg-background-foreground',
+        'border-muted-foreground bg-background-foreground data-[active=true]:bg-background-foreground data-[hover=true]:bg-background-foreground',
       primary:
         'border-primary bg-primary data-[active=true]:bg-primary/80 data-[hover=true]:bg-primary/80',
       secondary:

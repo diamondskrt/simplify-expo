@@ -7,6 +7,7 @@ export {
   AvatarGroup,
   type IAvatarProps,
 } from './avatar';
+export { Badge } from './badge';
 export { Box } from './box';
 export {
   Button,

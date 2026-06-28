@@ -21,21 +21,23 @@ import {
 const Modal = React.forwardRef<React.ComponentRef<typeof UIModal>, IModalProps>(
   function Modal(
     {
-      showModal,
-      setShowModal,
+      isOpen,
+      setIsOpen,
+      showCloseBtn = true,
       title,
       description,
       cancelText = 'Cancel',
       okText = 'Ok',
+      onOk,
       ...modalProps
     },
     ref
   ) {
     return (
       <ModalComp
-        isOpen={showModal}
+        isOpen={isOpen}
         onClose={() => {
-          setShowModal?.(false);
+          setIsOpen?.(false);
         }}
         size="md"
         {...modalProps}
@@ -45,9 +47,11 @@ const Modal = React.forwardRef<React.ComponentRef<typeof UIModal>, IModalProps>(
         <ModalContent>
           <ModalHeader>
             {title && <Heading size="lg">{title}</Heading>}
-            <ModalCloseButton>
-              <Icon as={XIcon} />
-            </ModalCloseButton>
+            {showCloseBtn && (
+              <ModalCloseButton>
+                <Icon as={XIcon} />
+              </ModalCloseButton>
+            )}
           </ModalHeader>
           {description && (
             <ModalBody>
@@ -57,17 +61,17 @@ const Modal = React.forwardRef<React.ComponentRef<typeof UIModal>, IModalProps>(
           <ModalFooter>
             <Button
               variant="outline"
-              action="secondary"
               className="mr-3"
               onPress={() => {
-                setShowModal?.(false);
+                setIsOpen?.(false);
               }}
             >
               <ButtonText>{cancelText}</ButtonText>
             </Button>
             <Button
               onPress={() => {
-                setShowModal?.(false);
+                onOk?.();
+                setIsOpen?.(false);
               }}
             >
               <ButtonText>{okText}</ButtonText>

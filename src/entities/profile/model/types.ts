@@ -1,5 +1,6 @@
 import type { ImagePickerAsset } from 'expo-image-picker';
 
+import type { IURL } from '~/shared/lib';
 import type { IAvatarProps } from '~/shared/ui';
 
 import type { GetUserByIdQuery } from '../api';
@@ -13,7 +14,7 @@ interface UploadAvatarDto {
 
 interface DeleteAvatarDto {
   userId?: string;
-  path: string;
+  avatarUrl: IURL;
 }
 
 interface ProfileAvatarProps extends IAvatarProps {

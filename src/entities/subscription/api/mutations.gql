@@ -12,7 +12,7 @@ mutation UpdateSubscription($id: UUID!, $input: UpdateSubscriptionInput!) {
   }
 }
 
-mutation DeleteSubscription($id: UUID!, $input: UpdateSubscriptionInput!) {
+mutation DeleteSubscription($id: UUID!) {
   deleteSubscription(id: $id) {
     id
   }

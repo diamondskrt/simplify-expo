@@ -34,13 +34,13 @@ const profileApi = {
     return storageApi.getPublicUrl(fullPath);
   },
 
-  async deleteAvatar({ userId, path }: DeleteAvatarDto) {
+  async deleteAvatar({ userId, avatarUrl }: DeleteAvatarDto) {
     if (!userId) throw new Error('userId is not defined');
-    if (!path) throw new Error('path is not defined');
+    if (!avatarUrl) throw new Error('avatarUrl is not defined');
 
-    const cleanPath = path.substring(path.indexOf('private/'));
+    const path = avatarUrl.substring(avatarUrl.indexOf('private/'));
 
-    await storageApi.deleteFile([cleanPath]);
+    await storageApi.deleteFile([path]);
   },
 };
 

@@ -7,7 +7,6 @@ import type { GetAllSubscriptionsQuery } from '~/entities/subscription';
 import {
   CreateSubscriptionDocument,
   GetAllSubscriptionsDocument,
-  GetSubscriptionByIdDocument,
   UpdateSubscriptionDocument,
   useUploadSubscriptionImage,
 } from '~/entities/subscription';
@@ -26,14 +25,38 @@ export function useSubscriptionCreate() {
   const [createSubscription, { loading: isCreateSubscriptionLoading }] =
     useMutation(CreateSubscriptionDocument, {
       update(cache, { data }) {
-        if (data?.createSubscription) {
-          cache.writeQuery({
-            query: GetSubscriptionByIdDocument,
-            data: {
-              subscription: data.createSubscription,
+        if (!data?.createSubscription) return;
+
+        const existing = cache.readQuery<GetAllSubscriptionsQuery>({
+          query: GetAllSubscriptionsDocument,
+          variables: {
+            options: {
+              limit: 10,
             },
-          });
-        }
+          },
+        });
+
+        if (!existing) return;
+
+        const newData = [
+          data.createSubscription,
+          ...existing.getAllSubscriptions.data,
+        ];
+
+        cache.writeQuery({
+          query: GetAllSubscriptionsDocument,
+          variables: {
+            options: {
+              limit: 10,
+            },
+          },
+          data: {
+            getAllSubscriptions: {
+              ...existing.getAllSubscriptions,
+              data: newData,
+            },
+          },
+        });
       },
     });
 
@@ -44,22 +67,30 @@ export function useSubscriptionCreate() {
 
         const existing = cache.readQuery<GetAllSubscriptionsQuery>({
           query: GetAllSubscriptionsDocument,
+          variables: {
+            options: {
+              limit: 10,
+            },
+          },
         });
 
         if (!existing) return;
 
+        const newData = existing.getAllSubscriptions.data.map((sub) =>
+          sub.id === data.updateSubscription.id ? data.updateSubscription : sub
+        );
+
         cache.writeQuery({
           query: GetAllSubscriptionsDocument,
+          variables: {
+            options: {
+              limit: 10,
+            },
+          },
           data: {
             getAllSubscriptions: {
-              data: existing.getAllSubscriptions.data.map((sub) =>
-                sub.id === data.updateSubscription.id
-                  ? data.updateSubscription
-                  : sub
-              ),
-              nextCursor: existing.getAllSubscriptions.nextCursor,
-              hasNextPage: existing.getAllSubscriptions.hasNextPage,
-              totalCount: existing.getAllSubscriptions.totalCount,
+              ...existing.getAllSubscriptions,
+              data: newData,
             },
           },
         });
