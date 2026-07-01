@@ -3,6 +3,6 @@ export type {
   IMenuItemProps,
   IMenuCompProps,
   IMenuItemLabelProps,
-  IMenu,
+  IMenuProps,
   IMenuItem,
 } from './types';

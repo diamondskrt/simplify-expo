@@ -20,14 +20,15 @@ export function FormControlTextField({
   description,
   errorMessage,
   textFieldProps,
+  isDisabled,
   ...formControlProps
 }: IFormControlTextFieldProps) {
   return (
-    <FormControl {...formControlProps}>
+    <FormControl {...formControlProps} isDisabled={isDisabled}>
       <FormControlLabel>
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>
-      <TextField {...textFieldProps} />
+      <TextField {...textFieldProps} isDisabled={isDisabled} />
       {description && (
         <FormControlHelper>
           <FormControlHelperText>{description}</FormControlHelperText>

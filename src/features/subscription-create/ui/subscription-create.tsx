@@ -1,5 +1,6 @@
 import { Controller } from 'react-hook-form';
 
+import { paymentIntervalItems, statusItems } from '~/entities/subscription';
 import {
   Button,
   ButtonText,
@@ -11,7 +12,6 @@ import {
   VStack,
 } from '~/shared/ui';
 
-import { paymentIntervalItems, statusItems } from '../config';
 import { useSubscriptionCreate } from '../hooks';
 
 export function SubscriptionCreate() {
@@ -44,9 +44,7 @@ export function SubscriptionCreate() {
         cTextFieldProps={{
           name: 'title',
           control,
-          inputFieldProps: {
-            placeholder: 'Title',
-          },
+          placeholder: 'Title',
         }}
         isDisabled={isPending}
       />
@@ -57,9 +55,7 @@ export function SubscriptionCreate() {
         cTextFieldProps={{
           name: 'description',
           control,
-          inputFieldProps: {
-            placeholder: 'Description',
-          },
+          placeholder: 'Description',
         }}
         isDisabled={isPending}
       />
@@ -82,10 +78,8 @@ export function SubscriptionCreate() {
         cMaskedTextFieldProps={{
           name: 'paymentDate',
           control,
-          maskedInputFieldProps: {
-            placeholder: 'Payment Date',
-            mask: '[0000]{/}[00]{/}[00]',
-          },
+          placeholder: 'Payment Date',
+          mask: '[0000]{/}[00]{/}[00]',
         }}
         isDisabled={isPending}
       />
@@ -97,10 +91,8 @@ export function SubscriptionCreate() {
         cMaskedTextFieldProps={{
           name: 'price',
           control,
-          maskedInputFieldProps: {
-            placeholder: 'Price',
-            mask: '[0999]{.}[09]',
-          },
+          placeholder: 'Price',
+          mask: '[0999]{.}[09]',
         }}
         isDisabled={isPending}
       />

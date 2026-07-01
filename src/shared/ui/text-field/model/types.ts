@@ -8,41 +8,32 @@ import type {
   IMaskedInputFieldProps,
 } from '../../input';
 
-interface ITextFieldProps {
+interface ITextFieldProps extends IInputFieldProps {
   inputProps?: IInputProps;
-  inputFieldProps?: IInputFieldProps;
+  inputSlotProps?: Omit<IInputSlotProps, 'className'>;
+  appendIcon?: IIConProps['as'];
+  prependIcon?: IIConProps['as'];
+  isDisabled?: boolean;
+  isClearable?: boolean;
+}
+
+interface IMaskedTextFieldProps extends IMaskedInputFieldProps {
+  inputProps?: IInputProps;
   inputSlotProps?: Omit<IInputSlotProps, 'className'>;
   appendIcon?: IIConProps['as'];
   prependIcon?: IIConProps['as'];
 }
 
-interface IMaskedTextFieldProps {
-  inputProps?: IInputProps;
-  maskedInputFieldProps?: IMaskedInputFieldProps;
-  inputSlotProps?: Omit<IInputSlotProps, 'className'>;
-  appendIcon?: IIConProps['as'];
-  prependIcon?: IIConProps['as'];
-}
-
-interface ICTextFieldProps<T extends FieldValues> extends Omit<
-  ITextFieldProps,
-  'inputFieldProps'
-> {
+interface ICTextFieldProps<T extends FieldValues> extends ITextFieldProps {
   control: Control<T>;
   name: Path<T>;
-  inputFieldProps?: Omit<IInputFieldProps, 'value' | 'onBlur' | 'onTextChange'>;
 }
 
-interface ICMaskedTextFieldProps<T extends FieldValues> extends Omit<
-  IMaskedTextFieldProps,
-  'maskedInputFieldProps'
-> {
+interface ICMaskedTextFieldProps<
+  T extends FieldValues,
+> extends IMaskedTextFieldProps {
   control: Control<T>;
   name: Path<T>;
-  maskedInputFieldProps: Omit<
-    IMaskedInputFieldProps,
-    'value' | 'onBlur' | 'onTextChange'
-  >;
 }
 
 type IPasswordType = 'text' | 'password' | undefined;

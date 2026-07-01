@@ -11,13 +11,14 @@ export function DefaultLayout() {
 
   return (
     <View className="h-screen">
-      <ExpoTabs>
+      <ExpoTabs className="flex-1">
         <Header />
         <ScrollView
           contentContainerStyle={{ flex: 1 }}
+          className="flex-1"
           keyboardShouldPersistTaps="handled"
         >
-          <TabSlot />
+          <TabSlot style={{ flex: 1 }} />
         </ScrollView>
         <TabList>
           {tabs.map(({ name, href, icon, hide }) => (

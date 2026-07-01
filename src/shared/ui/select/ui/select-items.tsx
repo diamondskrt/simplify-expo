@@ -16,7 +16,7 @@ import {
 } from '../config';
 import type {
   ISelectCompProps,
-  ISelectIcon,
+  ISelectIconProps,
   ISelectInputProps,
   ISelectTriggerProps,
 } from '../model';
@@ -88,7 +88,7 @@ cssInterop(PrimitiveIcon, {
 const SelectComp = React.forwardRef<
   React.ComponentRef<typeof UISelect>,
   ISelectCompProps
->(function SelectComp({ className, ...props }, ref) {
+>(function Select({ className, ...props }, ref) {
   return (
     <UISelect
       className={selectStyle({
@@ -143,7 +143,7 @@ const SelectInput = React.forwardRef<
 
 const SelectIcon = React.forwardRef<
   React.ComponentRef<typeof UISelect.Icon>,
-  ISelectIcon
+  ISelectIconProps
 >(function SelectIcon({ className, size, ...props }, ref) {
   const { size: parentSize } = useStyleContext();
   return (

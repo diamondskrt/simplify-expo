@@ -3,6 +3,7 @@ import { Link, useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
 import { PASSWORD_MAX_CHARACTERS_COUNT, useSignUp } from '~/shared/api';
+import { useHandleError } from '~/shared/hooks';
 import {
   Button,
   ButtonText,
@@ -29,6 +30,8 @@ export function SignUp() {
 
   const router = useRouter();
 
+  const { showErrorToast } = useHandleError();
+
   const { mutateAsync: signUp, isPending } = useSignUp();
 
   const isSignUpPending = isSubmitting || isPending;
@@ -42,7 +45,10 @@ export function SignUp() {
         params: { showOnboardingMessage: 'true' },
       });
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'sign-in-error',
+        errorMessage: `Error sign-up: ${(error as Error).message}`,
+      });
     }
   };
 
@@ -59,10 +65,8 @@ export function SignUp() {
         cTextFieldProps={{
           name: 'email',
           control,
-          inputFieldProps: {
-            placeholder: 'user@example.com',
-            keyboardType: 'email-address',
-          },
+          placeholder: 'user@example.com',
+          keyboardType: 'email-address',
         }}
       />
 
@@ -74,11 +78,9 @@ export function SignUp() {
         cTextFieldProps={{
           name: 'password',
           control,
-          inputFieldProps: {
-            type: 'password',
-            placeholder: '••••••',
-            secureTextEntry: true,
-          },
+          type: 'password',
+          placeholder: '••••••',
+          secureTextEntry: true,
         }}
       />
 
@@ -89,11 +91,9 @@ export function SignUp() {
         cTextFieldProps={{
           name: 'confirmPassword',
           control,
-          inputFieldProps: {
-            type: 'password',
-            placeholder: '••••••',
-            secureTextEntry: true,
-          },
+          type: 'password',
+          placeholder: '••••••',
+          secureTextEntry: true,
         }}
       />
 

@@ -12,23 +12,24 @@ import {
   useSubscription,
   useUploadSubscriptionImage,
 } from '~/entities/subscription';
-import { useImagePicker } from '~/shared/hooks';
+import { useHandleError, useImagePicker } from '~/shared/hooks';
 import { formatDate, isUrl, normalizeDate, normalizePrice } from '~/shared/lib';
 
 import { updateSubscriptionSchema } from '../config';
 import type { UpdateSubscriptionFormData } from '../model';
 
 export function useSubscriptionUpdate() {
-  const router = useRouter();
-
   const params = useLocalSearchParams<{ id: string }>();
   const { id: subscriptionId } = params;
 
   const { subscription } = useSubscription(subscriptionId);
 
-  const [updateSubscription, { loading }] = useMutation(
-    UpdateSubscriptionDocument,
-    {
+  const router = useRouter();
+
+  const { showErrorToast } = useHandleError();
+
+  const [updateSubscription, { loading: isUpdateSubscriptionLoading }] =
+    useMutation(UpdateSubscriptionDocument, {
       update(cache, { data }) {
         if (!data?.updateSubscription) return;
 
@@ -62,8 +63,7 @@ export function useSubscriptionUpdate() {
           },
         });
       },
-    }
-  );
+    });
 
   const {
     mutateAsync: uploadSubscriptionImage,
@@ -94,14 +94,6 @@ export function useSubscriptionUpdate() {
     },
     mode: 'onChange',
   });
-
-  const isPending =
-    loading ||
-    isSubmitting ||
-    isUploadSubscriptionImagePending ||
-    isDeleteSubscriptionImagePending;
-
-  const isBtnDisabled = !isDirty || !isValid || isPending;
 
   const onSubscriptionImageUpdate = async (
     imgUrl: UpdateSubscriptionFormData['imgUrl']
@@ -150,9 +142,20 @@ export function useSubscriptionUpdate() {
 
       router.push('/(tabs)/subscription/list');
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'subscription-update-error',
+        errorMessage: `Error updating subscription: ${(error as Error).message}`,
+      });
     }
   };
+
+  const isPending =
+    isSubmitting ||
+    isUpdateSubscriptionLoading ||
+    isUploadSubscriptionImagePending ||
+    isDeleteSubscriptionImagePending;
+
+  const isBtnDisabled = !isDirty || !isValid || isPending;
 
   return {
     control,

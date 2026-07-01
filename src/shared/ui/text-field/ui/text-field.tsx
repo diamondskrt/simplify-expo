@@ -1,4 +1,4 @@
-import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
+import { EyeIcon, EyeOffIcon, XIcon } from 'lucide-react-native';
 import React from 'react';
 
 import { Input, InputField, InputIcon, InputSlot } from '../../input';
@@ -9,14 +9,18 @@ export function TextField({
   appendIcon,
   prependIcon,
   inputProps,
-  inputFieldProps,
   inputSlotProps,
+  type: propType,
+  value,
+  onChangeText,
+  isDisabled,
+  isClearable,
+  ...props
 }: ITextFieldProps) {
-  const { gInputFieldProps, handleInputSlotPress, isShowPassword } =
-    useTextFieldPassword({
-      inputFieldProps,
-      inputSlotProps,
-    });
+  const { type, isShowPassword, onChangePasswordType } =
+    useTextFieldPassword(propType);
+
+  const showClearableIcon = isClearable && value && value.length > 0;
 
   return (
     <Input {...inputProps}>
@@ -25,17 +29,26 @@ export function TextField({
           <InputIcon as={appendIcon} />
         </InputSlot>
       )}
-      <InputField {...gInputFieldProps} />
+      <InputField {...props} value={value ?? ''} onChangeText={onChangeText} />
+      {showClearableIcon && (
+        <InputSlot
+          className="pr-3"
+          {...inputSlotProps}
+          onPress={() => onChangeText?.('')}
+        >
+          <InputIcon as={XIcon} />
+        </InputSlot>
+      )}
       {prependIcon && (
         <InputSlot className="pr-3" {...inputSlotProps}>
           <InputIcon as={prependIcon} />
         </InputSlot>
       )}
-      {gInputFieldProps?.type === 'password' && (
+      {type === 'password' && (
         <InputSlot
           className="pr-3"
           {...inputSlotProps}
-          onPress={handleInputSlotPress}
+          onPress={() => onChangePasswordType()}
         >
           <InputIcon as={isShowPassword ? EyeIcon : EyeOffIcon} />
         </InputSlot>

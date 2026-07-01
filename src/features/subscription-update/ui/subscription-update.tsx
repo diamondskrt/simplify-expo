@@ -1,5 +1,6 @@
 import { Controller } from 'react-hook-form';
 
+import { paymentIntervalItems, statusItems } from '~/entities/subscription';
 import {
   Button,
   ButtonText,
@@ -11,7 +12,6 @@ import {
   VStack,
 } from '~/shared/ui';
 
-import { paymentIntervalItems, statusItems } from '../config';
 import { useSubscriptionUpdate } from '../hooks';
 
 export function SubscriptionUpdate() {
@@ -44,9 +44,7 @@ export function SubscriptionUpdate() {
         cTextFieldProps={{
           name: 'title',
           control,
-          inputFieldProps: {
-            placeholder: 'Title',
-          },
+          placeholder: 'Title',
         }}
         isDisabled={isPending}
       />
@@ -57,9 +55,7 @@ export function SubscriptionUpdate() {
         cTextFieldProps={{
           name: 'description',
           control,
-          inputFieldProps: {
-            placeholder: 'Description',
-          },
+          placeholder: 'Description',
         }}
         isDisabled={isPending}
       />
@@ -79,15 +75,13 @@ export function SubscriptionUpdate() {
         description="Payment date must be today or within the last year."
         errorMessage={errors.paymentDate?.message}
         isInvalid={Boolean(errors.paymentDate)}
+        isDisabled={isPending}
         cMaskedTextFieldProps={{
           name: 'paymentDate',
           control,
-          maskedInputFieldProps: {
-            placeholder: 'Payment Date',
-            mask: '[0000]{/}[00]{/}[00]',
-          },
+          mask: '[0000]{/}[00]{/}[00]',
+          placeholder: 'Payment Date',
         }}
-        isDisabled={isPending}
       />
       <FormControlCMaskedTextField
         label="Price"
@@ -97,10 +91,8 @@ export function SubscriptionUpdate() {
         cMaskedTextFieldProps={{
           name: 'price',
           control,
-          maskedInputFieldProps: {
-            placeholder: 'Price',
-            mask: '[0999]{.}[09]',
-          },
+          placeholder: 'Price',
+          mask: '[0999]{.}[09]',
         }}
         isDisabled={isPending}
       />

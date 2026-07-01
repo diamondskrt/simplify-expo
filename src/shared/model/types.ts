@@ -25,7 +25,7 @@ export interface CreateSubscriptionInput {
 
 export interface CursorPaginationOptionsInput {
   after?: InputMaybe<Scalars['String']['input']>;
-  limit: Scalars['Int']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
   paymentInterval?: InputMaybe<PaymentInterval>;
   search?: InputMaybe<Scalars['String']['input']>;
   sortBy?: InputMaybe<SortBy>;
@@ -83,7 +83,7 @@ export interface Query {
 }
 
 export interface QueryGetAllSubscriptionsArgs {
-  options: CursorPaginationOptionsInput;
+  options?: InputMaybe<CursorPaginationOptionsInput>;
 }
 
 export interface QueryGetSubscriptionByIdArgs {

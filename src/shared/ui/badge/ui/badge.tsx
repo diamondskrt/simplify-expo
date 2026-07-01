@@ -7,9 +7,9 @@ import { BadgeComp, BadgeText } from './badge-items';
 const Badge = React.forwardRef<
   React.ComponentRef<typeof BadgeComp>,
   IBadgeProps
->(function Badge({ label, ...props }, ref) {
+>(function Badge({ label, size = 'md', ...props }, ref) {
   return (
-    <BadgeComp ref={ref} {...props}>
+    <BadgeComp ref={ref} size={size} {...props}>
       <BadgeText>{label}</BadgeText>
     </BadgeComp>
   );

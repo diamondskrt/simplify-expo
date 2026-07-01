@@ -1,10 +1,9 @@
 export type {
-  ISelectProps,
-  ICSelectProps,
   ISelectCompProps,
+  ISelectIconProps,
+  ICSelectProps,
   ISelectTriggerProps,
   ISelectInputProps,
-  ISelectIcon,
   IAnimatedPressableProps,
   IMotionViewProps,
   IActionsheetProps,
@@ -20,4 +19,5 @@ export type {
   IActionsheetSectionListProps,
   IActionsheetSectionHeaderTextProps,
   IActionsheetIconProps,
+  ISelectProps,
 } from './types';

@@ -49,7 +49,7 @@ cssInterop(PrimitiveIcon, {
 
 const Input = React.forwardRef<React.ComponentRef<typeof UIInput>, IInputProps>(
   function Input(
-    { className, variant = 'rounded', size = 'md', ...props },
+    { className, variant = 'outline', size = 'md', ...props },
     ref
   ) {
     return (

@@ -4,6 +4,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { EventProvider } from 'react-native-outside-press';
 
 import { GluestackUIProvider } from '~/app/providers';
 import { apolloClient, queryClient, useAuth } from '~/shared/api';
@@ -62,12 +63,14 @@ export default function RootLayout() {
   }
 
   return (
-    <ApolloProvider client={apolloClient}>
-      <QueryClientProvider client={queryClient}>
-        <GluestackUIProvider>
-          <RootNavigator />
-        </GluestackUIProvider>
-      </QueryClientProvider>
-    </ApolloProvider>
+    <EventProvider>
+      <ApolloProvider client={apolloClient}>
+        <QueryClientProvider client={queryClient}>
+          <GluestackUIProvider>
+            <RootNavigator />
+          </GluestackUIProvider>
+        </QueryClientProvider>
+      </ApolloProvider>
+    </EventProvider>
   );
 }

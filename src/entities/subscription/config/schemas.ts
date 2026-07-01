@@ -17,6 +17,7 @@ const SUBSCRIPTION_STATUSES = [
   'canceled',
   'expired',
 ] as const;
+const SORT_BY = ['createdAt', 'title', 'price'] as const;
 
 const titleSchema = z
   .string()
@@ -79,4 +80,9 @@ const SubscriptionSchema = z.object({
   updatedAt: z.date(),
 });
 
-export { PAYMENT_INTERVALS, SUBSCRIPTION_STATUSES, SubscriptionSchema };
+export {
+  PAYMENT_INTERVALS,
+  SUBSCRIPTION_STATUSES,
+  SORT_BY,
+  SubscriptionSchema,
+};

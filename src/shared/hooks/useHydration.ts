@@ -2,7 +2,10 @@ import { useEffect } from 'react';
 
 import { authApi, useAuthStore } from '~/shared/api';
 
+import { useHandleError } from './useHandleError';
+
 export function useHydration() {
+  const { showErrorToast } = useHandleError();
   const isHydrated = useAuthStore((state) => state.isHydrated);
   const setHydrated = useAuthStore((state) => state.setHydrated);
   const setSession = useAuthStore((state) => state.setSession);
@@ -15,7 +18,10 @@ export function useHydration() {
         const session = await authApi.getSession();
         setSession(session);
       } catch (error) {
-        console.error(error);
+        showErrorToast({
+          toastId: 'sign-in-error',
+          errorMessage: `Error hydration: ${(error as Error).message}`,
+        });
       } finally {
         setHydrated(true);
       }
@@ -26,6 +32,7 @@ export function useHydration() {
     return () => {
       subscription.unsubscribe();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setHydrated, setSession]);
 
   return {

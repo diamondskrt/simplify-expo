@@ -1,6 +1,6 @@
 #import "./subscription-fields.gql"
 
-query GetAllSubscriptions($options: CursorPaginationOptionsInput!) {
+query GetAllSubscriptions($options: CursorPaginationOptionsInput) {
   getAllSubscriptions(options: $options) {
     data {
       ...SubscriptionFields
