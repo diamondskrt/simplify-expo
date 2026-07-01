@@ -1,2 +1,2 @@
-export type { IMenuCompProps } from './model';
-export { Menu } from './ui';
+export type { IMenuCompProps, IMenuProps } from './model';
+export { Menu, MenuComp, MenuItem, MenuItemLabel, MenuSeparator } from './ui';

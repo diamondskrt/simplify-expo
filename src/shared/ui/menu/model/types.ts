@@ -28,11 +28,11 @@ interface IMenuItem {
   appendIcon?: Omit<IIConProps, 'size'>;
 }
 
-type IMenu = IMenuCompProps & {
+type IMenuProps = IMenuCompProps & {
   items: IMenuItem[];
   menuItemProps?: Omit<IMenuItemProps, 'onPress' | 'disabled'>;
   menuItemLabelProps?: Omit<IMenuItemLabelProps, 'size'>;
-  onSelect: (value: string, event: GestureResponderEvent) => void;
+  onSelect?: (value: string, event: GestureResponderEvent) => void;
 };
 
 export type {
@@ -40,6 +40,6 @@ export type {
   IMenuItemProps,
   IMenuCompProps,
   IMenuItemLabelProps,
-  IMenu,
+  IMenuProps,
   IMenuItem,
 };

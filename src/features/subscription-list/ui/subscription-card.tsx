@@ -2,6 +2,7 @@ import { cn } from '@gluestack-ui/utils/nativewind-utils';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 
+import { formatDate } from '~/shared/lib';
 import {
   Badge,
   Button,
@@ -23,7 +24,8 @@ export function SubscriptionCard({
   className,
   ...props
 }: SubscriptionCardProps) {
-  const { id, imgUrl, title, description, price, status } = subscription;
+  const { id, imgUrl, title, description, price, status, nextBillingDate } =
+    subscription;
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
 
@@ -38,10 +40,13 @@ export function SubscriptionCard({
         <VStack space="md">
           <HStack className="justify-between">
             <Text>{price} $</Text>
-            <Badge label={status} action="primary" />
+            <Badge label={status} size="sm" action="primary" />
           </HStack>
           <Text>{title}</Text>
           <Text className="line-clamp-3">{description}</Text>
+          {nextBillingDate && (
+            <Text>Next billing date: {formatDate(nextBillingDate)}</Text>
+          )}
           <HStack space="md">
             <Link href={`/subscription/${id}/edit`} asChild>
               <Button size="sm">

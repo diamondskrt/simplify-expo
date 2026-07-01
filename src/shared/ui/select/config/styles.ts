@@ -1,7 +1,7 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const selectIconStyle = tva({
-  base: 'fill-none text-background-foreground',
+  base: 'fill-none text-muted-foreground',
   parentVariants: {
     size: {
       '2xs': 'h-3 w-3',
@@ -19,7 +19,7 @@ const selectStyle = tva({
 });
 
 const selectTriggerStyle = tva({
-  base: 'flex-row items-center overflow-hidden rounded-full border border-input data-[disabled=true]:data-[hover=true]:border-muted data-[focus=true]:border-primary data-[hover=true]:border-muted data-[disabled=true]:opacity-40',
+  base: 'flex-row items-center overflow-hidden rounded-full border-input data-[focus=true]:border-primary data-[hover=true]:border-border data-[disabled=true]:bg-muted data-[disabled=true]:hover:border-background data-[focus=true]:hover:border-primary',
   variants: {
     size: {
       xl: 'min-h-12',
@@ -29,17 +29,15 @@ const selectTriggerStyle = tva({
     },
     variant: {
       underlined:
-        'rounded-none border-0 border-b data-[focus=true]:border-primary data-[hover=true]:border-primary data-[invalid=true]:border-error data-[focus=true]:web:shadow-[inset_0_-1px_0_0] data-[focus=true]:web:shadow-primary data-[invalid=true]:web:shadow-error',
+        'rounded-none border-b data-[invalid=true]:border-b-2 data-[invalid=true]:border-error data-[invalid=true]:data-[focus=true]:border-error data-[invalid=true]:data-[disabled=true]:hover:border-error data-[invalid=true]:data-[focus=true]:hover:border-error data-[invalid=true]:hover:border-error',
       outline:
-        'data-[focus=true]:border-primary data-[invalid=true]:border-error data-[invalid=true]:data-[hover=true]:border-error data-[focus=true]:web:shadow-[inset_0_0_0_1px] data-[invalid=true]:web:shadow-[inset_0_0_0_1px] data-[focus=true]:data-[hover=true]:web:shadow-primary data-[invalid=true]:web:shadow-error',
-      rounded:
-        'rounded-full data-[focus=true]:border-primary data-[invalid=true]:border-error data-[focus=true]:web:shadow-[inset_0_0_0_1px] data-[focus=true]:web:shadow-primary data-[invalid=true]:web:shadow-error',
+        'rounded-full border data-[invalid=true]:border-error data-[invalid=true]:data-[focus=true]:border-error data-[invalid=true]:data-[disabled=true]:hover:border-error data-[invalid=true]:data-[focus=true]:hover:border-error data-[invalid=true]:hover:border-error data-[focus=true]:web:ring-1 data-[invalid=true]:web:ring-1 data-[focus=true]:web:ring-inset data-[invalid=true]:web:ring-inset data-[focus=true]:web:ring-primary data-[invalid=true]:web:ring-error data-[invalid=true]:data-[disabled=true]:hover:web:ring-1 data-[invalid=true]:data-[focus=true]:hover:web:ring-1 data-[invalid=true]:data-[disabled=true]:hover:web:ring-inset data-[invalid=true]:data-[focus=true]:hover:web:ring-inset data-[invalid=true]:data-[disabled=true]:hover:web:ring-error data-[invalid=true]:data-[focus=true]:hover:web:ring-error',
     },
   },
 });
 
 const selectInputStyle = tva({
-  base: 'ios:leading-[0px] pointer-events-none h-full px-3 py-0 text-background-foreground placeholder:text-muted web:w-full web:outline-none',
+  base: 'ios:leading-[0px] pointer-events-none h-full px-3 py-0 text-popover-foreground placeholder:text-muted-foreground web:w-full web:outline-none',
   parentVariants: {
     size: {
       xl: 'text-xl',
@@ -49,26 +47,26 @@ const selectInputStyle = tva({
     },
     variant: {
       underlined: 'px-0',
-      outline: '',
-      rounded: 'px-4',
+      outline: 'px-4',
     },
   },
 });
 
-// actionsheet styles
-
-const actionsheetStyle = tva({ base: 'h-full w-full web:pointer-events-none' });
+// actionSheet styles
+const actionsheetStyle = tva({
+  base: 'absolute w-full bg-background web:pointer-events-none',
+});
 
 const actionsheetContentStyle = tva({
   base: 'pb-safe items-center rounded-tl-3xl rounded-tr-3xl bg-background p-2 shadow-lg web:pointer-events-auto web:select-none',
 });
 
 const actionsheetItemStyle = tva({
-  base: 'w-full flex-row items-center rounded-sm p-3 hover:bg-muted active:bg-background data-[checked=true]:bg-background data-[focus=true]:bg-background data-[disabled=true]:opacity-40 data-[disabled=true]:web:pointer-events-auto data-[disabled=true]:web:cursor-not-allowed web:data-[focus-visible=true]:bg-background',
+  base: 'w-full flex-row items-center rounded-sm p-3 hover:bg-muted active:bg-muted data-[checked=true]:bg-muted data-[focus=true]:bg-muted data-[disabled=true]:opacity-40 data-[disabled=true]:web:pointer-events-auto data-[disabled=true]:web:cursor-not-allowed web:data-[focus-visible=true]:bg-muted',
 });
 
 const actionsheetItemTextStyle = tva({
-  base: 'font-body tracking-md mx-2 text-left font-normal text-background-foreground',
+  base: 'font-body tracking-md mx-2 text-left font-normal text-popover-foreground',
   variants: {
     isTruncated: {
       true: '',
@@ -102,7 +100,7 @@ const actionsheetItemTextStyle = tva({
 });
 
 const actionsheetDragIndicatorStyle = tva({
-  base: 'bg-background-400 h-1 w-16 rounded-full',
+  base: 'h-1 w-16 rounded-full bg-muted-foreground',
 });
 
 const actionsheetDragIndicatorWrapperStyle = tva({
@@ -110,7 +108,7 @@ const actionsheetDragIndicatorWrapperStyle = tva({
 });
 
 const actionsheetBackdropStyle = tva({
-  base: 'bg-background-dark absolute bottom-0 left-0 right-0 top-0 web:pointer-events-auto web:cursor-default',
+  base: 'absolute bottom-0 left-0 right-0 top-0 bg-black/50 web:pointer-events-auto web:cursor-default',
 });
 
 const actionsheetScrollViewStyle = tva({
@@ -130,7 +128,7 @@ const actionsheetSectionListStyle = tva({
 });
 
 const actionsheetSectionHeaderTextStyle = tva({
-  base: 'font-heading my-0 p-3 font-bold uppercase leading-5 text-background-foreground',
+  base: 'font-heading my-0 p-3 font-bold uppercase leading-5 text-muted-foreground',
   variants: {
     isTruncated: {
       true: '',
@@ -155,7 +153,6 @@ const actionsheetSectionHeaderTextStyle = tva({
       sm: 'text-sm',
       xs: 'text-xs',
     },
-
     sub: {
       true: 'text-xs',
     },
@@ -163,7 +160,7 @@ const actionsheetSectionHeaderTextStyle = tva({
       true: 'italic',
     },
     highlight: {
-      true: 'bg-yellow500',
+      true: 'bg-warning',
     },
   },
   defaultVariants: {
@@ -172,7 +169,7 @@ const actionsheetSectionHeaderTextStyle = tva({
 });
 
 const actionsheetIconStyle = tva({
-  base: 'text-background-foreground',
+  base: 'text-primary',
   variants: {
     size: {
       '2xs': 'h-3 w-3',
@@ -199,8 +196,8 @@ export {
   actionsheetBackdropStyle,
   actionsheetScrollViewStyle,
   actionsheetVirtualizedListStyle,
-  actionsheetSectionListStyle,
   actionsheetFlatListStyle,
+  actionsheetSectionListStyle,
   actionsheetSectionHeaderTextStyle,
   actionsheetIconStyle,
 };

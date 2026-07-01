@@ -4,7 +4,7 @@ import type { FieldValues } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
 
 import { Input, InputIcon, InputSlot, MaskedInputField } from '../../input';
-import { useCMaskedTextFieldPassword } from '../hooks';
+import { useTextFieldPassword } from '../hooks';
 import type { ICMaskedTextFieldProps } from '../model';
 
 export function CMaskedTextField<T extends FieldValues>({
@@ -13,14 +13,12 @@ export function CMaskedTextField<T extends FieldValues>({
   appendIcon,
   prependIcon,
   inputProps,
-  maskedInputFieldProps,
   inputSlotProps,
+  type: propType,
+  ...props
 }: ICMaskedTextFieldProps<T>) {
-  const { gMaskedInputFieldProps, handleInputSlotPress, isShowPassword } =
-    useCMaskedTextFieldPassword<T>({
-      maskedInputFieldProps,
-      inputSlotProps,
-    });
+  const { type, isShowPassword, onChangePasswordType } =
+    useTextFieldPassword(propType);
 
   return (
     <Controller
@@ -35,21 +33,22 @@ export function CMaskedTextField<T extends FieldValues>({
               </InputSlot>
             )}
             <MaskedInputField
+              {...props}
               value={value}
               onChangeText={onChange}
               onBlur={onBlur}
-              {...gMaskedInputFieldProps}
+              type={propType}
             />
             {prependIcon && (
               <InputSlot className="pr-3" {...inputSlotProps}>
                 <InputIcon as={prependIcon} />
               </InputSlot>
             )}
-            {gMaskedInputFieldProps?.type === 'password' && (
+            {type === 'password' && (
               <InputSlot
                 className="pr-3"
                 {...inputSlotProps}
-                onPress={handleInputSlotPress}
+                onPress={() => onChangePasswordType()}
               >
                 <InputIcon as={isShowPassword ? EyeIcon : EyeOffIcon} />
               </InputSlot>

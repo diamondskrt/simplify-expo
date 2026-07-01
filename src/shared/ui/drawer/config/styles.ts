@@ -23,7 +23,7 @@ const drawerBackdropStyle = tva({
 });
 
 const drawerContentStyle = tva({
-  base: 'absolute overflow-scroll bg-background p-6',
+  base: 'absolute overflow-scroll bg-background px-4',
   parentVariants: {
     size: {
       sm: 'w-1/4',
@@ -83,19 +83,19 @@ const drawerContentStyle = tva({
 });
 
 const drawerCloseButtonStyle = tva({
-  base: 'z-10 cursor-pointer rounded web:outline-0 data-[focus-visible=true]:web:bg-background/50',
+  base: 'z-10 cursor-pointer web:outline-0 data-[focus-visible=true]:web:bg-muted-foreground',
 });
 
 const drawerHeaderStyle = tva({
-  base: 'flex-row items-center justify-between',
+  base: 'flex h-16 justify-center',
 });
 
 const drawerBodyStyle = tva({
-  base: 'mb-6 mt-4 shrink-0',
+  base: 'shrink-0 pb-6 pt-4',
 });
 
 const drawerFooterStyle = tva({
-  base: 'flex-row items-center justify-end',
+  base: 'h-16 flex-row items-center',
 });
 
 export {

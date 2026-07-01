@@ -78,9 +78,7 @@ export function ProfileUpdate() {
         cTextFieldProps={{
           name: 'firstName',
           control,
-          inputFieldProps: {
-            placeholder: 'First name',
-          },
+          placeholder: 'First name',
         }}
         isDisabled={isPending}
       />
@@ -91,19 +89,15 @@ export function ProfileUpdate() {
         cTextFieldProps={{
           name: 'lastName',
           control,
-          inputFieldProps: {
-            placeholder: 'Last name',
-          },
+          placeholder: 'Last name',
         }}
         isDisabled={isPending}
       />
       <FormControlTextField
         label="Email"
         textFieldProps={{
-          inputFieldProps: {
-            placeholder: 'Email',
-            value: authUser?.email ?? '',
-          },
+          placeholder: 'Email',
+          value: authUser?.email ?? '',
         }}
         isDisabled
       />

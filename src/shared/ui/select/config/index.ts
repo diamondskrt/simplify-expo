@@ -12,8 +12,8 @@ export {
   actionsheetBackdropStyle,
   actionsheetScrollViewStyle,
   actionsheetVirtualizedListStyle,
-  actionsheetSectionListStyle,
   actionsheetFlatListStyle,
+  actionsheetSectionListStyle,
   actionsheetSectionHeaderTextStyle,
   actionsheetIconStyle,
-} from './variants';
+} from './styles';

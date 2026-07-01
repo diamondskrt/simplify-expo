@@ -3,6 +3,7 @@ import { Link, useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
 import { PASSWORD_MAX_CHARACTERS_COUNT, useSignIn } from '~/shared/api';
+import { useHandleError } from '~/shared/hooks';
 import {
   Button,
   ButtonText,
@@ -29,6 +30,8 @@ export function SignIn() {
 
   const router = useRouter();
 
+  const { showErrorToast } = useHandleError();
+
   const { mutateAsync: signIn, isPending } = useSignIn();
 
   const isSignInPending = isSubmitting || isPending;
@@ -39,7 +42,10 @@ export function SignIn() {
       reset(defaultValues);
       router.push('/profile');
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'sign-in-error',
+        errorMessage: `Error sign-in: ${(error as Error).message}`,
+      });
     }
   };
 
@@ -56,10 +62,8 @@ export function SignIn() {
         cTextFieldProps={{
           name: 'email',
           control,
-          inputFieldProps: {
-            placeholder: 'user@example.com',
-            keyboardType: 'email-address',
-          },
+          placeholder: 'user@example.com',
+          keyboardType: 'email-address',
         }}
       />
 
@@ -71,11 +75,9 @@ export function SignIn() {
         cTextFieldProps={{
           name: 'password',
           control,
-          inputFieldProps: {
-            type: 'password',
-            placeholder: '••••••',
-            secureTextEntry: true,
-          },
+          type: 'password',
+          placeholder: '••••••',
+          secureTextEntry: true,
         }}
       />
 

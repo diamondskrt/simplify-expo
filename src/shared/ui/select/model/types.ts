@@ -54,7 +54,7 @@ type ISelectTriggerProps = VariantProps<typeof selectTriggerStyle> &
 type ISelectInputProps = VariantProps<typeof selectInputStyle> &
   React.ComponentProps<typeof UISelect.Input> & { className?: string };
 
-type ISelectIcon = VariantProps<typeof selectIconStyle> &
+type ISelectIconProps = VariantProps<typeof selectIconStyle> &
   React.ComponentProps<typeof UISelect.Icon> & { className?: string };
 
 // actionsheet types
@@ -141,7 +141,7 @@ export type {
   ISelectCompProps,
   ISelectTriggerProps,
   ISelectInputProps,
-  ISelectIcon,
+  ISelectIconProps,
   IAnimatedPressableProps,
   IMotionViewProps,
   IActionsheetProps,

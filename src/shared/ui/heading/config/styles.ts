@@ -1,10 +1,10 @@
 import { isWeb, tva } from '@gluestack-ui/utils/nativewind-utils';
 const baseStyle = isWeb
-  ? 'font-sans tracking-sm bg-transparent border-0 box-border display-inline list-none margin-0 padding-0 position-relative text-start no-underline whitespace-pre-wrap word-wrap-break-word'
+  ? 'font-sans tracking-sm bg-transparent border-none box-border display-inline list-none margin-0 padding-0 position-relative text-start no-underline whitespace-pre-wrap word-wrap-break-word'
   : '';
 
 const headingStyle = tva({
-  base: `font-heading tracking-sm my-0 font-bold text-background-foreground ${baseStyle}`,
+  base: `font-heading tracking-sm my-0 font-medium text-background-foreground ${baseStyle}`,
   variants: {
     bold: {
       true: 'font-bold',

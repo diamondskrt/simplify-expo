@@ -1,12 +1,17 @@
+import { useMemo } from 'react';
+
 import type { ISelectProps } from '../model';
 
-export function useSelect({ items }: Pick<ISelectProps, 'items'>) {
-  const getLabel = (selectedValue: string) => {
+export function useSelect({
+  selectedValue,
+  items,
+}: Pick<ISelectProps, 'items' | 'selectedValue'>) {
+  const label = useMemo(() => {
     const foundItem = items?.find(({ value }) => value === selectedValue);
     return foundItem?.label ?? '';
-  };
+  }, [selectedValue, items]);
 
   return {
-    getLabel,
+    label,
   };
 }

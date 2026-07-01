@@ -7,7 +7,7 @@ import { HStack, Icon, PressableIcon, Text, View } from '~/shared/ui';
 import { HeaderDrawer } from './header-drawer';
 
 export function Header() {
-  const [showDrawer, setShowDrawer] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
     <View className="flex h-16 justify-center px-4">
@@ -18,9 +18,9 @@ export function Header() {
         <Text size="xl">Simplify</Text>
         <PressableIcon
           iconProps={{ as: MenuIcon }}
-          pressableProps={{ onPress: () => setShowDrawer(true) }}
+          pressableProps={{ onPress: () => setIsDrawerOpen(true) }}
         />
-        <HeaderDrawer showDrawer={showDrawer} setShowDrawer={setShowDrawer} />
+        <HeaderDrawer isOpen={isDrawerOpen} setIsOpen={setIsDrawerOpen} />
       </HStack>
     </View>
   );

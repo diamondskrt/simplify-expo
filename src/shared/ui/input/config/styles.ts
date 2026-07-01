@@ -1,7 +1,7 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const inputStyle = tva({
-  base: 'flex-row content-center items-center overflow-hidden border border-input data-[focus=true]:border-primary data-[hover=true]:border-border data-[disabled=true]:bg-muted data-[disabled=true]:hover:border-background data-[focus=true]:hover:border-primary',
+  base: 'flex-row content-center items-center overflow-hidden border-input data-[focus=true]:border-primary data-[hover=true]:border-border data-[disabled=true]:bg-muted data-[disabled=true]:hover:border-background data-[focus=true]:hover:border-primary',
 
   variants: {
     size: {
@@ -16,16 +16,13 @@ const inputStyle = tva({
         'rounded-none border-b data-[invalid=true]:border-b-2 data-[invalid=true]:border-error data-[invalid=true]:data-[focus=true]:border-error data-[invalid=true]:data-[disabled=true]:hover:border-error data-[invalid=true]:data-[focus=true]:hover:border-error data-[invalid=true]:hover:border-error',
 
       outline:
-        'rounded border data-[invalid=true]:border-error data-[invalid=true]:data-[focus=true]:border-error data-[invalid=true]:data-[disabled=true]:hover:border-error data-[invalid=true]:data-[focus=true]:hover:border-error data-[invalid=true]:hover:border-error data-[focus=true]:web:ring-1 data-[invalid=true]:web:ring-1 data-[focus=true]:web:ring-inset data-[invalid=true]:web:ring-inset data-[focus=true]:web:ring-primary data-[invalid=true]:web:ring-error data-[invalid=true]:data-[disabled=true]:hover:web:ring-1 data-[invalid=true]:data-[focus=true]:hover:web:ring-1 data-[invalid=true]:data-[disabled=true]:hover:web:ring-inset data-[invalid=true]:data-[focus=true]:hover:web:ring-inset data-[invalid=true]:data-[disabled=true]:hover:web:ring-error data-[invalid=true]:data-[focus=true]:hover:web:ring-error',
-
-      rounded:
         'rounded-full border data-[invalid=true]:border-error data-[invalid=true]:data-[focus=true]:border-error data-[invalid=true]:data-[disabled=true]:hover:border-error data-[invalid=true]:data-[focus=true]:hover:border-error data-[invalid=true]:hover:border-error data-[focus=true]:web:ring-1 data-[invalid=true]:web:ring-1 data-[focus=true]:web:ring-inset data-[invalid=true]:web:ring-inset data-[focus=true]:web:ring-primary data-[invalid=true]:web:ring-error data-[invalid=true]:data-[disabled=true]:hover:web:ring-1 data-[invalid=true]:data-[focus=true]:hover:web:ring-1 data-[invalid=true]:data-[disabled=true]:hover:web:ring-inset data-[invalid=true]:data-[focus=true]:hover:web:ring-inset data-[invalid=true]:data-[disabled=true]:hover:web:ring-error data-[invalid=true]:data-[focus=true]:hover:web:ring-error',
     },
   },
 });
 
 const inputIconStyle = tva({
-  base: 'items-center justify-center fill-none text-background-foreground',
+  base: 'items-center justify-center fill-none text-muted-foreground',
   parentVariants: {
     size: {
       '2xs': 'h-3 w-3',
@@ -48,8 +45,7 @@ const inputFieldStyle = tva({
   parentVariants: {
     variant: {
       underlined: 'px-0 web:outline-none web:outline-0',
-      outline: 'web:outline-none web:outline-0',
-      rounded: 'px-4 web:outline-none web:outline-0',
+      outline: 'px-4 web:outline-none web:outline-0',
     },
 
     size: {

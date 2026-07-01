@@ -5,4 +5,4 @@ export {
   avatarGroupStyle,
   avatarImageStyle,
   avatarFallbackTextStyle,
-} from './variants';
+} from './styles';

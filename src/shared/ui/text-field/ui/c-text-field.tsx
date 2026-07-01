@@ -1,10 +1,10 @@
-import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
+import { EyeIcon, EyeOffIcon, XIcon } from 'lucide-react-native';
 import React from 'react';
 import type { FieldValues } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
 
 import { Input, InputField, InputIcon, InputSlot } from '../../input';
-import { useCTextFieldPassword } from '../hooks';
+import { useTextFieldPassword } from '../hooks';
 import type { ICTextFieldProps } from '../model';
 
 export function CTextField<T extends FieldValues>({
@@ -13,14 +13,17 @@ export function CTextField<T extends FieldValues>({
   appendIcon,
   prependIcon,
   inputProps,
-  inputFieldProps,
   inputSlotProps,
+  type: propType,
+  isDisabled,
+  isClearable,
+  ...props
 }: ICTextFieldProps<T>) {
-  const { gInputFieldProps, handleInputSlotPress, isShowPassword } =
-    useCTextFieldPassword<T>({
-      inputFieldProps,
-      inputSlotProps,
-    });
+  const { type, isShowPassword, onChangePasswordType } =
+    useTextFieldPassword(propType);
+
+  const showClearableIcon = (value?: string) =>
+    isClearable && value && value.length > 0;
 
   return (
     <Controller
@@ -35,21 +38,31 @@ export function CTextField<T extends FieldValues>({
               </InputSlot>
             )}
             <InputField
+              {...props}
               value={value ?? ''}
               onChangeText={onChange}
               onBlur={onBlur}
-              {...gInputFieldProps}
+              type={propType}
             />
+            {showClearableIcon(value) && (
+              <InputSlot
+                className="pr-3"
+                {...inputSlotProps}
+                onPress={() => onChange?.('')}
+              >
+                <InputIcon as={XIcon} />
+              </InputSlot>
+            )}
             {prependIcon && (
               <InputSlot className="pr-3" {...inputSlotProps}>
                 <InputIcon as={prependIcon} />
               </InputSlot>
             )}
-            {(gInputFieldProps?.type === 'password' || isShowPassword) && (
+            {type === 'password' && (
               <InputSlot
                 className="pr-3"
                 {...inputSlotProps}
-                onPress={handleInputSlotPress}
+                onPress={() => onChangePasswordType()}
               >
                 <InputIcon as={isShowPassword ? EyeIcon : EyeOffIcon} />
               </InputSlot>

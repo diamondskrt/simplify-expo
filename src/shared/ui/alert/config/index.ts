@@ -1,2 +1,2 @@
 export { SCOPE } from './constants';
-export { alertStyle, alertTextStyle, alertIconStyle } from './variants';
+export { alertStyle, alertTextStyle, alertIconStyle } from './styles';

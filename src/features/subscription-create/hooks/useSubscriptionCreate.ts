@@ -11,7 +11,7 @@ import {
   useUploadSubscriptionImage,
 } from '~/entities/subscription';
 import { useAuth } from '~/shared/api';
-import { useImagePicker } from '~/shared/hooks';
+import { useHandleError, useImagePicker } from '~/shared/hooks';
 import { normalizeDate, normalizePrice } from '~/shared/lib';
 
 import { createSubscriptionSchema, defaultValues } from '../config';
@@ -21,6 +21,8 @@ export function useSubscriptionCreate() {
   const { authUser } = useAuth();
 
   const router = useRouter();
+
+  const { showErrorToast } = useHandleError();
 
   const [createSubscription, { loading: isCreateSubscriptionLoading }] =
     useMutation(CreateSubscriptionDocument, {
@@ -115,14 +117,6 @@ export function useSubscriptionCreate() {
     mode: 'onChange',
   });
 
-  const isPending =
-    isCreateSubscriptionLoading ||
-    isUpdateSubscriptionLoading ||
-    isSubmitting ||
-    isUploadSubscriptionImagePending;
-
-  const isBtnDisabled = !isDirty || !isValid || isPending;
-
   const onSubscriptionImageCreate = async ({
     imgUrl,
     subscriptionId,
@@ -176,9 +170,20 @@ export function useSubscriptionCreate() {
 
       router.push('/(tabs)/subscription/list');
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'subscription-create-error',
+        errorMessage: `Error creating subscription: ${(error as Error).message}`,
+      });
     }
   };
+
+  const isPending =
+    isSubmitting ||
+    isCreateSubscriptionLoading ||
+    isUpdateSubscriptionLoading ||
+    isUploadSubscriptionImagePending;
+
+  const isBtnDisabled = !isDirty || !isValid || isPending;
 
   return {
     control,

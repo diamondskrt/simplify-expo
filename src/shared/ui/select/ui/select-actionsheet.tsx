@@ -9,11 +9,16 @@ import {
 } from '@legendapp/motion';
 import { cssInterop } from 'nativewind';
 import React from 'react';
-import { FlatList, SectionList, VirtualizedList } from 'react-native';
+import {
+  FlatList,
+  Pressable,
+  ScrollView,
+  SectionList,
+  Text,
+  View,
+  VirtualizedList,
+} from 'react-native';
 
-import { Pressable } from '../../pressable';
-import { Text } from '../../text';
-import { ScrollView, View } from '../../view';
 import {
   actionsheetBackdropStyle,
   actionsheetContentStyle,
@@ -112,6 +117,7 @@ cssInterop(PrimitiveIcon, {
   },
 });
 
+// Components
 const Actionsheet = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet>,
   IActionsheetProps

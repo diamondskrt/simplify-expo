@@ -12,7 +12,7 @@ import {
   useUploadAvatar,
 } from '~/entities/profile';
 import { useAuth } from '~/shared/api';
-import { useImagePicker } from '~/shared/hooks';
+import { useHandleError, useImagePicker } from '~/shared/hooks';
 import { isUrl } from '~/shared/lib';
 
 import { PROFILE_AVATAR_URL_ACTION, profileUpdateSchema } from '../config';
@@ -23,6 +23,8 @@ export function useProfileUpdate() {
 
   const router = useRouter();
 
+  const { showErrorToast } = useHandleError();
+
   const handleCloseOnboardingMessage = () => {
     router.setParams({
       showOnboardingMessage: undefined,
@@ -32,18 +34,21 @@ export function useProfileUpdate() {
   const { authUser } = useAuth();
   const { profile } = useProfile();
 
-  const [updateUser, { loading }] = useMutation(UpdateUserDocument, {
-    update(cache, { data }) {
-      if (!data?.updateUser) return;
+  const [updateUser, { loading: isUpdateUserLoading }] = useMutation(
+    UpdateUserDocument,
+    {
+      update(cache, { data }) {
+        if (!data?.updateUser) return;
 
-      cache.writeQuery({
-        query: GetUserByIdDocument,
-        data: {
-          currentUser: data.updateUser,
-        },
-      });
-    },
-  });
+        cache.writeQuery({
+          query: GetUserByIdDocument,
+          data: {
+            currentUser: data.updateUser,
+          },
+        });
+      },
+    }
+  );
 
   const { mutateAsync: uploadAvatar, isPending: isUploadAvatarPending } =
     useUploadAvatar();
@@ -66,11 +71,6 @@ export function useProfileUpdate() {
     },
     mode: 'onChange',
   });
-
-  const isPending =
-    loading || isSubmitting || isUploadAvatarPending || isDeleteAvatarPending;
-
-  const isBtnDisabled = !isDirty || !isValid || isPending;
 
   const onAvatarUpdate = async (
     avatarUrl: ProfileUpdateFormData['avatarUrl']
@@ -107,7 +107,10 @@ export function useProfileUpdate() {
         },
       });
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'profile-update-error',
+        errorMessage: `Error updating profile: ${(error as Error).message}`,
+      });
     }
   };
 
@@ -126,9 +129,20 @@ export function useProfileUpdate() {
         callback(null);
       }
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'profile-update-error',
+        errorMessage: `Error updating profile image: ${(error as Error).message}`,
+      });
     }
   };
+
+  const isPending =
+    isSubmitting ||
+    isUpdateUserLoading ||
+    isUploadAvatarPending ||
+    isDeleteAvatarPending;
+
+  const isBtnDisabled = !isDirty || !isValid || isPending;
 
   return {
     authUser,

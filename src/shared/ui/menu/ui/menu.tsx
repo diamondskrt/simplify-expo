@@ -2,11 +2,11 @@ import React from 'react';
 import type { GestureResponderEvent } from 'react-native';
 
 import { Icon } from '../../icon';
-import type { IMenu, IMenuItem } from '../model';
+import type { IMenuItem, IMenuProps } from '../model';
 
 import { MenuComp, MenuItem, MenuItemLabel } from './menu-items';
 
-const Menu = React.forwardRef<React.ComponentRef<typeof MenuComp>, IMenu>(
+const Menu = React.forwardRef<React.ComponentRef<typeof MenuComp>, IMenuProps>(
   function Menu(
     { items, onSelect, menuItemProps, menuItemLabelProps, ...props },
     ref
@@ -17,7 +17,7 @@ const Menu = React.forwardRef<React.ComponentRef<typeof MenuComp>, IMenu>(
           <MenuItem
             key={item.value}
             onPress={(event: GestureResponderEvent) =>
-              onSelect(item.value, event)
+              onSelect?.(item.value, event)
             }
             {...menuItemProps}
           >

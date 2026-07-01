@@ -1,7 +1,7 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const iconStyle = tva({
-  base: 'pointer-events-none fill-none text-background-foreground',
+  base: 'pointer-events-none shrink-0 fill-none text-background-foreground',
   variants: {
     size: {
       xs: 'h-3.5 w-3.5',

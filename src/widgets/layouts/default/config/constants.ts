@@ -1,6 +1,7 @@
 import {
-  HatGlassesIcon,
+  ChartPieIcon,
   HomeIcon,
+  LockIcon,
   SearchIcon,
   UserIcon,
 } from 'lucide-react-native';
@@ -24,22 +25,28 @@ const tabs: ITab[] = [
     name: 'tabs-subscription-create',
     href: '/subscription/create',
     label: 'Subscription Create',
-    icon: HatGlassesIcon,
+    icon: LockIcon,
     hide: true,
   },
   {
     name: 'tabs-subscription-edit',
     href: '/subscription/[id]/edit',
     label: 'Subscription Edit',
-    icon: HatGlassesIcon,
+    icon: LockIcon,
     hide: true,
   },
   {
     name: 'tabs-subscription-show',
     href: '/subscription/[id]',
     label: 'Subscription Show',
-    icon: HatGlassesIcon,
+    icon: LockIcon,
     hide: true,
+  },
+  {
+    name: 'tabs-charts',
+    href: '/charts',
+    label: 'Charts',
+    icon: ChartPieIcon,
   },
   {
     name: 'tabs-profile',

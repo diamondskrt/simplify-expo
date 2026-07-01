@@ -6,8 +6,11 @@ import {
   SUBSCRIPTION_MODEL_NAME,
   useDeleteSubscriptionImage,
 } from '~/entities/subscription';
+import { useHandleError } from '~/shared/hooks';
 
 export function useSubscriptionCard() {
+  const { showErrorToast } = useHandleError();
+
   const [deleteSubscription, { loading: isDeleteSubscriptionLoading }] =
     useMutation(DeleteSubscriptionDocument, {
       update(cache, { data }) {
@@ -64,7 +67,10 @@ export function useSubscriptionCard() {
         imgUrl: subscription.imgUrl,
       });
     } catch (error) {
-      console.error(error);
+      showErrorToast({
+        toastId: 'delete-subscription-error',
+        errorMessage: `Error delete subscription: ${(error as Error).message}`,
+      });
     }
   };
 
