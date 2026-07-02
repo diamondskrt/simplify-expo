@@ -1,4 +1,5 @@
 const expoConfig = require('eslint-config-expo/flat');
+const reactCompiler = require('eslint-plugin-react-compiler');
 const eslintPluginPerfectionist = require('eslint-plugin-perfectionist');
 const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
 const { defineConfig } = require('eslint/config');
@@ -7,6 +8,7 @@ const js = require('@eslint/js');
 
 module.exports = defineConfig([
   expoConfig,
+  reactCompiler.configs.recommended,
   js.configs.recommended,
   ...tseslint.configs.strict,
   ...tseslint.configs.stylistic,
@@ -68,6 +70,6 @@ module.exports = defineConfig([
     },
   },
   {
-    ignores: ['**/__generated__/*.ts', '**/*.config.cjs'],
+    ignores: ['**/__generated__/*.ts', '**/*.config.cjs', 'dist/*'],
   },
 ]);

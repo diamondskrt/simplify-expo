@@ -1,23 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
-import { useSubscriptions } from '~/entities/subscription/hooks';
+import { useSubscriptions } from '~/entities/subscription';
 
 export function useCharts() {
   const [areaChartContainerWidth, setAreaChartContainerWidth] = useState(0);
   const [barChartContainerWidth, setBarChartContainerWidth] = useState(0);
   const [donutChartContainerWidth, setDonutChartContainerWidth] = useState(0);
 
-  const { subscriptions, subscriptionsTotalCount, isPending, error } =
+  const { subscriptionList, subscriptionsTotalCount, isPending, error } =
     useSubscriptions();
 
-  const subscriptionsChartData = useMemo(() => {
-    return subscriptions.map((subscription) => {
-      return {
-        title: subscription.title,
-        price: subscription.price,
-      };
-    });
-  }, [subscriptions]);
+  const subscriptionsChartData = subscriptionList.map(({ title, price }) => ({
+    title,
+    price,
+  }));
 
   return {
     areaChartContainerWidth,

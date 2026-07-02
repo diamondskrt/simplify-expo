@@ -34,11 +34,11 @@ cssInterop(PrimitiveIcon, {
   },
 });
 
-const AlertComp = React.forwardRef<
+const Alert = React.forwardRef<
   React.ComponentRef<typeof UIAlert>,
   IAlertCompProps
 >(function Alert(
-  { className, variant = 'solid', action = 'muted', ...props },
+  { className, variant = 'solid', action = 'secondary', ...props },
   ref
 ) {
   return (
@@ -134,8 +134,8 @@ const AlertIcon = React.forwardRef<
   );
 });
 
-AlertComp.displayName = 'AlertComp';
+Alert.displayName = 'Alert';
 AlertText.displayName = 'AlertText';
 AlertIcon.displayName = 'AlertIcon';
 
-export { UIAlert, AlertComp, AlertText, AlertIcon };
+export { UIAlert, Alert, AlertText, AlertIcon };

@@ -30,22 +30,15 @@ const tabs: ITab[] = [
   },
   {
     name: 'tabs-subscription-edit',
-    href: '/subscription/[id]/edit',
-    label: 'Subscription Edit',
-    icon: LockIcon,
-    hide: true,
-  },
-  {
-    name: 'tabs-subscription-show',
     href: '/subscription/[id]',
-    label: 'Subscription Show',
+    label: 'Subscription Edit',
     icon: LockIcon,
     hide: true,
   },
   {
     name: 'tabs-charts',
     href: '/charts',
-    label: 'Charts',
+    label: 'Analytics',
     icon: ChartPieIcon,
   },
   {

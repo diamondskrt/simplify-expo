@@ -6,7 +6,7 @@ import {
   SUBSCRIPTION_MODEL_NAME,
   useDeleteSubscriptionImage,
 } from '~/entities/subscription';
-import { useHandleError } from '~/shared/hooks';
+import { useHandleError } from '~/shared/ui';
 
 export function useSubscriptionCard() {
   const { showErrorToast } = useHandleError();

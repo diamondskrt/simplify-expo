@@ -2,6 +2,7 @@ export { apolloClient } from './apollo-client';
 export {
   authApi,
   useAuth,
+  useHydration,
   useAuthStore,
   useSession,
   useSignIn,

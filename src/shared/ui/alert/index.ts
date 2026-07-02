@@ -1,1 +1,1 @@
-export { Alert } from './ui';
+export { Alert, AlertText, AlertIcon } from './ui';

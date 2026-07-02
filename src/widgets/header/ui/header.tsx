@@ -2,7 +2,7 @@ import { Link } from 'expo-router';
 import { MenuIcon, PlusIcon } from 'lucide-react-native';
 import { useState } from 'react';
 
-import { HStack, Icon, PressableIcon, Text, View } from '~/shared/ui';
+import { HStack, Icon, Pressable, Text, View } from '~/shared/ui';
 
 import { HeaderDrawer } from './header-drawer';
 
@@ -16,10 +16,10 @@ export function Header() {
           <Icon as={PlusIcon} />
         </Link>
         <Text size="xl">Simplify</Text>
-        <PressableIcon
-          iconProps={{ as: MenuIcon }}
-          pressableProps={{ onPress: () => setIsDrawerOpen(true) }}
-        />
+        <Pressable onPress={() => setIsDrawerOpen(true)}>
+          <Icon as={MenuIcon} />
+        </Pressable>
+
         <HeaderDrawer isOpen={isDrawerOpen} setIsOpen={setIsDrawerOpen} />
       </HStack>
     </View>

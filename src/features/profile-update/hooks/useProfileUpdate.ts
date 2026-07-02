@@ -12,8 +12,8 @@ import {
   useUploadAvatar,
 } from '~/entities/profile';
 import { useAuth } from '~/shared/api';
-import { useHandleError, useImagePicker } from '~/shared/hooks';
 import { isUrl } from '~/shared/lib';
+import { useHandleError, useImagePicker } from '~/shared/ui';
 
 import { PROFILE_AVATAR_URL_ACTION, profileUpdateSchema } from '../config';
 import type { ProfileUpdateFormData } from '../model';

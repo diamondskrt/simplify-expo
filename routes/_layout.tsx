@@ -6,9 +6,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { EventProvider } from 'react-native-outside-press';
 
-import { GluestackUIProvider } from '~/app/providers';
-import { apolloClient, queryClient, useAuth } from '~/shared/api';
-import { useHydration } from '~/shared/hooks';
+import { ChartKitUIProvider, GluestackUIProvider } from '~/app/providers';
+import { apolloClient, queryClient, useAuth, useHydration } from '~/shared/api';
 import { useTheme } from '~/shared/ui';
 
 import '../global.css';
@@ -67,7 +66,9 @@ export default function RootLayout() {
       <ApolloProvider client={apolloClient}>
         <QueryClientProvider client={queryClient}>
           <GluestackUIProvider>
-            <RootNavigator />
+            <ChartKitUIProvider>
+              <RootNavigator />
+            </ChartKitUIProvider>
           </GluestackUIProvider>
         </QueryClientProvider>
       </ApolloProvider>

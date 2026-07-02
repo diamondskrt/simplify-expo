@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 
-import { authApi, useAuthStore } from '~/shared/api';
+import { useHandleError } from '~/shared/ui';
 
-import { useHandleError } from './useHandleError';
+import { authApi } from '../api';
+import { useAuthStore } from '../model';
 
 export function useHydration() {
   const { showErrorToast } = useHandleError();
@@ -32,8 +33,7 @@ export function useHydration() {
     return () => {
       subscription.unsubscribe();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setHydrated, setSession]);
+  }, [setHydrated, setSession, showErrorToast]);
 
   return {
     isHydrated,

@@ -5,7 +5,7 @@ const baseStyle = isWeb
   : '';
 
 const hStackStyle = tva({
-  base: `flex-row ${baseStyle}`,
+  base: `flex flex-row ${baseStyle}`,
   variants: {
     reversed: {
       true: 'flex-row-reverse',

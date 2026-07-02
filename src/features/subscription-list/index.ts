@@ -1,1 +1,1 @@
-export { SubscriptionList } from './ui';
+export { SubscriptionList, SubscriptionCard } from './ui';

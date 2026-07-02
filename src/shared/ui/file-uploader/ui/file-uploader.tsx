@@ -1,13 +1,12 @@
 import { TrashIcon } from 'lucide-react-native';
 import React from 'react';
 
-import { useImagePicker } from '~/shared/hooks';
-
-import { PressableIcon } from '../../icon';
+import { Icon } from '../../icon';
 import { Image } from '../../image';
 import { Pressable } from '../../pressable';
 import { Text } from '../../text';
 import { View } from '../../view';
+import { useImagePicker } from '../hooks';
 import type { FileUploaderProps } from '../model';
 
 const FileUploader = React.forwardRef<
@@ -35,13 +34,9 @@ const FileUploader = React.forwardRef<
         <>
           <Image source={file} size="full" alt={alt ?? 'File'} />
           <View className="absolute inset-0 items-center justify-center bg-background-foreground/40">
-            <PressableIcon
-              iconProps={{
-                as: TrashIcon,
-                className: 'text-background',
-              }}
-              pressableProps={{ onPress: () => onSelectFile?.(null) }}
-            />
+            <Pressable onPress={() => onSelectFile?.(null)}>
+              <Icon as={TrashIcon} className="text-background" />
+            </Pressable>
           </View>
         </>
       ) : (

@@ -1,7 +1,7 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const menuStyle = tva({
-  base: 'rounded-md bg-background p-1 shadow',
+  base: 'rounded-lg bg-background p-1 shadow',
 });
 
 const menuItemStyle = tva({

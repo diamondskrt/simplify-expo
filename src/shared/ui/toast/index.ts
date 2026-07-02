@@ -1,2 +1,2 @@
-export { useToast, useErrorToast } from './hooks';
+export { useToast, useErrorToast, useHandleError } from './hooks';
 export { Toast } from './ui';

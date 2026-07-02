@@ -1,7 +1,8 @@
 import { ChevronDownIcon, XIcon } from 'lucide-react-native';
 import React from 'react';
 
-import { PressableIcon } from '../../icon';
+import { Icon } from '../../icon';
+import { Pressable } from '../../pressable';
 import { View } from '../../view';
 import { useSelect } from '../hooks';
 import type { ISelectProps } from '../model';
@@ -65,15 +66,12 @@ const Select = React.forwardRef<
         </SelectPortal>
       </SelectComp>
       {label.length > 0 && (
-        <PressableIcon
-          iconProps={{ as: XIcon, className: 'text-muted-foreground' }}
-          pressableProps={{
-            className: 'absolute top-1/2 -translate-y-1/2 z-10 right-9',
-            onPress: () => {
-              onValueChange?.('');
-            },
-          }}
-        />
+        <Pressable
+          className="absolute right-9 top-1/2 z-10 -translate-y-1/2"
+          onPress={() => onValueChange?.('')}
+        >
+          <Icon as={XIcon} className="text-muted-foreground" />
+        </Pressable>
       )}
     </View>
   );

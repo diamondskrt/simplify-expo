@@ -1,24 +1,20 @@
 import { OverlayProvider } from '@gluestack-ui/core/overlay/creator';
 import { ToastProvider } from '@gluestack-ui/core/toast/creator';
-import type { ReactNode } from 'react';
 
-import { SafeAreaView, useTheme, type ViewProps } from '~/shared/ui';
+import { SafeAreaView, useTheme } from '~/shared/ui';
+
+import type { IGluestackUIProviderProps } from '../model';
 
 export function GluestackUIProvider({
-  ...props
-}: {
-  children?: ReactNode;
-  style?: ViewProps['style'];
-}) {
+  style,
+  children,
+}: IGluestackUIProviderProps) {
   const { themedColorScheme } = useTheme();
 
   return (
-    <SafeAreaView
-      style={[themedColorScheme, props.style]}
-      className="h-full w-full"
-    >
+    <SafeAreaView style={[themedColorScheme, style]} className="h-full w-full">
       <OverlayProvider>
-        <ToastProvider>{props.children}</ToastProvider>
+        <ToastProvider>{children}</ToastProvider>
       </OverlayProvider>
     </SafeAreaView>
   );

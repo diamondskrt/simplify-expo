@@ -1,11 +1,11 @@
-import type { TabTriggerProps } from 'expo-router/ui';
+import type { LinkProps } from 'expo-router';
 
 import type { IIConProps } from '~/shared/ui';
 
 interface ITab {
   name: string;
   label: string;
-  href: TabTriggerProps['href'];
+  href: LinkProps['href'];
   icon: IIConProps['as'];
   hide?: boolean;
 }

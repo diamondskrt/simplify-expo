@@ -1,20 +1,20 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const alertStyle = tva({
-  base: 'flex-row items-center gap-2 rounded-md border-border px-4 py-3',
+  base: 'flex-row items-center gap-2 rounded-lg border px-4 py-3',
 
   variants: {
     action: {
-      error: 'bg-error',
-      warning: 'bg-warning',
-      success: 'bg-success',
-      info: 'bg-primary',
-      muted: 'bg-muted',
+      error: 'border-error bg-red-400',
+      warning: 'border-warning bg-orange-400',
+      success: 'border-success bg-emerald-400',
+      primary: 'border-primary bg-blue-400',
+      secondary: 'border-secondary bg-gray-400',
     },
 
     variant: {
       solid: '',
-      outline: 'border bg-background',
+      outline: 'border-background bg-background',
     },
   },
 });
@@ -60,11 +60,11 @@ const alertTextStyle = tva({
   },
   parentVariants: {
     action: {
-      error: 'text-error',
-      warning: 'text-warning',
-      success: 'text-success',
-      info: 'text-primary',
-      muted: 'text-muted',
+      error: 'text-error-foreground',
+      warning: 'text-warning-foreground',
+      success: 'text-success-foreground',
+      primary: 'text-primary-foreground',
+      secondary: 'text-muted-foreground',
     },
   },
 });
@@ -86,8 +86,8 @@ const alertIconStyle = tva({
       error: 'text-error-800',
       warning: 'text-warning-800',
       success: 'text-success-800',
-      info: 'text-info-800',
-      muted: 'text-background-800',
+      primary: 'text-primary-800',
+      secondary: 'text-background-800',
     },
   },
 });

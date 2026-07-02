@@ -1,5 +1,6 @@
 export {
   SUBSCRIPTION_MODEL_NAME,
+  SUBSCRIPTION_LIST_LIMIT,
   paymentIntervalItems,
   statusItems,
   sortByItems,
