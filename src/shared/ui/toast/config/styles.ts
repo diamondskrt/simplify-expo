@@ -1,7 +1,7 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const toastStyle = tva({
-  base: 'border-outline-100 m-1 gap-1 rounded-md p-4 shadow-hard-5 web:pointer-events-auto',
+  base: 'border-outline-100 m-1 gap-1 rounded-lg p-4 shadow-hard-5 web:pointer-events-auto',
   variants: {
     action: {
       error: 'bg-error-800',

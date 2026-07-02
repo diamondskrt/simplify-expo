@@ -10,6 +10,9 @@ enum EThemes {
 
 const PREFERRED_THEME = EThemes.DARK;
 
+const DARK_BACKGROUND_COLOR = '#242528';
+const LIGHT_BACKGROUND_COLOR = '#ffffff';
+
 const themeItems: IThemeItem[] = [
   {
     icon: SunIcon,
@@ -25,4 +28,10 @@ const themeItems: IThemeItem[] = [
   },
 ];
 
-export { PREFERRED_THEME, themeItems, EThemes };
+export {
+  PREFERRED_THEME,
+  DARK_BACKGROUND_COLOR,
+  LIGHT_BACKGROUND_COLOR,
+  themeItems,
+  EThemes,
+};

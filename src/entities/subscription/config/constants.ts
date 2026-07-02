@@ -4,6 +4,8 @@ import { PAYMENT_INTERVALS, SORT_BY, SUBSCRIPTION_STATUSES } from './schemas';
 
 const SUBSCRIPTION_MODEL_NAME = 'SubscriptionModel';
 
+const SUBSCRIPTION_LIST_LIMIT = 10;
+
 const paymentIntervalItems = PAYMENT_INTERVALS.map((value) => ({
   label: pascalCase(value),
   value,
@@ -21,6 +23,7 @@ const sortByItems = SORT_BY.map((value) => ({
 
 export {
   SUBSCRIPTION_MODEL_NAME,
+  SUBSCRIPTION_LIST_LIMIT,
   paymentIntervalItems,
   statusItems,
   sortByItems,

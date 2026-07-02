@@ -1,11 +1,8 @@
+import { cn } from '@gluestack-ui/utils/nativewind-utils';
 import { ChevronLeftIcon, LogOutIcon } from 'lucide-react-native';
+import { FlatList } from 'react-native';
 
-import { useSignout } from '~/shared/api';
-import { useHandleError } from '~/shared/hooks';
 import {
-  Button,
-  ButtonIcon,
-  ButtonText,
   Drawer,
   DrawerBackdrop,
   DrawerBody,
@@ -15,34 +12,24 @@ import {
   Heading,
   HStack,
   Icon,
+  Pressable,
+  Text,
+  ThemeSwitcher,
+  View,
+  VStack,
 } from '~/shared/ui';
 
-export function HeaderDrawer({
-  isOpen,
-  setIsOpen,
-}: {
-  isOpen: boolean;
-  setIsOpen: (show: boolean) => void;
-}) {
-  const { showErrorToast } = useHandleError();
-  const { mutateAsync: signout } = useSignout();
+import { menuItems } from '../config';
+import { useHeaderDrawer } from '../hooks';
+import type { IHeaderDrawerProps, IMenuItem } from '../model';
 
-  const handleSignout = async () => {
-    try {
-      await signout();
-    } catch (error) {
-      showErrorToast({
-        toastId: 'logout-error',
-        errorMessage: `Error logout: ${(error as Error).message}`,
-      });
-    }
-  };
+export function HeaderDrawer({ isOpen, setIsOpen }: IHeaderDrawerProps) {
+  const { onRouter, handleSignout } = useHeaderDrawer({ isOpen, setIsOpen });
 
   return (
     <Drawer
       isOpen={isOpen}
       size="full"
-      anchor="right"
       onClose={() => {
         setIsOpen(false);
       }}
@@ -57,11 +44,36 @@ export function HeaderDrawer({
             <Heading size="md">Settings</Heading>
           </HStack>
         </DrawerHeader>
-        <DrawerBody className="items-center justify-center">
-          <Button variant="ghost" onPress={handleSignout}>
-            <ButtonIcon as={LogOutIcon} />
-            <ButtonText>Logout</ButtonText>
-          </Button>
+        <DrawerBody
+          className="flex-1 justify-center"
+          contentContainerClassName="flex-1 justify-center"
+        >
+          <VStack space="md">
+            <FlatList<IMenuItem>
+              data={menuItems}
+              renderItem={({ item, index }) => (
+                <Pressable
+                  onPress={() => onRouter(item.href)}
+                  className={cn(index && 'mt-4')}
+                >
+                  <HStack space="md" className="items-center">
+                    <Icon as={item.icon} />
+                    <Text className="font-medium">{item.label}</Text>
+                  </HStack>
+                </Pressable>
+              )}
+              keyExtractor={(item) => item.name}
+            />
+            <Pressable onPress={handleSignout}>
+              <HStack space="md" className="items-center">
+                <Icon as={LogOutIcon} />
+                <Text className="font-medium">Logout</Text>
+              </HStack>
+            </Pressable>
+          </VStack>
+          <View className="absolute bottom-0 left-0 flex w-full items-center justify-center">
+            <ThemeSwitcher />
+          </View>
         </DrawerBody>
       </DrawerContent>
     </Drawer>

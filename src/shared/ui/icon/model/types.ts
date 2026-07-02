@@ -6,7 +6,6 @@ import type {
 } from '@gluestack-ui/core/icon/creator';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 
-import type { IPressableProps } from '../../pressable';
 import type { iconStyle } from '../config';
 import type { UIIcon } from '../ui';
 
@@ -21,9 +20,4 @@ type IIConProps = Omit<IPrimitiveIcon, 'size'> &
   VariantProps<typeof iconStyle> &
   React.ComponentPropsWithoutRef<typeof UIIcon>;
 
-interface IPressableIconProps {
-  iconProps: IIConProps;
-  pressableProps?: IPressableProps;
-}
-
-export type { ICreateIcon, ParameterTypes, IIConProps, IPressableIconProps };
+export type { ICreateIcon, ParameterTypes, IIConProps };

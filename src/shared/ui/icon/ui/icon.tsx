@@ -3,9 +3,8 @@ import { createIcon, PrimitiveIcon } from '@gluestack-ui/core/icon/creator';
 import { cssInterop } from 'nativewind';
 import React from 'react';
 
-import { Pressable } from '../../pressable';
 import { iconStyle } from '../config';
-import type { IIConProps, IPressableIconProps } from '../model';
+import type { IIConProps } from '../model';
 
 const UIIcon = createIcon({
   Root: PrimitiveIcon,
@@ -41,24 +40,4 @@ const Icon = React.forwardRef<React.ComponentRef<typeof UIIcon>, IIConProps>(
 
 Icon.displayName = 'Icon';
 
-const PressableIcon = React.forwardRef<
-  React.ComponentRef<typeof UIIcon>,
-  IPressableIconProps
->(function Icon(
-  { iconProps: { className, size = 'md', ...props }, pressableProps },
-  ref
-) {
-  return (
-    <Pressable {...pressableProps}>
-      <UIIcon
-        ref={ref}
-        {...props}
-        className={iconStyle({ class: className, size })}
-      />
-    </Pressable>
-  );
-});
-
-PressableIcon.displayName = 'PressableIcon';
-
-export { UIIcon, Icon, PressableIcon };
+export { UIIcon, Icon };

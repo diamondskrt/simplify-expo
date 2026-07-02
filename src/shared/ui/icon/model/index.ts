@@ -1,6 +1,1 @@
-export type {
-  ICreateIcon,
-  ParameterTypes,
-  IIConProps,
-  IPressableIconProps,
-} from './types';
+export type { ICreateIcon, ParameterTypes, IIConProps } from './types';

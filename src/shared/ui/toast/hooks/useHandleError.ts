@@ -1,4 +1,4 @@
-import { useErrorToast } from '~/shared/ui';
+import { useErrorToast } from './useErrorToast';
 
 export function useHandleError() {
   const { toast, showToast } = useErrorToast();

@@ -3,13 +3,13 @@ import { Link, useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
 import { PASSWORD_MAX_CHARACTERS_COUNT, useSignIn } from '~/shared/api';
-import { useHandleError } from '~/shared/hooks';
 import {
   Button,
   ButtonText,
   FormControlCTextField,
   Heading,
   Text,
+  useHandleError,
   VStack,
 } from '~/shared/ui';
 

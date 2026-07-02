@@ -8,11 +8,12 @@ import {
   CreateSubscriptionDocument,
   GetAllSubscriptionsDocument,
   UpdateSubscriptionDocument,
+  useSubscriptionListOptions,
   useUploadSubscriptionImage,
 } from '~/entities/subscription';
 import { useAuth } from '~/shared/api';
-import { useHandleError, useImagePicker } from '~/shared/hooks';
 import { normalizeDate, normalizePrice } from '~/shared/lib';
+import { useHandleError, useImagePicker } from '~/shared/ui';
 
 import { createSubscriptionSchema, defaultValues } from '../config';
 import type { CreateSubscriptionFormData } from '../model';
@@ -21,6 +22,8 @@ export function useSubscriptionCreate() {
   const { authUser } = useAuth();
 
   const router = useRouter();
+
+  const { options } = useSubscriptionListOptions();
 
   const { showErrorToast } = useHandleError();
 
@@ -31,11 +34,7 @@ export function useSubscriptionCreate() {
 
         const existing = cache.readQuery<GetAllSubscriptionsQuery>({
           query: GetAllSubscriptionsDocument,
-          variables: {
-            options: {
-              limit: 10,
-            },
-          },
+          variables: { options },
         });
 
         if (!existing) return;
@@ -47,11 +46,7 @@ export function useSubscriptionCreate() {
 
         cache.writeQuery({
           query: GetAllSubscriptionsDocument,
-          variables: {
-            options: {
-              limit: 10,
-            },
-          },
+          variables: { options },
           data: {
             getAllSubscriptions: {
               ...existing.getAllSubscriptions,
@@ -69,11 +64,7 @@ export function useSubscriptionCreate() {
 
         const existing = cache.readQuery<GetAllSubscriptionsQuery>({
           query: GetAllSubscriptionsDocument,
-          variables: {
-            options: {
-              limit: 10,
-            },
-          },
+          variables: { options },
         });
 
         if (!existing) return;
@@ -84,11 +75,7 @@ export function useSubscriptionCreate() {
 
         cache.writeQuery({
           query: GetAllSubscriptionsDocument,
-          variables: {
-            options: {
-              limit: 10,
-            },
-          },
+          variables: { options },
           data: {
             getAllSubscriptions: {
               ...existing.getAllSubscriptions,

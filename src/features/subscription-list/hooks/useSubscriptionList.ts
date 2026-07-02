@@ -1,19 +1,12 @@
 import { useQuery } from '@apollo/client/react';
-import { useMemo } from 'react';
 
-import { GetAllSubscriptionsDocument } from '~/entities/subscription';
-import { useQueryFilters } from '~/shared/ui';
+import {
+  GetAllSubscriptionsDocument,
+  useSubscriptionListOptions,
+} from '~/entities/subscription';
 
 export function useSubscriptionList() {
-  const { queryParams } = useQueryFilters();
-
-  const options = useMemo(
-    () => ({
-      limit: 2,
-      ...queryParams,
-    }),
-    [queryParams]
-  );
+  const { options } = useSubscriptionListOptions();
 
   const {
     data,
@@ -21,9 +14,7 @@ export function useSubscriptionList() {
     error: getAllSubscriptionsError,
     fetchMore,
   } = useQuery(GetAllSubscriptionsDocument, {
-    variables: {
-      options,
-    },
+    variables: { options },
     notifyOnNetworkStatusChange: true,
   });
 

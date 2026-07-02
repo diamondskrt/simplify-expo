@@ -10,10 +10,11 @@ import {
   UpdateSubscriptionDocument,
   useDeleteSubscriptionImage,
   useSubscription,
+  useSubscriptionListOptions,
   useUploadSubscriptionImage,
 } from '~/entities/subscription';
-import { useHandleError, useImagePicker } from '~/shared/hooks';
 import { formatDate, isUrl, normalizeDate, normalizePrice } from '~/shared/lib';
+import { useHandleError, useImagePicker } from '~/shared/ui';
 
 import { updateSubscriptionSchema } from '../config';
 import type { UpdateSubscriptionFormData } from '../model';
@@ -21,6 +22,8 @@ import type { UpdateSubscriptionFormData } from '../model';
 export function useSubscriptionUpdate() {
   const params = useLocalSearchParams<{ id: string }>();
   const { id: subscriptionId } = params;
+
+  const { options } = useSubscriptionListOptions();
 
   const { subscription } = useSubscription(subscriptionId);
 
@@ -35,11 +38,7 @@ export function useSubscriptionUpdate() {
 
         const existing = cache.readQuery<GetAllSubscriptionsQuery>({
           query: GetAllSubscriptionsDocument,
-          variables: {
-            options: {
-              limit: 10,
-            },
-          },
+          variables: { options },
         });
 
         if (!existing) return;
@@ -50,11 +49,7 @@ export function useSubscriptionUpdate() {
 
         cache.writeQuery({
           query: GetAllSubscriptionsDocument,
-          variables: {
-            options: {
-              limit: 10,
-            },
-          },
+          variables: { options },
           data: {
             getAllSubscriptions: {
               ...existing.getAllSubscriptions,

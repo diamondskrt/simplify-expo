@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 
 import { GetAllSubscriptionsDocument } from '../api';
+import { SUBSCRIPTION_LIST_LIMIT } from '../config';
 
 export function useSubscriptions() {
   const {
@@ -8,17 +9,22 @@ export function useSubscriptions() {
     loading: isGetAllSubscriptionLoading,
     error,
   } = useQuery(GetAllSubscriptionsDocument, {
-    variables: {},
+    variables: {
+      options: {
+        limit: SUBSCRIPTION_LIST_LIMIT,
+      },
+    },
     notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'network-only',
   });
 
-  const subscriptions = data?.getAllSubscriptions.data ?? [];
+  const subscriptionList = data?.getAllSubscriptions.data ?? [];
   const subscriptionsTotalCount = data?.getAllSubscriptions.totalCount ?? 0;
 
   const isPending = isGetAllSubscriptionLoading;
 
   return {
-    subscriptions,
+    subscriptionList,
     subscriptionsTotalCount,
     isPending,
     error,

@@ -1,3 +1,3 @@
-import { SubscriptionShowPage } from '~/pages/subscription';
+import { SubscriptionEditPage } from '~/pages/subscription';
 
-export default SubscriptionShowPage;
+export default SubscriptionEditPage;

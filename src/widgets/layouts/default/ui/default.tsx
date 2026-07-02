@@ -1,7 +1,7 @@
 import { Tabs as ExpoTabs, TabList, TabSlot, TabTrigger } from 'expo-router/ui';
 
 import { ProfileAvatar, useProfile } from '~/entities/profile';
-import { Icon, ScrollView, View } from '~/shared/ui';
+import { Icon, View } from '~/shared/ui';
 import { Header } from '~/widgets/header';
 
 import { tabs } from '../config';
@@ -11,15 +11,9 @@ export function DefaultLayout() {
 
   return (
     <View className="h-screen">
-      <ExpoTabs className="flex-1">
+      <ExpoTabs>
         <Header />
-        <ScrollView
-          contentContainerStyle={{ flex: 1 }}
-          className="flex-1"
-          keyboardShouldPersistTaps="handled"
-        >
-          <TabSlot style={{ flex: 1 }} />
-        </ScrollView>
+        <TabSlot style={{ flex: 1 }} />
         <TabList>
           {tabs.map(({ name, href, icon, hide }) => (
             <TabTrigger

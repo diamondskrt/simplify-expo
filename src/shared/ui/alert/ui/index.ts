@@ -1,2 +1,1 @@
-export { Alert } from './alert';
-export { UIAlert, AlertComp, AlertText, AlertIcon } from './alert-items';
+export { UIAlert, Alert, AlertText, AlertIcon } from './alert-items';
