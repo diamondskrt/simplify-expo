@@ -102,7 +102,7 @@ flowchart TB
     end
 
     subgraph pages["pages/ — screen composition"]
-        PG["home, charts, profile, subscription/*"]
+        PG["home, charts, profile, subscription pages for crud operations"]
     end
 
     subgraph widgets["widgets/ — large UI blocks"]
@@ -110,7 +110,7 @@ flowchart TB
     end
 
     subgraph features["features/ — user scenarios"]
-        F["sign-in, sign-up, subscription-*, profile-update"]
+        F["auth, subscription crud operations, profile update operations"]
     end
 
     subgraph entities["entities/ — business entities"]
@@ -137,18 +137,20 @@ flowchart TB
 
 ```mermaid
 sequenceDiagram
-    participant UI as Feature / Page
+    participant UI as Expo app
+    participant TQ as Tanstack Query Client
     participant Apollo as Apollo Client
-    participant GQL as GraphQL API
-    participant SB as Supabase Auth / Storage
+    participant SB as Supabase Auth
+    participant Nest as NestJS API
 
+    UI->>TQ: useSignIn (mutation)
+    TQ->>SB: HTTP
+    SB->>TQ: Response with session data
+    TQ-->>UI: set session data to store (zustand)
     UI->>Apollo: useQuery / useMutation (.gql → codegen)
-    Apollo->>GQL: HTTP + Bearer token
-    GQL-->>Apollo: typed response
+    Apollo->>Nest: HTTP + Bearer token
+    Nest-->>Apollo: typed response
     Apollo-->>UI: cache update (optimistic / manual)
-
-    UI->>SB: upload avatar / subscription image
-    SB-->>UI: public URL → mutation update
 ```
 
 ### Key Architectural Decisions
@@ -323,8 +325,3 @@ npm run start:web
 - **Path aliases** — `~/` → `src/` ([`tsconfig.json`](tsconfig.json)).
 - **FSD segments** — inside slices: `ui/`, `hooks/`, `model/`, `config/`, `api/`.
 
----
-
-## Contact
-
-This pet project demonstrates skills in **React Native / Expo**, **TypeScript**, **GraphQL**, and **frontend architecture**. Feedback on the code is welcome.

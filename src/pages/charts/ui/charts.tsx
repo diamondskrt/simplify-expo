@@ -12,7 +12,7 @@ import {
   VStack,
 } from '~/shared/ui';
 
-import { useCharts } from '../hooks/useCharts';
+import { useCharts } from '../hooks';
 
 export function ChartsPage() {
   const {
