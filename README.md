@@ -4,7 +4,7 @@
 
 > Cross-platform subscription tracker (Netflix, Spotify, cloud services, and more) with spending analytics, filtering, and media uploads.
 
-**Stack:** Expo · React Native · TypeScript · GraphQL · Supabase · Feature-Sliced Design
+**Stack:** Expo, React Native, TypeScript, GraphQL (Apollo Client), Tanstack Query, Zustand, Supabase, Feature-Sliced Design, Gluestack UI
 
 ---
 
@@ -13,9 +13,8 @@
 - [About](#about)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Where to Start Reviewing](#-where-to-start-reviewing)
+- [Architecture & Project Structure](#architecture--project-structure)
+- [Where to Start Reviewing](#where-to-start-reviewing)
 - [Quick Start](#quick-start)
 - [Scripts](#scripts)
 - [Code Quality & DX](#code-quality--dx)
@@ -87,82 +86,9 @@ ESLint 9 (flat config) · TypeScript ESLint strict · Prettier · Husky · lint-
 
 ---
 
-## Architecture
+## Architecture & Project Structure
 
 The project follows **[Feature-Sliced Design (FSD)](https://feature-sliced.design/)**. Layers are isolated: upper layers import only from lower ones.
-
-```mermaid
-flowchart TB
-    subgraph routes["routes/ — Expo Router"]
-        R["_layout.tsx, (auth), (tabs)"]
-    end
-
-    subgraph app["app/ — providers"]
-        P["Apollo, QueryClient, Gluestack, ChartKit"]
-    end
-
-    subgraph pages["pages/ — screen composition"]
-        PG["home, charts, profile, subscription pages for crud operations"]
-    end
-
-    subgraph widgets["widgets/ — large UI blocks"]
-        W["header, layouts, subscription-carousel"]
-    end
-
-    subgraph features["features/ — user scenarios"]
-        F["auth, subscription crud operations, profile update operations"]
-    end
-
-    subgraph entities["entities/ — business entities"]
-        E["profile, subscription"]
-    end
-
-    subgraph shared["shared/ — infrastructure"]
-        S["ui-kit, api, lib, hooks"]
-    end
-
-    routes --> pages
-    pages --> widgets
-    pages --> features
-    widgets --> features
-    widgets --> entities
-    features --> entities
-    features --> shared
-    entities --> shared
-    app --> shared
-    routes --> app
-```
-
-### Data Flow (simplified)
-
-```mermaid
-sequenceDiagram
-    participant UI as Expo app
-    participant TQ as Tanstack Query Client
-    participant Apollo as Apollo Client
-    participant SB as Supabase Auth
-    participant Nest as NestJS API
-
-    UI->>TQ: useSignIn (mutation)
-    TQ->>SB: HTTP
-    SB->>TQ: Response with session data
-    TQ-->>UI: set session data to store (zustand)
-    UI->>Apollo: useQuery / useMutation (.gql → codegen)
-    Apollo->>Nest: HTTP + Bearer token
-    Nest-->>Apollo: typed response
-    Apollo-->>UI: cache update (optimistic / manual)
-```
-
-### Key Architectural Decisions
-
-- **Separation of concerns:** GraphQL for entity CRUD, TanStack Query for Storage side effects.
-- **URL as filter source:** subscription search and filters sync with router query params ([`QueryFilter`](src/shared/ui/query-filter/ui/query-filter.tsx)).
-- **Manual Apollo Cache updates** after create/update/delete mutations — no unnecessary refetches.
-- **Custom UI kit** in `shared/ui` — reusable primitives built on Gluestack + NativeWind.
-
----
-
-## Project Structure
 
 ```
 simplify-expo/
@@ -189,9 +115,38 @@ simplify-expo/
 └── eslint.config.cjs        # Strict lint rules
 ```
 
+### Data Flow (simplified)
+
+```mermaid
+sequenceDiagram
+    participant UI as Expo app
+    participant TQ as Tanstack Query Client
+    participant Apollo as Apollo Client
+    participant SB as Supabase Auth
+    participant Nest as NestJS API
+
+    UI->>TQ: useSignIn (mutation)
+    TQ->>SB: HTTP
+    SB->>TQ: Response with session data
+    TQ-->>UI: set session data to store (zustand)
+    UI->>Apollo: useQuery / useMutation (.gql → codegen)
+    Apollo->>Nest: HTTP + Bearer token
+    Nest-->>Apollo: typed response
+    Apollo-->>UI: cache update (optimistic / manual)
+```
+
 ---
 
-## 🔍 Where to Start Reviewing
+### Key Architectural Decisions
+
+- **Separation of concerns:** GraphQL for entity CRUD, TanStack Query for Storage side effects.
+- **URL as filter source:** subscription search and filters sync with router query params ([`QueryFilter`](src/shared/ui/query-filter/ui/query-filter.tsx)).
+- **Manual Apollo Cache updates** after create/update/delete mutations — no unnecessary refetches.
+- **Custom UI kit** in `shared/ui` — reusable primitives built on Gluestack + NativeWind.
+
+---
+
+## Where to Start Reviewing
 
 Below are files that best showcase the approach to architecture, typing, and UX. Links point directly into the repository.
 

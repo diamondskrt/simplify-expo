@@ -4,7 +4,7 @@
 
 > Кроссплатформенное приложение для учёта подписок (Netflix, Spotify, облачные сервисы и т.д.) с аналитикой расходов, фильтрацией и загрузкой медиа.
 
-**Стек:** Expo · React Native · TypeScript · GraphQL · Supabase · Feature-Sliced Design
+**Стек:** Expo, React Native, TypeScript, GraphQL (Apollo Client), Tanstack Query, Zustand, Supabase, Feature-Sliced Design, Gluestack UI
 
 ---
 
@@ -13,9 +13,8 @@
 - [О проекте](#о-проекте)
 - [Основные возможности](#основные-возможности)
 - [Стек технологий](#стек-технологий)
-- [Архитектура](#архитектура)
-- [Структура проекта](#структура-проекта)
-- [С чего начать ревью](#-с-чего-начать-ревью)
+- [Архитектура и структура проекта](#архитектура-и-структура-проекта)
+- [С чего начать ревью](#с-чего-начать-ревью)
 - [Быстрый старт](#быстрый-старт)
 - [Скрипты](#скрипты)
 - [Качество кода и DX](#качество-кода-и-dx)
@@ -87,82 +86,9 @@ ESLint 9 (flat config) · TypeScript ESLint strict · Prettier · Husky · lint-
 
 ---
 
-## Архитектура
+## Архитектура и структура проекта
 
 Проект организован по методологии **[Feature-Sliced Design (FSD)](https://feature-sliced.design/)**. Слои изолированы: верхние импортируют только из нижних.
-
-```mermaid
-flowchart TB
-    subgraph routes["routes/ — Expo Router"]
-        R["_layout.tsx, (auth), (tabs)"]
-    end
-
-    subgraph app["app/ — провайдеры"]
-        P["Apollo, QueryClient, Gluestack, ChartKit"]
-    end
-
-    subgraph pages["pages/ — композиция экранов"]
-        PG["home, charts, profile, subscription страницы для crud операций"]
-    end
-
-    subgraph widgets["widgets/ — крупные блоки UI"]
-        W["header, layouts, subscription-carousel"]
-    end
-
-    subgraph features["features/ — пользовательские сценарии"]
-        F["auth, subscription crud operations, profile update operations"]
-    end
-
-    subgraph entities["entities/ — бизнес-сущности"]
-        E["profile, subscription"]
-    end
-
-    subgraph shared["shared/ — инфраструктура"]
-        S["ui-kit, api, lib, hooks"]
-    end
-
-    routes --> pages
-    pages --> widgets
-    pages --> features
-    widgets --> features
-    widgets --> entities
-    features --> entities
-    features --> shared
-    entities --> shared
-    app --> shared
-    routes --> app
-```
-
-### Поток данных (упрощённо)
-
-```mermaid
-sequenceDiagram
-    participant UI as Expo app
-    participant TQ as Tanstack Query Client
-    participant Apollo as Apollo Client
-    participant SB as Supabase Auth
-    participant Nest as NestJS API
-
-    UI->>TQ: useSignIn (mutation)
-    TQ->>SB: HTTP
-    SB->>TQ: Response with session data
-    TQ-->>UI: set session data to store (zustand)
-    UI->>Apollo: useQuery / useMutation (.gql → codegen)
-    Apollo->>Nest: HTTP + Bearer token
-    Nest-->>Apollo: typed response
-    Apollo-->>UI: cache update (optimistic / manual)
-```
-
-### Ключевые архитектурные решения
-
-- **Разделение ответственности:** GraphQL для CRUD сущностей, TanStack Query — для side-effect операций со Storage.
-- **URL как источник фильтров:** поиск и фильтры подписок синхронизированы с query-параметрами роутера ([`QueryFilter`](src/shared/ui/query-filter/ui/query-filter.tsx)).
-- **Ручное управление Apollo Cache** после мутаций create/update/delete — без лишних refetch.
-- **Собственный UI-kit** в `shared/ui` — переиспользуемые примитивы поверх Gluestack + NativeWind.
-
----
-
-## Структура проекта
 
 ```
 simplify-expo/
@@ -189,9 +115,38 @@ simplify-expo/
 └── eslint.config.cjs        # Strict lint rules
 ```
 
+### Поток данных (упрощённо)
+
+```mermaid
+sequenceDiagram
+    participant UI as Expo app
+    participant TQ as Tanstack Query Client
+    participant Apollo as Apollo Client
+    participant SB as Supabase Auth
+    participant Nest as NestJS API
+
+    UI->>TQ: useSignIn (mutation)
+    TQ->>SB: HTTP
+    SB->>TQ: Response with session data
+    TQ-->>UI: set session data to store (zustand)
+    UI->>Apollo: useQuery / useMutation (.gql → codegen)
+    Apollo->>Nest: HTTP + Bearer token
+    Nest-->>Apollo: typed response
+    Apollo-->>UI: cache update (optimistic / manual)
+```
+
 ---
 
-## 🔍 С чего начать ревью
+### Ключевые архитектурные решения
+
+- **Разделение ответственности:** GraphQL для CRUD сущностей, TanStack Query — для side-effect операций со Storage.
+- **URL как источник фильтров:** поиск и фильтры подписок синхронизированы с query-параметрами роутера ([`QueryFilter`](src/shared/ui/query-filter/ui/query-filter.tsx)).
+- **Ручное управление Apollo Cache** после мутаций create/update/delete — без лишних refetch.
+- **Собственный UI-kit** в `shared/ui` — переиспользуемые примитивы поверх Gluestack + NativeWind.
+
+---
+
+## С чего начать ревью
 
 Ниже — файлы, которые лучше всего показывают подход к архитектуре, типизации и UX. Ссылки ведут прямо в репозиторий.
 
