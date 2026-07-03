@@ -102,7 +102,7 @@ flowchart TB
     end
 
     subgraph pages["pages/ — композиция экранов"]
-        PG["home, charts, profile, subscription/*"]
+        PG["home, charts, profile, subscription страницы для crud операций"]
     end
 
     subgraph widgets["widgets/ — крупные блоки UI"]
@@ -110,7 +110,7 @@ flowchart TB
     end
 
     subgraph features["features/ — пользовательские сценарии"]
-        F["sign-in, sign-up, subscription-*, profile-update"]
+        F["auth, subscription crud operations, profile update operations"]
     end
 
     subgraph entities["entities/ — бизнес-сущности"]
@@ -137,18 +137,20 @@ flowchart TB
 
 ```mermaid
 sequenceDiagram
-    participant UI as Feature / Page
+    participant UI as Expo app
+    participant TQ as Tanstack Query Client
     participant Apollo as Apollo Client
-    participant GQL as GraphQL API
-    participant SB as Supabase Auth / Storage
+    participant SB as Supabase Auth
+    participant Nest as NestJS API
 
+    UI->>TQ: useSignIn (mutation)
+    TQ->>SB: HTTP
+    SB->>TQ: Response with session data
+    TQ-->>UI: set session data to store (zustand)
     UI->>Apollo: useQuery / useMutation (.gql → codegen)
-    Apollo->>GQL: HTTP + Bearer token
-    GQL-->>Apollo: typed response
+    Apollo->>Nest: HTTP + Bearer token
+    Nest-->>Apollo: typed response
     Apollo-->>UI: cache update (optimistic / manual)
-
-    UI->>SB: upload avatar / subscription image
-    SB-->>UI: public URL → mutation update
 ```
 
 ### Ключевые архитектурные решения
@@ -322,4 +324,3 @@ npm run start:web
 - **Pre-commit hook** — `lint-staged` + полная проверка `tsc`.
 - **Path aliases** — `~/` → `src/` ([`tsconfig.json`](tsconfig.json)).
 - **FSD-сегменты** — внутри слайсов: `ui/`, `hooks/`, `model/`, `config/`, `api/`.
-
