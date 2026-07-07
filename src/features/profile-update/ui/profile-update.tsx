@@ -1,5 +1,5 @@
 import { Controller } from 'react-hook-form';
-import { ScrollView } from 'react-native-gesture-handler';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { ProfileAvatar } from '~/entities/profile';
 import {
@@ -32,7 +32,7 @@ export function ProfileUpdate() {
   } = useProfileUpdate();
 
   return (
-    <ScrollView>
+    <KeyboardAwareScrollView>
       <VStack space="md" className="px-4 py-4">
         <Controller
           name="avatarUrl"
@@ -114,6 +114,6 @@ export function ProfileUpdate() {
           <ButtonText>Save</ButtonText>
         </Button>
       </VStack>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }

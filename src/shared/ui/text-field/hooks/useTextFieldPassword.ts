@@ -1,15 +1,23 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
-export function useTextFieldPassword(propType?: string) {
-  const [type, setType] = useState(propType ?? false);
-  const isShowPassword = type === 'password';
+import type { IInputFieldProps } from '../../input';
+
+export function useTextFieldPassword(propType: IInputFieldProps['type']) {
+  const [type, setType] = useState<IInputFieldProps['type']>(propType);
+  const isShowPassword = useMemo(() => type === 'text', [type]);
   const onChangePasswordType = () => {
-    setType((type) => (type === 'text' ? 'password' : 'text'));
+    setType((prevType) => (prevType === 'password' ? 'text' : 'password'));
   };
+
+  const secureTextEntry = useMemo(
+    () => type === 'password' && !isShowPassword,
+    [type, isShowPassword]
+  );
 
   return {
     type,
     isShowPassword,
     onChangePasswordType,
+    secureTextEntry,
   };
 }

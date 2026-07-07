@@ -1,6 +1,6 @@
 import { createChartPreset } from 'react-native-chart-kit/v2';
 
-import { useTheme } from '~/shared/ui';
+import { useTheme } from '~/shared/hooks';
 
 export function useChartKitUIProvider() {
   const { theme, LIGHT_BACKGROUND_COLOR, DARK_BACKGROUND_COLOR } = useTheme();

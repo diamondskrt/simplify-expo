@@ -1,14 +1,17 @@
 import { ApolloProvider } from '@apollo/client/react';
+import { PortalHost } from '@rn-primitives/portal';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { EventProvider } from 'react-native-outside-press';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ChartKitUIProvider, GluestackUIProvider } from '~/app/providers';
 import { apolloClient, queryClient, useAuth, useHydration } from '~/shared/api';
-import { useTheme } from '~/shared/ui';
+import { useTheme } from '~/shared/hooks';
 
 import '../global.css';
 
@@ -19,20 +22,23 @@ function RootNavigator() {
   const { stackBackgroundColor } = useTheme();
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: stackBackgroundColor },
-      }}
-    >
-      <Stack.Protected guard={Boolean(isSignedIn)}>
-        <Stack.Screen name="(tabs)" />
-      </Stack.Protected>
+    <SafeAreaProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: stackBackgroundColor },
+        }}
+      >
+        <Stack.Protected guard={Boolean(isSignedIn)}>
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
 
-      <Stack.Protected guard={!isSignedIn}>
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
-    </Stack>
+        <Stack.Protected guard={!isSignedIn}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+      </Stack>
+      <PortalHost />
+    </SafeAreaProvider>
   );
 }
 
@@ -65,9 +71,11 @@ export default function RootLayout() {
     <EventProvider>
       <ApolloProvider client={apolloClient}>
         <QueryClientProvider client={queryClient}>
-          <GluestackUIProvider>
+          <GluestackUIProvider style={{ flex: 1 }}>
             <ChartKitUIProvider>
-              <RootNavigator />
+              <KeyboardProvider>
+                <RootNavigator />
+              </KeyboardProvider>
             </ChartKitUIProvider>
           </GluestackUIProvider>
         </QueryClientProvider>

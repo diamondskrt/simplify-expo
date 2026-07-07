@@ -17,7 +17,7 @@ export function TextField({
   isClearable,
   ...props
 }: ITextFieldProps) {
-  const { type, isShowPassword, onChangePasswordType } =
+  const { type, isShowPassword, onChangePasswordType, secureTextEntry } =
     useTextFieldPassword(propType);
 
   const showClearableIcon = isClearable && value && value.length > 0;
@@ -29,7 +29,13 @@ export function TextField({
           <InputIcon as={appendIcon} />
         </InputSlot>
       )}
-      <InputField {...props} value={value ?? ''} onChangeText={onChangeText} />
+      <InputField
+        {...props}
+        type={type}
+        value={value ?? ''}
+        secureTextEntry={secureTextEntry}
+        onChangeText={onChangeText}
+      />
       {showClearableIcon && (
         <InputSlot
           className="pr-3"
@@ -44,7 +50,7 @@ export function TextField({
           <InputIcon as={prependIcon} />
         </InputSlot>
       )}
-      {type === 'password' && (
+      {propType === 'password' && (
         <InputSlot
           className="pr-3"
           {...inputSlotProps}

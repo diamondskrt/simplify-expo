@@ -36,7 +36,7 @@ const inputIconStyle = tva({
 });
 
 const inputSlotStyle = tva({
-  base: 'items-center justify-center web:disabled:cursor-not-allowed',
+  base: 'items-center justify-center p-2 web:disabled:cursor-not-allowed',
 });
 
 const inputFieldStyle = tva({

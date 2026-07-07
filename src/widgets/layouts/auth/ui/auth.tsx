@@ -1,12 +1,9 @@
-import { ScrollView } from '~/shared/ui';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ScrollView
-      contentContainerStyle={{ flex: 1 }}
-      keyboardShouldPersistTaps="handled"
-    >
+    <KeyboardAwareScrollView contentContainerStyle={{ flex: 1 }}>
       {children}
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }

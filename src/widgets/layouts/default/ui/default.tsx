@@ -1,7 +1,7 @@
 import { Tabs as ExpoTabs, TabList, TabSlot, TabTrigger } from 'expo-router/ui';
 
 import { ProfileAvatar, useProfile } from '~/entities/profile';
-import { Icon, View } from '~/shared/ui';
+import { Icon, SafeAreaView, View } from '~/shared/ui';
 import { Header } from '~/widgets/header';
 
 import { tabs } from '../config';
@@ -10,11 +10,11 @@ export function DefaultLayout() {
   const { profile } = useProfile();
 
   return (
-    <View className="h-screen">
+    <SafeAreaView style={{ flex: 1 }}>
       <ExpoTabs>
         <Header />
         <TabSlot style={{ flex: 1 }} />
-        <TabList>
+        <TabList style={{ paddingLeft: 4, paddingRight: 4 }}>
           {tabs.map(({ name, href, icon, hide }) => (
             <TabTrigger
               key={name}
@@ -33,6 +33,6 @@ export function DefaultLayout() {
           ))}
         </TabList>
       </ExpoTabs>
-    </View>
+    </SafeAreaView>
   );
 }

@@ -29,9 +29,10 @@ interface ICTextFieldProps<T extends FieldValues> extends ITextFieldProps {
   name: Path<T>;
 }
 
-interface ICMaskedTextFieldProps<
-  T extends FieldValues,
-> extends IMaskedTextFieldProps {
+interface ICMaskedTextFieldProps<T extends FieldValues> extends Omit<
+  IMaskedTextFieldProps,
+  'onChangeText'
+> {
   control: Control<T>;
   name: Path<T>;
 }

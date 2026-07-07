@@ -1,4 +1,5 @@
 import { useQuery } from '@apollo/client/react';
+import { useMemo } from 'react';
 
 import {
   GetAllSubscriptionsDocument,
@@ -16,9 +17,22 @@ export function useSubscriptionList() {
   } = useQuery(GetAllSubscriptionsDocument, {
     variables: { options },
     notifyOnNetworkStatusChange: true,
+    fetchPolicy: 'cache-and-network',
   });
 
-  const subscriptionList = data?.getAllSubscriptions.data ?? [];
+  const subscriptionList = useMemo(() => {
+    const items = data?.getAllSubscriptions.data ?? [];
+
+    const uniqueMap = new Map();
+    items.forEach((item) => {
+      if (item?.id && !uniqueMap.has(item.id)) {
+        uniqueMap.set(item.id, item);
+      }
+    });
+
+    return Array.from(uniqueMap.values());
+  }, [data?.getAllSubscriptions.data]);
+
   const hasNextPage = data?.getAllSubscriptions.hasNextPage;
   const nextCursor = data?.getAllSubscriptions.nextCursor;
 

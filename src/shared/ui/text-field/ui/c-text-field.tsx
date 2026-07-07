@@ -19,7 +19,7 @@ export function CTextField<T extends FieldValues>({
   isClearable,
   ...props
 }: ICTextFieldProps<T>) {
-  const { type, isShowPassword, onChangePasswordType } =
+  const { type, isShowPassword, onChangePasswordType, secureTextEntry } =
     useTextFieldPassword(propType);
 
   const showClearableIcon = (value?: string) =>
@@ -40,9 +40,10 @@ export function CTextField<T extends FieldValues>({
             <InputField
               {...props}
               value={value ?? ''}
+              type={type}
+              secureTextEntry={secureTextEntry}
               onChangeText={onChange}
               onBlur={onBlur}
-              type={propType}
             />
             {showClearableIcon(value) && (
               <InputSlot
@@ -58,7 +59,7 @@ export function CTextField<T extends FieldValues>({
                 <InputIcon as={prependIcon} />
               </InputSlot>
             )}
-            {type === 'password' && (
+            {propType === 'password' && (
               <InputSlot
                 className="pr-3"
                 {...inputSlotProps}

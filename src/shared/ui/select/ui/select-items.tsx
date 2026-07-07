@@ -1,94 +1,54 @@
-import { PrimitiveIcon, UIIcon } from '@gluestack-ui/core/icon/creator';
-import { createSelect } from '@gluestack-ui/core/select/creator';
 import {
   useStyleContext,
   withStyleContext,
 } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from 'nativewind';
+import * as SelectPrimitive from '@rn-primitives/select';
+import type { Option } from '@rn-primitives/select';
 import React from 'react';
-import { Pressable, TextInput, View } from 'react-native';
 
+import { Icon } from '../../icon';
 import {
+  selectContentStyle,
   selectIconStyle,
-  selectInputStyle,
+  selectItemStyle,
+  selectLabelStyle,
+  selectOverlayStyle,
   selectStyle,
   selectTriggerStyle,
+  selectValueStyle,
 } from '../config';
 import type {
   ISelectCompProps,
+  ISelectContentProps,
   ISelectIconProps,
-  ISelectInputProps,
+  ISelectItemProps,
+  ISelectLabelProps,
+  ISelectOverlayProps,
   ISelectTriggerProps,
+  ISelectValueProps,
 } from '../model';
 
-import {
-  Actionsheet,
-  ActionsheetBackdrop,
-  ActionsheetContent,
-  ActionsheetDragIndicator,
-  ActionsheetDragIndicatorWrapper,
-  ActionsheetFlatList,
-  ActionsheetItem,
-  ActionsheetItemText,
-  ActionsheetScrollView,
-  ActionsheetSectionHeaderText,
-  ActionsheetSectionList,
-  ActionsheetVirtualizedList,
-} from './select-actionsheet';
+const UISelect = SelectPrimitive.Root;
+const UISelectTrigger = SelectPrimitive.Trigger;
+const UISelectValue = SelectPrimitive.Value;
+const UISelectIcon = Icon;
+const UISelectOverlay = SelectPrimitive.Overlay;
+const UISelectContent = SelectPrimitive.Content;
+const UISelectLabel = SelectPrimitive.Label;
+const UISelectItem = SelectPrimitive.Item;
 
-const SelectTriggerWrapper = React.forwardRef<
-  React.ComponentRef<typeof Pressable>,
-  React.ComponentProps<typeof Pressable>
->(function SelectTriggerWrapper({ ...props }, ref) {
-  return <Pressable {...props} ref={ref} />;
-});
+const SelectPortal = SelectPrimitive.Portal;
+const SelectViewport = SelectPrimitive.Viewport;
+const SelectGroup = SelectPrimitive.Group;
+const SelectItemIndicator = SelectPrimitive.ItemIndicator;
+const SelectScrollUpButton = SelectPrimitive.ScrollUpButton;
 
-const UISelect = createSelect(
-  {
-    Root: View,
-    Trigger: withStyleContext(SelectTriggerWrapper),
-    Input: TextInput,
-    Icon: UIIcon,
-  },
-  {
-    Portal: Actionsheet,
-    Backdrop: ActionsheetBackdrop,
-    Content: ActionsheetContent,
-    DragIndicator: ActionsheetDragIndicator,
-    DragIndicatorWrapper: ActionsheetDragIndicatorWrapper,
-    Item: ActionsheetItem,
-    ItemText: ActionsheetItemText,
-    ScrollView: ActionsheetScrollView,
-    VirtualizedList: ActionsheetVirtualizedList,
-    FlatList: ActionsheetFlatList,
-    SectionList: ActionsheetSectionList,
-    SectionHeaderText: ActionsheetSectionHeaderText,
-  }
-);
-
-cssInterop(UISelect, { className: 'style' });
-cssInterop(UISelect.Input, {
-  className: { target: 'style', nativeStyleToProp: { textAlign: true } },
-});
-cssInterop(SelectTriggerWrapper, { className: 'style' });
-
-cssInterop(PrimitiveIcon, {
-  className: {
-    target: 'style',
-    nativeStyleToProp: {
-      height: true,
-      width: true,
-      fill: true,
-      color: 'classNameColor',
-      stroke: true,
-    },
-  },
-});
+const UISelectTriggerWithContext = withStyleContext(UISelectTrigger);
 
 const SelectComp = React.forwardRef<
   React.ComponentRef<typeof UISelect>,
   ISelectCompProps
->(function Select({ className, ...props }, ref) {
+>(function SelectComp({ className, value, ...props }, ref) {
   return (
     <UISelect
       className={selectStyle({
@@ -96,19 +56,20 @@ const SelectComp = React.forwardRef<
       })}
       ref={ref}
       {...props}
+      value={value as Option}
     />
   );
 });
 
 const SelectTrigger = React.forwardRef<
-  React.ComponentRef<typeof UISelect.Trigger>,
+  React.ComponentRef<typeof UISelectTriggerWithContext>,
   ISelectTriggerProps
 >(function SelectTrigger(
   { className, size = 'md', variant = 'outline', ...props },
   ref
 ) {
   return (
-    <UISelect.Trigger
+    <UISelectTriggerWithContext
       className={selectTriggerStyle({
         class: className,
         size,
@@ -121,18 +82,47 @@ const SelectTrigger = React.forwardRef<
   );
 });
 
-const SelectInput = React.forwardRef<
-  React.ComponentRef<typeof UISelect.Input>,
-  ISelectInputProps
->(function SelectInput({ className, ...props }, ref) {
-  const { size: parentSize, variant: parentVariant } = useStyleContext();
+const SelectOverlay = React.forwardRef<
+  React.ComponentRef<typeof UISelectOverlay>,
+  ISelectOverlayProps
+>(function SelectOverlay({ className, ...props }, ref) {
   return (
-    <UISelect.Input
-      className={selectInputStyle({
+    <UISelectOverlay
+      className={selectOverlayStyle({
+        class: className,
+      })}
+      ref={ref}
+      {...props}
+    />
+  );
+});
+
+const SelectContent = React.forwardRef<
+  React.ComponentRef<typeof UISelectContent>,
+  ISelectContentProps
+>(function SelectContent({ className, ...props }, ref) {
+  return (
+    <UISelectContent
+      {...props}
+      className={selectContentStyle({
+        class: className,
+      })}
+      ref={ref}
+    />
+  );
+});
+
+const SelectValue = React.forwardRef<
+  React.ComponentRef<typeof UISelectValue>,
+  ISelectValueProps
+>(function SelectValue({ className, ...props }, ref) {
+  const { size: parentSize } = useStyleContext();
+  return (
+    <UISelectValue
+      className={selectValueStyle({
         class: className,
         parentVariants: {
           size: parentSize,
-          variant: parentVariant,
         },
       })}
       ref={ref}
@@ -142,18 +132,47 @@ const SelectInput = React.forwardRef<
 });
 
 const SelectIcon = React.forwardRef<
-  React.ComponentRef<typeof UISelect.Icon>,
+  React.ComponentRef<typeof UISelectIcon>,
   ISelectIconProps
 >(function SelectIcon({ className, size, ...props }, ref) {
-  const { size: parentSize } = useStyleContext();
   return (
-    <UISelect.Icon
+    <UISelectIcon
       className={selectIconStyle({
         class: className,
         size,
         parentVariants: {
-          size: parentSize,
+          size,
         },
+      })}
+      ref={ref}
+      {...props}
+    />
+  );
+});
+
+const SelectLabel = React.forwardRef<
+  React.ComponentRef<typeof UISelectLabel>,
+  ISelectLabelProps
+>(function SelectLabel({ className, ...props }, ref) {
+  return (
+    <UISelectLabel
+      className={selectLabelStyle({
+        class: className,
+      })}
+      ref={ref}
+      {...props}
+    />
+  );
+});
+
+const SelectItem = React.forwardRef<
+  React.ComponentRef<typeof UISelectItem>,
+  ISelectItemProps
+>(function SelectItem({ className, ...props }, ref) {
+  return (
+    <UISelectItem
+      className={selectItemStyle({
+        class: className,
       })}
       ref={ref}
       {...props}
@@ -163,37 +182,33 @@ const SelectIcon = React.forwardRef<
 
 SelectComp.displayName = 'SelectComp';
 SelectTrigger.displayName = 'SelectTrigger';
-SelectInput.displayName = 'SelectInput';
+SelectValue.displayName = 'SelectValue';
 SelectIcon.displayName = 'SelectIcon';
-
-// Actionsheet Components
-const SelectPortal = UISelect.Portal;
-const SelectBackdrop = UISelect.Backdrop;
-const SelectContent = UISelect.Content;
-const SelectDragIndicator = UISelect.DragIndicator;
-const SelectDragIndicatorWrapper = UISelect.DragIndicatorWrapper;
-const SelectItem = UISelect.Item;
-const SelectScrollView = UISelect.ScrollView;
-const SelectVirtualizedList = UISelect.VirtualizedList;
-const SelectFlatList = UISelect.FlatList;
-const SelectSectionList = UISelect.SectionList;
-const SelectSectionHeaderText = UISelect.SectionHeaderText;
+SelectContent.displayName = 'SelectContent';
+SelectOverlay.displayName = 'SelectOverlay';
+SelectLabel.displayName = 'SelectLabel';
+SelectItem.displayName = 'SelectItem';
 
 export {
   UISelect,
+  UISelectTriggerWithContext,
+  UISelectValue,
+  UISelectIcon,
+  UISelectOverlay,
+  UISelectContent,
+  UISelectItem,
+  UISelectLabel,
   SelectComp,
   SelectTrigger,
-  SelectInput,
+  SelectValue,
   SelectIcon,
-  SelectPortal,
-  SelectBackdrop,
   SelectContent,
-  SelectDragIndicator,
-  SelectDragIndicatorWrapper,
+  SelectPortal,
+  SelectOverlay,
+  SelectViewport,
+  SelectGroup,
+  SelectLabel,
   SelectItem,
-  SelectScrollView,
-  SelectVirtualizedList,
-  SelectFlatList,
-  SelectSectionList,
-  SelectSectionHeaderText,
+  SelectScrollUpButton,
+  SelectItemIndicator,
 };

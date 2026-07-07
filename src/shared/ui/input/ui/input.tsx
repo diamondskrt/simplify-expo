@@ -7,7 +7,7 @@ import {
 import { cssInterop } from 'nativewind';
 import React from 'react';
 import { TextInput } from 'react-native';
-import { MaskedTextInput } from 'react-native-advanced-input-mask';
+import { MaskedTextInput } from 'react-native-mask-text';
 
 import { Icon } from '../../icon';
 import { Pressable } from '../../pressable';
@@ -45,6 +45,10 @@ cssInterop(PrimitiveIcon, {
       stroke: true,
     },
   },
+});
+
+cssInterop(MaskedTextInput, {
+  className: 'style',
 });
 
 const Input = React.forwardRef<React.ComponentRef<typeof UIInput>, IInputProps>(

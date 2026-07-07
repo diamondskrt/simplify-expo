@@ -1,1 +1,0 @@
-export { boxStyle } from './styles';

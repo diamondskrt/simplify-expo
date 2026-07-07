@@ -8,7 +8,7 @@ const TITLE_MAX_LENGTH = 100;
 const DESCRIPTION_MIN_LENGTH = 1;
 const DESCRIPTION_MAX_LENGTH = 500;
 const PRICE_MIN = 0.01;
-const PRICE_MAX = 9999.98;
+const PRICE_MAX = 9999.99;
 
 const PAYMENT_INTERVALS = ['daily', 'weekly', 'monthly', 'yearly'] as const;
 const SUBSCRIPTION_STATUSES = [

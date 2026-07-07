@@ -1,6 +1,13 @@
 export {
   UIDrawer,
+  UIDrawerBackdrop,
+  UIDrawerContent,
+  UIDrawerHeader,
+  UIDrawerBody,
+  UIDrawerFooter,
+  UIDrawerCloseButton,
   Drawer,
+  DrawerPortal,
   DrawerBackdrop,
   DrawerContent,
   DrawerCloseButton,

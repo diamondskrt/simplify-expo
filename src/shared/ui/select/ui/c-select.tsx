@@ -19,7 +19,7 @@ export function CSelect<T extends FieldValues>({
       render={({ field: { onChange, onBlur, value } }) => {
         return (
           <Select
-            selectedValue={value}
+            value={value}
             onValueChange={onChange}
             onBlur={onBlur}
             items={items}

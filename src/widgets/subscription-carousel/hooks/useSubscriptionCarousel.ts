@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
+import type { ICarouselInstance } from 'react-native-reanimated-carousel';
 
 import { useSubscriptions } from '~/entities/subscription';
 
 import { CAROUSEL_DEFAULT_SIZES } from '../config';
 
 export function useSubscriptionCarousel() {
+  const carouselRef = useRef<ICarouselInstance>(null);
   const progress = useSharedValue<number>(0);
   const { subscriptionList, isPending, error } = useSubscriptions();
   const [sizes, setSizes] = useState<{ width: number; height: number }>({
@@ -33,6 +35,7 @@ export function useSubscriptionCarousel() {
   };
 
   return {
+    carouselRef,
     progress,
     sizes,
     CAROUSEL_DEFAULT_SIZES,

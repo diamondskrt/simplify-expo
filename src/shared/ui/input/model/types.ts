@@ -1,5 +1,5 @@
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
-import type { MaskedTextInput } from 'react-native-advanced-input-mask';
+import type { MaskedTextInput } from 'react-native-mask-text';
 
 import type {
   inputFieldStyle,
@@ -25,7 +25,7 @@ type IInputSlotProps = React.ComponentProps<typeof UIInput.Slot> &
 type IInputFieldProps = React.ComponentProps<typeof UIInput.Input> &
   VariantProps<typeof inputFieldStyle> & { className?: string };
 
-type IMaskedInputFieldProps = IInputFieldProps &
+type IMaskedInputFieldProps = Omit<IInputFieldProps, 'onChangeText'> &
   React.ComponentProps<typeof MaskedTextInput>;
 
 export type {
