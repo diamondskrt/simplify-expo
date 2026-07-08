@@ -8,7 +8,6 @@ export {
   type IAvatarProps,
 } from './avatar';
 export { Badge } from './badge';
-export { Box } from './box';
 export {
   Button,
   ButtonText,
@@ -21,6 +20,7 @@ export { Divider } from './divider';
 export {
   UIDrawer,
   Drawer,
+  DrawerPortal,
   DrawerBackdrop,
   DrawerContent,
   DrawerCloseButton,
@@ -29,7 +29,6 @@ export {
   DrawerFooter,
 } from './drawer';
 export { FileUploader, useImagePicker } from './file-uploader';
-export { FlatList } from './flat-list';
 export {
   FormControlCustomComponent,
   FormControlCTextField,
@@ -54,12 +53,6 @@ export {
 export { Select } from './select';
 export { Text } from './text';
 export { TextField, CTextField } from './text-field';
-export {
-  ThemeSwitcher,
-  useTheme,
-  PREFERRED_THEME,
-  EThemes,
-} from './theme-switcher';
 export { Toast, useToast, useHandleError } from './toast';
 export { VStack } from './v-stack';
 export { View, SafeAreaView, ScrollView, type ViewProps } from './view';

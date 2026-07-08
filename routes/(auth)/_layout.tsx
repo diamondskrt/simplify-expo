@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-import { useTheme } from '~/shared/ui';
+import { useTheme } from '~/shared/hooks';
 import { AuthLayout } from '~/widgets/layouts';
 
 export default function AuthRouteLayout() {

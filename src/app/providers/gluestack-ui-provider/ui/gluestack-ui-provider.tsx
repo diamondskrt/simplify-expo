@@ -1,7 +1,8 @@
 import { OverlayProvider } from '@gluestack-ui/core/overlay/creator';
 import { ToastProvider } from '@gluestack-ui/core/toast/creator';
 
-import { SafeAreaView, useTheme } from '~/shared/ui';
+import { useTheme } from '~/shared/hooks';
+import { View } from '~/shared/ui';
 
 import type { IGluestackUIProviderProps } from '../model';
 
@@ -12,10 +13,10 @@ export function GluestackUIProvider({
   const { themedColorScheme } = useTheme();
 
   return (
-    <SafeAreaView style={[themedColorScheme, style]} className="h-full w-full">
+    <View style={[themedColorScheme, style]}>
       <OverlayProvider>
         <ToastProvider>{children}</ToastProvider>
       </OverlayProvider>
-    </SafeAreaView>
+    </View>
   );
 }

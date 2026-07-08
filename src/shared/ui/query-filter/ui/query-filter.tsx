@@ -41,7 +41,7 @@ export function QueryFilter({
     return (
       <Select
         {...filterProps}
-        selectedValue={currentValue}
+        value={currentValue}
         onValueChange={handleChangeRouterParams}
       />
     );

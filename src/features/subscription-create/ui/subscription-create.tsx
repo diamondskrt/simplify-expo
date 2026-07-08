@@ -1,5 +1,5 @@
 import { Controller } from 'react-hook-form';
-import { ScrollView } from 'react-native-gesture-handler';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { paymentIntervalItems, statusItems } from '~/entities/subscription';
 import {
@@ -20,7 +20,7 @@ export function SubscriptionCreate() {
     useSubscriptionCreate();
 
   return (
-    <ScrollView>
+    <KeyboardAwareScrollView>
       <VStack space="md" className="px-4 py-4">
         <FormControlCustomComponent
           label="Image url"
@@ -34,7 +34,7 @@ export function SubscriptionCreate() {
               <FileUploader
                 file={value}
                 onSelectFile={onChange}
-                placeholder="Select image"
+                placeholder="Select an image"
               />
             )}
           />
@@ -81,20 +81,21 @@ export function SubscriptionCreate() {
             name: 'paymentDate',
             control,
             placeholder: 'Payment Date',
-            mask: '[0000]{/}[00]{/}[00]',
+            mask: '9999/99/99',
+            keyboardType: 'numeric',
           }}
           isDisabled={isPending}
         />
-        <FormControlCMaskedTextField
+        <FormControlCTextField
           label="Price"
           description="Price must be between 0.01 and 9999.99"
           errorMessage={errors.price?.message}
           isInvalid={Boolean(errors.price)}
-          cMaskedTextFieldProps={{
+          cTextFieldProps={{
             name: 'price',
             control,
             placeholder: 'Price',
-            mask: '[0999]{.}[09]',
+            keyboardType: 'decimal-pad',
           }}
           isDisabled={isPending}
         />
@@ -106,6 +107,9 @@ export function SubscriptionCreate() {
             name: 'status',
             control,
             items: statusItems,
+            selectContentProps: {
+              side: 'top',
+            },
           }}
           isDisabled={isPending}
         />
@@ -113,6 +117,6 @@ export function SubscriptionCreate() {
           <ButtonText>Create</ButtonText>
         </Button>
       </VStack>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }

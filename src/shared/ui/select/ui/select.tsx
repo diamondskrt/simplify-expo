@@ -1,79 +1,73 @@
-import { ChevronDownIcon, XIcon } from 'lucide-react-native';
+import { CheckIcon, ChevronDownIcon } from 'lucide-react-native';
 import React from 'react';
+import { Text } from 'react-native';
 
-import { Icon } from '../../icon';
-import { Pressable } from '../../pressable';
-import { View } from '../../view';
 import { useSelect } from '../hooks';
 import type { ISelectProps } from '../model';
 
-import type { UISelect } from './select-items';
 import {
-  SelectBackdrop,
   SelectComp,
   SelectContent,
-  SelectDragIndicator,
-  SelectDragIndicatorWrapper,
+  SelectGroup,
   SelectIcon,
-  SelectInput,
   SelectItem,
+  SelectLabel,
+  SelectOverlay,
   SelectPortal,
   SelectTrigger,
+  SelectValue,
+  SelectViewport,
 } from './select-items';
 
+const size = 'md';
+
 const Select = React.forwardRef<
-  React.ComponentRef<typeof UISelect>,
+  React.ComponentRef<typeof SelectComp>,
   ISelectProps
 >(function Select(
   {
     className,
-    triggerProps,
-    selectedValue,
-    selectInputProps,
+    value,
     items,
     placeholder,
+    selectContentProps,
     onValueChange,
     ...props
   },
   ref
 ) {
-  const { label } = useSelect({ selectedValue, items });
+  const { option } = useSelect({ value, items });
 
   return (
-    <View className="relative">
-      <SelectComp ref={ref} {...props} onValueChange={onValueChange}>
-        <SelectTrigger variant="outline" size="md" {...triggerProps}>
-          <SelectInput
-            value={label}
-            placeholder={placeholder ?? 'Select option'}
-            {...selectInputProps}
-          />
+    <SelectComp
+      ref={ref}
+      value={option}
+      {...props}
+      onValueChange={(option) => onValueChange?.(option?.value ?? '')}
+    >
+      <SelectTrigger variant="outline" size="md">
+        <SelectValue placeholder={placeholder ?? 'Select option'} />
+        <SelectIcon as={ChevronDownIcon} size={size} />
+      </SelectTrigger>
 
-          <SelectIcon className="mr-3" as={ChevronDownIcon} />
-        </SelectTrigger>
-        <SelectPortal>
-          <SelectBackdrop />
-          <SelectContent>
-            <SelectDragIndicatorWrapper>
-              <SelectDragIndicator />
-            </SelectDragIndicatorWrapper>
-            {items?.map(({ value, label }) => (
-              <SelectItem key={value} value={value} label={label}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </SelectPortal>
-      </SelectComp>
-      {label.length > 0 && (
-        <Pressable
-          className="absolute right-9 top-1/2 z-10 -translate-y-1/2"
-          onPress={() => onValueChange?.('')}
-        >
-          <Icon as={XIcon} className="text-muted-foreground" />
-        </Pressable>
-      )}
-    </View>
+      <SelectPortal>
+        <SelectOverlay closeOnPress />
+
+        <SelectContent side="bottom" {...selectContentProps}>
+          <SelectViewport>
+            <SelectGroup>
+              <SelectLabel>Options</SelectLabel>
+              {items?.map(({ value: itemValue, label: itemLabel }) => (
+                <SelectItem key={itemValue} value={itemValue} label={itemLabel}>
+                  <Text className="text-card-foreground">{itemLabel}</Text>
+                  {value === itemValue && <SelectIcon as={CheckIcon} />}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectViewport>
+        </SelectContent>
+      </SelectPortal>
+    </SelectComp>
   );
 });
 

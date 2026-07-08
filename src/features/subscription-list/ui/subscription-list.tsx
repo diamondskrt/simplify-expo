@@ -1,17 +1,14 @@
 import { SlidersHorizontal } from 'lucide-react-native';
-import { useState } from 'react';
-import { ScrollView } from 'react-native-gesture-handler';
-import {
-  ScrollViewPortAwareView,
-  ScrollViewPortTracker,
-} from 'rn-scroll-viewport-tracker';
+import { useCallback, useState } from 'react';
+import type { ListRenderItem } from 'react-native';
+import { FlatList } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
-import type { ISubscription } from '~/entities/subscription';
+import { type ISubscription } from '~/entities/subscription';
 import {
   Button,
   ButtonIcon,
   ErrorMessage,
-  FlatList,
   HStack,
   LoadingMessage,
   NoDataMessage,
@@ -31,73 +28,59 @@ export function SubscriptionList() {
   const { subscriptionList, loadMore, isPending, error } =
     useSubscriptionList();
 
-  return (
-    <ScrollViewPortTracker>
-      <ScrollView scrollEventThrottle={16}>
-        <VStack space="md" className="px-4 py-10">
-          <HStack space="md" className="items-center">
-            <QueryFilter
-              queryKey="search"
-              type="textField"
-              filterProps={{
-                placeholder: 'Title',
-                isClearable: true,
-                inputProps: {
-                  className: 'flex-1',
-                },
-              }}
-            />
-            <Button
-              action="secondary"
-              onPress={() => setIsFiltersDrawerOpen(true)}
-            >
-              <ButtonIcon as={SlidersHorizontal} />
-            </Button>
-            <FiltersDrawer
-              isOpen={isFiltersDrawerOpen}
-              setIsOpen={setIsFiltersDrawerOpen}
-              dataCount={subscriptionList.length}
-            />
-          </HStack>
+  const renderItem = useCallback<ListRenderItem<ISubscription>>(
+    ({ item }) => <SubscriptionCard subscription={item} showActions />,
+    []
+  );
 
-          {error ? (
-            <ErrorMessage error={error} />
-          ) : !subscriptionList.length ? (
-            <NoDataMessage />
-          ) : (
-            <View className="flex-1">
+  return (
+    <KeyboardAvoidingView className="flex-1">
+      <VStack space="md" className="flex-1 px-4 py-10">
+        <HStack space="md" className="items-center">
+          <QueryFilter
+            queryKey="search"
+            type="textField"
+            filterProps={{
+              placeholder: 'Title',
+              isClearable: true,
+              inputProps: {
+                className: 'flex-1',
+              },
+            }}
+          />
+          <Button
+            action="secondary"
+            onPress={() => setIsFiltersDrawerOpen(true)}
+          >
+            <ButtonIcon as={SlidersHorizontal} />
+          </Button>
+          <FiltersDrawer
+            isOpen={isFiltersDrawerOpen}
+            setIsOpen={setIsFiltersDrawerOpen}
+            dataCount={subscriptionList.length}
+          />
+        </HStack>
+
+        {error ? (
+          <ErrorMessage error={error} />
+        ) : (
+          <View className="flex-1">
+            {!isPending && !subscriptionList.length ? (
+              <NoDataMessage />
+            ) : (
               <FlatList<ISubscription>
                 data={subscriptionList}
-                renderItemWithOptions={({ item, index }, options) => {
-                  if (index === subscriptionList.length - 1)
-                    return (
-                      <ScrollViewPortAwareView
-                        name="lastItem"
-                        onEnterViewport={() => loadMore()}
-                      >
-                        <SubscriptionCard
-                          subscription={item}
-                          {...options}
-                          showActions
-                        />
-                      </ScrollViewPortAwareView>
-                    );
-                  return (
-                    <SubscriptionCard
-                      subscription={item}
-                      {...options}
-                      showActions
-                    />
-                  );
-                }}
-                options={{ space: 'md' }}
+                contentContainerStyle={{ gap: 20 }}
+                renderItem={renderItem}
                 keyExtractor={(item) => item.id}
+                ListFooterComponent={isPending ? <LoadingMessage /> : null}
+                onEndReachedThreshold={0.3}
+                onEndReached={() => loadMore()}
               />
-              {isPending && <LoadingMessage />}
-            </View>
-          )}
-        </VStack>
-      </ScrollView>
-    </ScrollViewPortTracker>
+            )}
+          </View>
+        )}
+      </VStack>
+    </KeyboardAvoidingView>
   );
 }

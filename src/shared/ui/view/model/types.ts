@@ -1,7 +1,10 @@
-import type { ScrollView as RNScrollView, View as RNView } from 'react-native';
+import type {
+  ScrollView as RNScrollView,
+  ViewProps as RNViewProps,
+} from 'react-native';
 import type { SafeAreaView as RNSafeAreaView } from 'react-native-safe-area-context';
 
-type ViewProps = React.ComponentProps<typeof RNView>;
+type ViewProps = RNViewProps;
 type SafeAreaViewProps = React.ComponentProps<typeof RNSafeAreaView>;
 type ScrollViewProps = React.ComponentProps<typeof RNScrollView>;
 

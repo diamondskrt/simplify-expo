@@ -1,5 +1,5 @@
 import { Controller } from 'react-hook-form';
-import { ScrollView } from 'react-native-gesture-handler';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { paymentIntervalItems, statusItems } from '~/entities/subscription';
 import {
@@ -20,7 +20,7 @@ export function SubscriptionUpdate() {
     useSubscriptionUpdate();
 
   return (
-    <ScrollView>
+    <KeyboardAwareScrollView>
       <VStack space="md" className="px-4 py-4">
         <FormControlCustomComponent
           label="Image url"
@@ -34,7 +34,7 @@ export function SubscriptionUpdate() {
               <FileUploader
                 file={value}
                 onSelectFile={onChange}
-                placeholder="Select image"
+                placeholder="Select an image"
               />
             )}
           />
@@ -77,24 +77,25 @@ export function SubscriptionUpdate() {
           description="Payment date must be today or within the last year."
           errorMessage={errors.paymentDate?.message}
           isInvalid={Boolean(errors.paymentDate)}
-          isDisabled={isPending}
           cMaskedTextFieldProps={{
             name: 'paymentDate',
             control,
-            mask: '[0000]{/}[00]{/}[00]',
             placeholder: 'Payment Date',
+            mask: '9999/99/99',
+            keyboardType: 'numeric',
           }}
+          isDisabled={isPending}
         />
-        <FormControlCMaskedTextField
+        <FormControlCTextField
           label="Price"
           description="Price must be between 0.01 and 9999.99"
           errorMessage={errors.price?.message}
           isInvalid={Boolean(errors.price)}
-          cMaskedTextFieldProps={{
+          cTextFieldProps={{
             name: 'price',
             control,
             placeholder: 'Price',
-            mask: '[0999]{.}[09]',
+            keyboardType: 'decimal-pad',
           }}
           isDisabled={isPending}
         />
@@ -106,6 +107,9 @@ export function SubscriptionUpdate() {
             name: 'status',
             control,
             items: statusItems,
+            selectContentProps: {
+              side: 'top',
+            },
           }}
           isDisabled={isPending}
         />
@@ -113,6 +117,6 @@ export function SubscriptionUpdate() {
           <ButtonText>Update</ButtonText>
         </Button>
       </VStack>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }

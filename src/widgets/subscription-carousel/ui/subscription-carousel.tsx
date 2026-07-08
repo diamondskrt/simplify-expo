@@ -1,3 +1,4 @@
+import { cn } from '@gluestack-ui/utils/nativewind-utils';
 import { Link } from 'expo-router';
 import Carousel from 'react-native-reanimated-carousel';
 
@@ -15,6 +16,7 @@ import { useSubscriptionCarousel } from '../hooks';
 
 export function SubscriptionCarousel() {
   const {
+    carouselRef,
     progress,
     sizes,
     CAROUSEL_DEFAULT_SIZES,
@@ -34,12 +36,14 @@ export function SubscriptionCarousel() {
   ) : (
     <VStack space="md" onLayout={onCarouselWrapperLayout}>
       <Carousel
+        ref={carouselRef}
         width={sizes.width || CAROUSEL_DEFAULT_SIZES.width}
         height={sizes.height || CAROUSEL_DEFAULT_SIZES.height}
         data={subscriptionList}
+        loop={false}
         onProgressChange={progress}
-        renderItem={({ item }) => (
-          <View className="mr-4" onLayout={onCarouselCardLayout}>
+        renderItem={({ item, index }) => (
+          <View onLayout={onCarouselCardLayout} className={cn(index && 'ml-2')}>
             <SubscriptionCard subscription={item} />
           </View>
         )}

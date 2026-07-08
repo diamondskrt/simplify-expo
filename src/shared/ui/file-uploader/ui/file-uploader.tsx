@@ -13,7 +13,7 @@ const FileUploader = React.forwardRef<
   React.ComponentRef<typeof View>,
   FileUploaderProps
 >(function FileUploader(
-  { file, onSelectFile, placeholder, alt, ...props },
+  { file, onSelectFile, placeholder = 'Select a file', alt, ...props },
   ref
 ) {
   const { onProfileImageSelect } = useImagePicker();
@@ -34,13 +34,13 @@ const FileUploader = React.forwardRef<
         <>
           <Image source={file} size="full" alt={alt ?? 'File'} />
           <View className="absolute inset-0 items-center justify-center bg-background-foreground/40">
-            <Pressable onPress={() => onSelectFile?.(null)}>
+            <Pressable onPress={() => onSelectFile?.(null)} className="p-2">
               <Icon as={TrashIcon} className="text-background" />
             </Pressable>
           </View>
         </>
       ) : (
-        <Pressable onPress={() => onImageSelect()}>
+        <Pressable onPress={() => onImageSelect()} className="p-2">
           <Text className="border-b border-dashed border-muted-foreground text-muted-foreground">
             {placeholder}
           </Text>

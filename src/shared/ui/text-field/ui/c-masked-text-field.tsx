@@ -34,7 +34,7 @@ export function CMaskedTextField<T extends FieldValues>({
             )}
             <MaskedInputField
               {...props}
-              value={value}
+              value={value ?? ''}
               onChangeText={onChange}
               onBlur={onBlur}
               type={propType}

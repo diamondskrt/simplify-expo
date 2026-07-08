@@ -3,15 +3,15 @@ import { useMemo } from 'react';
 import type { ISelectProps } from '../model';
 
 export function useSelect({
-  selectedValue,
+  value: selectedValue,
   items,
-}: Pick<ISelectProps, 'items' | 'selectedValue'>) {
-  const label = useMemo(() => {
-    const foundItem = items?.find(({ value }) => value === selectedValue);
-    return foundItem?.label ?? '';
-  }, [selectedValue, items]);
+}: Pick<ISelectProps, 'value' | 'items'>) {
+  const option = useMemo(
+    () => items?.find(({ value }) => value === selectedValue) ?? null,
+    [selectedValue, items]
+  );
 
   return {
-    label,
+    option,
   };
 }

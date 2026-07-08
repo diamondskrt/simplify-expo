@@ -1,16 +1,9 @@
-import { createModal as createDrawer } from '@gluestack-ui/core/modal/creator';
-import {
-  useStyleContext,
-  withStyleContext,
-} from '@gluestack-ui/utils/nativewind-utils';
-import {
-  AnimatePresence,
-  createMotionAnimatedComponent,
-  Motion,
-} from '@legendapp/motion';
+import { createMotionAnimatedComponent, Motion } from '@legendapp/motion';
+import * as DialogPrimitive from '@rn-primitives/dialog';
 import { cssInterop } from 'nativewind';
 import React from 'react';
 
+import { Icon } from '../../icon';
 import { Pressable } from '../../pressable';
 import { ScrollView, View } from '../../view';
 import {
@@ -21,7 +14,6 @@ import {
   drawerFooterStyle,
   drawerHeaderStyle,
   drawerStyle,
-  SCOPE,
   screenHeight,
   screenWidth,
   sizes,
@@ -44,16 +36,14 @@ const AnimatedPressable = createMotionAnimatedComponent(
 
 const MotionView = Motion.View as React.ComponentType<IMotionViewProps>;
 
-const UIDrawer = createDrawer({
-  Root: withStyleContext(View, SCOPE),
-  Backdrop: AnimatedPressable,
-  Content: MotionView,
-  Body: ScrollView,
-  CloseButton: Pressable,
-  Footer: View,
-  Header: View,
-  AnimatePresence: AnimatePresence,
-});
+const DrawerPortal = DialogPrimitive.Portal;
+const UIDrawer = DialogPrimitive.Root;
+const UIDrawerBackdrop = AnimatedPressable;
+const UIDrawerContent = MotionView;
+const UIDrawerHeader = View;
+const UIDrawerBody = ScrollView;
+const UIDrawerFooter = View;
+const UIDrawerCloseButton = Icon;
 
 cssInterop(AnimatedPressable, { className: 'style' });
 cssInterop(MotionView, { className: 'style' });
@@ -61,30 +51,29 @@ cssInterop(MotionView, { className: 'style' });
 const Drawer = React.forwardRef<
   React.ComponentRef<typeof UIDrawer>,
   IDrawerProps
->(function Drawer({ className, size = 'sm', anchor = 'left', ...props }, ref) {
+>(function Drawer({ className, ...props }, ref) {
   return (
     <UIDrawer
       ref={ref}
       {...props}
       pointerEvents="box-none"
-      className={drawerStyle({ size, anchor, class: className })}
-      context={{ size, anchor }}
+      className={drawerStyle({ class: className })}
     />
   );
 });
 
 const DrawerBackdrop = React.forwardRef<
-  React.ComponentRef<typeof UIDrawer.Backdrop>,
+  React.ComponentRef<typeof UIDrawerBackdrop>,
   IDrawerBackdropProps
 >(function DrawerBackdrop({ className, ...props }, ref) {
   return (
-    <UIDrawer.Backdrop
+    <UIDrawerBackdrop
       ref={ref}
       initial={{
         opacity: 0,
       }}
       animate={{
-        opacity: 0.5,
+        opacity: 1,
       }}
       exit={{
         opacity: 0,
@@ -106,12 +95,12 @@ const DrawerBackdrop = React.forwardRef<
   );
 });
 
-const DrawerContent = React.forwardRef<
-  React.ComponentRef<typeof UIDrawer.Content>,
-  IDrawerContentProps
->(function DrawerContent({ className, ...props }, ref) {
-  const { size: parentSize, anchor: parentAnchor } = useStyleContext(SCOPE);
-
+function DrawerContent({
+  className,
+  size: parentSize = 'sm',
+  anchor: parentAnchor = 'left',
+  ...props
+}: IDrawerContentProps) {
   const drawerHeight = screenHeight * (sizes[parentSize] || sizes.md);
   const drawerWidth = screenWidth * (sizes[parentSize] || sizes.md);
 
@@ -132,8 +121,7 @@ const DrawerContent = React.forwardRef<
     : `left-0 ${parentAnchor === 'top' ? 'top-0' : 'bottom-0'}`;
 
   return (
-    <UIDrawer.Content
-      ref={ref}
+    <UIDrawerContent
       initial={initialObj}
       animate={animateObj}
       exit={exitObj}
@@ -152,14 +140,14 @@ const DrawerContent = React.forwardRef<
       pointerEvents="auto"
     />
   );
-});
+}
 
 const DrawerHeader = React.forwardRef<
-  React.ComponentRef<typeof UIDrawer.Header>,
+  React.ComponentRef<typeof UIDrawerHeader>,
   IDrawerHeaderProps
 >(function DrawerHeader({ className, ...props }, ref) {
   return (
-    <UIDrawer.Header
+    <UIDrawerHeader
       ref={ref}
       {...props}
       className={drawerHeaderStyle({
@@ -170,11 +158,11 @@ const DrawerHeader = React.forwardRef<
 });
 
 const DrawerBody = React.forwardRef<
-  React.ComponentRef<typeof UIDrawer.Body>,
+  React.ComponentRef<typeof UIDrawerBody>,
   IDrawerBodyProps
 >(function DrawerBody({ className, ...props }, ref) {
   return (
-    <UIDrawer.Body
+    <UIDrawerBody
       ref={ref}
       {...props}
       className={drawerBodyStyle({
@@ -185,11 +173,11 @@ const DrawerBody = React.forwardRef<
 });
 
 const DrawerFooter = React.forwardRef<
-  React.ComponentRef<typeof UIDrawer.Footer>,
+  React.ComponentRef<typeof UIDrawerFooter>,
   IDrawerFooterProps
 >(function DrawerFooter({ className, ...props }, ref) {
   return (
-    <UIDrawer.Footer
+    <UIDrawerFooter
       ref={ref}
       {...props}
       className={drawerFooterStyle({
@@ -200,11 +188,11 @@ const DrawerFooter = React.forwardRef<
 });
 
 const DrawerCloseButton = React.forwardRef<
-  React.ComponentRef<typeof UIDrawer.CloseButton>,
+  React.ComponentRef<typeof UIDrawerCloseButton>,
   IDrawerCloseButtonProps
 >(function DrawerCloseButton({ className, ...props }, ref) {
   return (
-    <UIDrawer.CloseButton
+    <UIDrawerCloseButton
       ref={ref}
       {...props}
       className={drawerCloseButtonStyle({
@@ -224,7 +212,14 @@ DrawerCloseButton.displayName = 'DrawerCloseButton';
 
 export {
   UIDrawer,
+  UIDrawerBackdrop,
+  UIDrawerContent,
+  UIDrawerHeader,
+  UIDrawerBody,
+  UIDrawerFooter,
+  UIDrawerCloseButton,
   Drawer,
+  DrawerPortal,
   DrawerBackdrop,
   DrawerContent,
   DrawerCloseButton,

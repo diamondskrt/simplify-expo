@@ -1,5 +1,8 @@
 import { vars } from 'nativewind';
 
+const DARK_BACKGROUND_COLOR = '#242528';
+const LIGHT_BACKGROUND_COLOR = '#ffffff';
+
 const themeConfig = {
   dark: vars({
     '--color-accent': '70 71 75', // oklch(0.275 0.011 216.9)
@@ -79,4 +82,4 @@ const themeConfig = {
   }),
 };
 
-export { themeConfig };
+export { DARK_BACKGROUND_COLOR, LIGHT_BACKGROUND_COLOR, themeConfig };

@@ -1,29 +1,15 @@
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const drawerStyle = tva({
-  base: 'relative h-full w-full web:pointer-events-none',
-  variants: {
-    size: {
-      sm: '',
-      md: '',
-      lg: '',
-      full: '',
-    },
-    anchor: {
-      left: 'items-start',
-      right: 'items-end',
-      top: 'justify-start',
-      bottom: 'justify-end',
-    },
-  },
+  base: 'hidden',
 });
 
 const drawerBackdropStyle = tva({
-  base: 'absolute bottom-0 left-0 right-0 top-0 bg-background/50 web:cursor-default',
+  base: 'absolute inset-0 bg-background',
 });
 
 const drawerContentStyle = tva({
-  base: 'absolute overflow-scroll bg-background px-4',
+  base: 'px-4',
   parentVariants: {
     size: {
       sm: 'w-1/4',
@@ -83,7 +69,7 @@ const drawerContentStyle = tva({
 });
 
 const drawerCloseButtonStyle = tva({
-  base: 'z-10 cursor-pointer web:outline-0 data-[focus-visible=true]:web:bg-muted-foreground',
+  base: 'z-10 cursor-pointer p-2 web:outline-0 data-[focus-visible=true]:web:bg-muted-foreground',
 });
 
 const drawerHeaderStyle = tva({
@@ -95,7 +81,7 @@ const drawerBodyStyle = tva({
 });
 
 const drawerFooterStyle = tva({
-  base: 'h-16 flex-row items-center',
+  base: 'flex h-16 items-center',
 });
 
 export {

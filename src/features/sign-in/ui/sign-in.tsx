@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 
 import { PASSWORD_MAX_CHARACTERS_COUNT, useSignIn } from '~/shared/api';
@@ -8,7 +8,6 @@ import {
   ButtonText,
   FormControlCTextField,
   Heading,
-  Text,
   useHandleError,
   VStack,
 } from '~/shared/ui';
@@ -87,13 +86,6 @@ export function SignIn() {
       >
         <ButtonText>Sign In</ButtonText>
       </Button>
-
-      <Text>
-        Don&apos;t have an account?{' '}
-        <Link href="/sign-up" className="text-primary">
-          Sign up
-        </Link>
-      </Text>
     </VStack>
   );
 }
