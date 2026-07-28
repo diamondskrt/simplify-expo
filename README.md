@@ -4,7 +4,7 @@
 
 > Cross-platform subscription tracker (Netflix, Spotify, cloud services, and more) with spending analytics, filtering, and media uploads.
 
-**Stack:** Expo, React Native, TypeScript, GraphQL (Apollo Client), Tanstack Query, Zustand, Supabase, Feature-Sliced Design, Gluestack UI
+**Stack:** Expo, React Native, TypeScript, GraphQL (Apollo Client), Tanstack Query, Zustand, Supabase, Feature-Sliced Design, Gluestack UI.
 
 ---
 
@@ -17,7 +17,6 @@
 - [Where to Start Reviewing](#where-to-start-reviewing)
 - [Quick Start](#quick-start)
 - [Scripts](#scripts)
-- [Code Quality & DX](#code-quality--dx)
 
 ---
 
@@ -49,10 +48,10 @@ Target platforms: **iOS**, **Android**, **Web** (Expo + React Native Web).
 | Category | Technologies |
 |----------|-------------|
 | **Framework** | [Expo 54](https://expo.dev), [React Native 0.81](https://reactnative.dev), [React 19](https://react.dev) |
-| **Language** | TypeScript (strict) |
+| **Language** | [TypeScript (strict)](https://www.typescriptlang.org/) |
 | **Navigation** | [Expo Router 6](https://docs.expo.dev/router/introduction/) — file-based routing, typed routes, `Stack.Protected` |
 | **Styling** | [NativeWind 4](https://www.nativewind.dev) + Tailwind CSS, [tailwind-variants](https://www.tailwind-variants.org) |
-| **UI primitives** | [Gluestack UI](https://gluestack.io), Lucide Icons |
+| **UI primitives** | [Gluestack UI](https://gluestack.io), [Lucide Icons](https://lucide.dev/) |
 
 ### Data & State
 
@@ -69,16 +68,16 @@ Target platforms: **iOS**, **Android**, **Web** (Expo + React Native Web).
 | Category | Technologies |
 |----------|-------------|
 | **Forms** | [React Hook Form 7](https://react-hook-form.com) |
-| **Validation** | [Zod 4](https://zod.dev), `@hookform/resolvers` |
+| **Validation** | [Zod 4](https://zod.dev), @hookform/resolvers |
 
 ### Animations & UX
 
 | Category | Technologies |
 |----------|-------------|
 | **Animations** | [Reanimated 4](https://docs.swmansion.com/react-native-reanimated/), [Legend App Motion](https://legendapp.com/open-source/motion/) |
-| **Carousel** | `react-native-reanimated-carousel` |
-| **Infinite scroll** | `rn-scroll-viewport-tracker` |
-| **Debounce** | `use-debounce` |
+| **Carousel** | react-native-reanimated-carousel |
+| **Infinite scroll** | rn-scroll-viewport-tracker |
+| **Debounce** | use-debounce |
 
 ### Developer Tooling
 
@@ -113,26 +112,6 @@ simplify-expo/
 ├── codegen.ts               # GraphQL Code Generator config
 ├── tailwind.config.js       # Design tokens (light/dark)
 └── eslint.config.cjs        # Strict lint rules
-```
-
-### Data Flow (simplified)
-
-```mermaid
-sequenceDiagram
-    participant UI as Expo app
-    participant TQ as Tanstack Query Client
-    participant Apollo as Apollo Client
-    participant SB as Supabase Auth
-    participant Nest as NestJS API
-
-    UI->>TQ: useSignIn (mutation)
-    TQ->>SB: HTTP
-    SB->>TQ: Response with session data
-    TQ-->>UI: set session data to store (zustand)
-    UI->>Apollo: useQuery / useMutation (.gql → codegen)
-    Apollo->>Nest: HTTP + Bearer token
-    Nest-->>Apollo: typed response
-    Apollo-->>UI: cache update (optimistic / manual)
 ```
 
 ---
@@ -211,7 +190,7 @@ Below are files that best showcase the approach to architecture, typing, and UX.
 
 ### Requirements
 
-- Node.js 20+
+- Node.js LTS
 - npm
 - Expo Go (mobile devices) or iOS / Android emulator
 
@@ -271,12 +250,4 @@ npm run start:web
 
 ---
 
-## Code Quality & DX
-
-- **TypeScript strict** — no `any` by default, Expo Router typed routes.
-- **React Compiler** — enabled in `app.json` experiments.
-- **ESLint strict + Prettier** — consistent type imports/exports, import sorting (perfectionist).
-- **Pre-commit hook** — `lint-staged` + full `tsc` check.
-- **Path aliases** — `~/` → `src/` ([`tsconfig.json`](tsconfig.json)).
-- **FSD segments** — inside slices: `ui/`, `hooks/`, `model/`, `config/`, `api/`.
 
