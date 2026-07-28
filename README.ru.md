@@ -4,7 +4,7 @@
 
 > Кроссплатформенное приложение для учёта подписок (Netflix, Spotify, облачные сервисы и т.д.) с аналитикой расходов, фильтрацией и загрузкой медиа.
 
-**Стек:** Expo, React Native, TypeScript, GraphQL (Apollo Client), Tanstack Query, Zustand, Supabase, Feature-Sliced Design, Gluestack UI
+**Стек:** Expo, React Native, TypeScript, GraphQL (Apollo Client), Tanstack Query, Zustand, Supabase, Feature-Sliced Design, Gluestack UI.
 
 ---
 
@@ -17,7 +17,6 @@
 - [С чего начать ревью](#с-чего-начать-ревью)
 - [Быстрый старт](#быстрый-старт)
 - [Скрипты](#скрипты)
-- [Качество кода и DX](#качество-кода-и-dx)
 
 ---
 
@@ -52,7 +51,7 @@
 | **Язык** | TypeScript (strict) |
 | **Навигация** | [Expo Router 6](https://docs.expo.dev/router/introduction/) — file-based routing, typed routes, `Stack.Protected` |
 | **Стили** | [NativeWind 4](https://www.nativewind.dev) + Tailwind CSS, [tailwind-variants](https://www.tailwind-variants.org) |
-| **UI-примитивы** | [Gluestack UI](https://gluestack.io), Lucide Icons |
+| **UI-примитивы** | [Gluestack UI](https://gluestack.io), [Lucide Icons](https://lucide.dev/) |
 
 ### Данные и состояние
 
@@ -69,16 +68,16 @@
 | Категория | Технологии |
 |-----------|------------|
 | **Forms** | [React Hook Form 7](https://react-hook-form.com) |
-| **Validation** | [Zod 4](https://zod.dev), `@hookform/resolvers` |
+| **Validation** | [Zod 4](https://zod.dev), @hookform/resolvers |
 
 ### Анимации и UX
 
 | Категория | Технологии |
 |-----------|------------|
 | **Animations** | [Reanimated 4](https://docs.swmansion.com/react-native-reanimated/), [Legend App Motion](https://legendapp.com/open-source/motion/) |
-| **Carousel** | `react-native-reanimated-carousel` |
-| **Infinite scroll** | `rn-scroll-viewport-tracker` |
-| **Debounce** | `use-debounce` |
+| **Carousel** | react-native-reanimated-carousel |
+| **Infinite scroll** | rn-scroll-viewport-tracker |
+| **Debounce** | use-debounce |
 
 ### Инструменты разработки
 
@@ -113,26 +112,6 @@ simplify-expo/
 ├── codegen.ts               # GraphQL Code Generator config
 ├── tailwind.config.js       # Design tokens (light/dark)
 └── eslint.config.cjs        # Strict lint rules
-```
-
-### Поток данных (упрощённо)
-
-```mermaid
-sequenceDiagram
-    participant UI as Expo app
-    participant TQ as Tanstack Query Client
-    participant Apollo as Apollo Client
-    participant SB as Supabase Auth
-    participant Nest as NestJS API
-
-    UI->>TQ: useSignIn (mutation)
-    TQ->>SB: HTTP
-    SB->>TQ: Response with session data
-    TQ-->>UI: set session data to store (zustand)
-    UI->>Apollo: useQuery / useMutation (.gql → codegen)
-    Apollo->>Nest: HTTP + Bearer token
-    Nest-->>Apollo: typed response
-    Apollo-->>UI: cache update (optimistic / manual)
 ```
 
 ---
@@ -211,7 +190,7 @@ sequenceDiagram
 
 ### Требования
 
-- Node.js 20+
+- Node.js LTS
 - npm
 - Expo Go (мобильные устройства) или эмулятор iOS / Android
 
@@ -270,12 +249,3 @@ npm run start:web
 | `npm run prebuild` | Expo prebuild для нативных проектов |
 
 ---
-
-## Качество кода и DX
-
-- **TypeScript strict** — без `any` по умолчанию, typed routes Expo Router.
-- **React Compiler** — включён в `app.json` experiments.
-- **ESLint strict + Prettier** — consistent type imports/exports, сортировка импортов (perfectionist).
-- **Pre-commit hook** — `lint-staged` + полная проверка `tsc`.
-- **Path aliases** — `~/` → `src/` ([`tsconfig.json`](tsconfig.json)).
-- **FSD-сегменты** — внутри слайсов: `ui/`, `hooks/`, `model/`, `config/`, `api/`.
